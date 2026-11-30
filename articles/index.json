@@ -5208,6 +5208,18 @@
     "short_description": null
   },
   {
+    "title": "Market Impact When Everyone Can See Your Wallet",
+    "authors": "quantyboi",
+    "publication_year": 2026,
+    "download_page": "https://quantyboi.substack.com/p/market-impact-when-everyone-can-see",
+    "source_file": "market-microstructure.rst",
+    "included_in_index_at": "2026-11-30",
+    "filename": "market-impact-when-everyone-can-see-your-wallet.pdf",
+    "downloaded_at": "2026-11-30",
+    "download_failure_reason": null,
+    "short_description": "Part 4 of a series testing Bonart's diffusive market-impact theory on Hyperliquid, where every trade carries a public wallet address. It splits post-trade drift into lead-lag from the primary venue, wallet-specific information and a possible identity term, and finds that wallet informedness rankings are persistent at 10 seconds (rank correlation 0.43-0.47 between sample halves) but pure noise at one hour (0.03-0.04). This suggests wallet-aware quoting for makers and a seconds-scale signal for takers rather than hourly smart-wallet copy trading; the impact floor, maker-loss and cost-model results are paywalled."
+  },
+  {
     "title": "Market Liquidity",
     "authors": "Simone Menaldo",
     "publication_year": null,

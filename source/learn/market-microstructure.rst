@@ -632,3 +632,24 @@ Our summary: the gap comes mostly from fees. Most Lighter users trade at zero fe
 By Lighter.
 
 `Read the article <https://x.com/Lighter_xyz/status/2125767064162017523>`__.
+
+Market Impact When Everyone Can See Your Wallet
+-----------------------------------------------
+
+The fourth and final part of quantyboi's Substack series that tests Bonart's diffusive theory of :term:`market impact <Price impact>` on :term:`Hyperliquid`. Earlier parts found that the square-root law holds once measured properly, that impact builds up during a metaorder's fills and decays faster when an outside price anchors it, and that part of Hyperliquid's measured impact is simply the primary venue's move that Hyperliquid has not yet absorbed. This part drops the last assumption of the theory: that the market reacts to the statistics of order flow, not to who sends it. On Hyperliquid every trade carries a public wallet address, so flow is not anonymous.
+
+Our summary: the post splits the price drift around a trade into β × (the primary venue's not-yet-absorbed move), which is lead-lag, plus α_w, which is what wallet w knows. A third possible term comes from public identities: :term:`market makers <Market making>` moving the price because of who is trading, scaled by that wallet's expected α. This term would be impact that does not grow with trade size and should reverse when the trade turns out to be uninformed. Three predictions are tested. W1: α_w is a lasting property of a wallet at the horizon where its information lives. W2: wallets with high α_w carry a larger impact floor in later metaorders, out of sample, and whoever takes the other side loses. W3: prices react to a wallet's track record beyond what its trades carry. The free result ranks wallets by how the price moved after their market orders in the first half of the sample and checks the ranking in the second half. Rankings hold strongly at a 10-second horizon and are pure noise at one hour. This agrees with the wallet-identity paper by Ding and Zhai (2026) in :doc:`Order Flow <./order-flow>`, which finds a rank correlation of 0.52 across ten-day windows. It also explains why "smart wallet" trackers built on hourly PnL do not hold up.
+
+How to turn this into a strategy (our reading, not the author's). The edge in wallet identity is a seconds-scale signal with a stable label, and it is most useful to whoever provides liquidity. A maker on Hyperliquid can keep a rolling 10-second markout score for every wallet that sends :term:`taker orders <Taker order>`. It then widens, skews or pulls quotes when a top-ranked wallet is active, and quotes tighter to wallets whose markouts are flat or negative. A taker can use the same score as a short-horizon feature: buy or sell in the direction of recent aggressive orders from top-ranked wallets, combined with the lead-lag term from the primary venue. Because the information decays within about a minute, this only works with low latency and low fees. Copying wallets from hourly PnL leaderboards is exactly the variant the data rejects. If prediction W3 holds, the reverse applies to your own execution: a wallet that the market has learned to read as informed pays a size-independent impact floor, so execution should spread flow across wallets or route part of it to other venues. The free part of the post gives no PnL, Sharpe ratio, hit rate or capacity figures. The parts that would size such a strategy are behind the paywall: the impact floor and maker losses by wallet quintile in basis points, the identity test, and the full per-coin Hyperliquid cost model.
+
+Data and code: Hyperliquid public trades with wallet addresses, split into a crypto-majors universe of 2,933 wallets and an equity-perps universe of 1,546 wallets, plus primary-venue prices for the lead-lag term. The sample period and code are not given in the free part.
+
+Key metrics (rank correlation of wallet informedness between the two halves of the sample, crypto majors / equity perps):
+
+- 10-second horizon: 0.43 / 0.47.
+- 60-second horizon: 0.29 / 0.27.
+- 1-hour horizon: 0.03 / 0.04.
+
+By quantyboi.
+
+`Read the blog post <https://quantyboi.substack.com/p/market-impact-when-everyone-can-see>`__.
