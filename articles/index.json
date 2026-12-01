@@ -6972,6 +6972,18 @@
     "short_description": null
   },
   {
+    "title": "(I Can't Get No) Diversification: Why Twenty Stocks Are Not Enough",
+    "authors": "David Blitz, Matthias X. Hanauer, Harald Lohre",
+    "publication_year": 2026,
+    "download_page": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7771338",
+    "source_file": "portfolio-construction.rst",
+    "included_in_index_at": "2026-12-01",
+    "filename": "i-cant-get-no-diversification-why-twenty-stocks-are-not-enough.pdf",
+    "downloaded_at": "2026-12-01",
+    "download_failure_reason": null,
+    "short_description": "Argues that diversification should be measured by tracking error against the market rather than total volatility, and shows on 1,500 developed-market stocks (1986-2026) that cap-weighted portfolios of the largest stocks still carry about 4% tracking error at 100 names and 2% at 300. Long-short factor portfolios see information ratios rise up to about 100 names per leg and then flatten, region-sector neutralisation cuts the needed stock count about fivefold, and long-only low-volatility Sharpe rises from 0.34 at 20 stocks to about 0.54 at 100."
+  },
+  {
     "title": "A Levered ETF Anomaly Explained",
     "authors": "Stephen W. Bianchi, Lisa R. Goldberg",
     "publication_year": 2026,
