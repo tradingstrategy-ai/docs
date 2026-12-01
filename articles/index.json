@@ -2928,6 +2928,18 @@
     "short_description": null
   },
   {
+    "title": "Bitcoin Balanced Price Explained: Zero-Parameter Formula, 5810-Day Audit & CVDD Corridor",
+    "authors": "Gavin Wang, Origin Research",
+    "publication_year": 2026,
+    "download_page": "https://www.originresearch.pro/en/guides/bitcoin-balanced-price/",
+    "source_file": "cryptocurrency.rst",
+    "included_in_index_at": "2026-12-01",
+    "filename": "bitcoin-balanced-price-explained-zero-parameter-formula-5810-day-audit-cvdd-corridor.pdf",
+    "downloaded_at": "2026-12-01",
+    "download_failure_reason": null,
+    "short_description": "Audits Bitcoin's onchain Balanced Price (Realized Price minus Transferred Price) over 5,810 daily closes from 2011 to 2026: BTC closed below it on 2.22% of days, each cycle's breach was shorter and shallower, and every breach day was up a year later (median +205.5%). The 129 breach days form only four clusters, so the win rate rests on four bear-market bottoms, and since late 2025 Balanced Price has fallen below a rising CVDD. Proposes a long-only spot accumulation playbook combining these lines with five confluence indicators."
+  },
+  {
     "title": "Bitcoin Beta De-noising: Isolating Altcoin-Specific Trading Signals",
     "authors": null,
     "publication_year": null,
