@@ -653,3 +653,16 @@ Key metrics (rank correlation of wallet informedness between the two halves of t
 By quantyboi.
 
 `Read the blog post <https://quantyboi.substack.com/p/market-impact-when-everyone-can-see>`__.
+
+When to Cancel or Replace Quotes in HFT Market Making
+-----------------------------------------------------
+
+Boywus discusses how a high-frequency market maker can sequence cancellations and replacement orders while quoting both sides of the book. Two events call for different priorities. A sharp fair-value move makes one side of the book vulnerable to adverse selection, while a fill can make the queue position of an inventory-offsetting order more valuable.
+
+After a sharp move in estimated fair value, the author proposes cancelling the exposed orders before posting new quotes. A stale ask is vulnerable when fair value jumps, and a stale bid is vulnerable when it drops. The author notes that bulk cancellation behaviour varies across exchanges.
+
+After a sell quote fills, the author proposes sending a buy order to offset that fill before cancelling the old bid. Placing the new order first can get it into the queue sooner, while the two buy orders can briefly overlap and both fill. The post argues that maker rebates make turnover important. It presents a qualitative execution rationale.
+
+By Boywus (@Boywus), December 1, 2026. The heading is an English rendering of the opening question.
+
+`Read the post <https://x.com/Boywus/status/2127602047306584346>`__.

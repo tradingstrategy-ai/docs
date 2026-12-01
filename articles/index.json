@@ -5424,6 +5424,18 @@
     "short_description": "Mechanistic interpretability study of an 8.2M-parameter Mamba-3 state-space model trained autoregressively on the message stream of eight large-cap US equities, using kernel ridge probes of the recurrent state and causal steering. Realised order-flow imbalance decodes at held-out R-squared of 0.59 against 0.01 for a random-weights twin and 0.12 for a book snapshot, and steering shifts the model's next-message beliefs monotonically in dose. Forward value is weak: the state explains 4% of the next-25-message mid-price move, level with the visible book at 0.036."
   },
   {
+    "title": "When to Cancel or Replace Quotes in HFT Market Making",
+    "authors": "Boywus",
+    "publication_year": 2026,
+    "download_page": "https://x.com/Boywus/status/2127602047306584346",
+    "source_file": "market-microstructure.rst",
+    "included_in_index_at": "2026-12-01",
+    "filename": "when-to-cancel-or-replace-quotes-in-hft-market-making.pdf",
+    "downloaded_at": "2026-12-01",
+    "download_failure_reason": null,
+    "short_description": "Boywus describes two order-sequencing choices for a market maker quoting both sides of the book. After a sharp fair-value move, the maker cancels the exposed quote first to reduce adverse selection. After a sell fill, posting the inventory-offsetting buy before cancelling the old bid gets the new order into the queue sooner."
+  },
+  {
     "title": "Where Is the Price of Bitcoin Determined? Price Discovery in a Fragmented Market",
     "authors": "Riccardo Cosenza and Simon Stalder",
     "publication_year": null,
