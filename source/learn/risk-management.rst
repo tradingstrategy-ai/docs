@@ -362,3 +362,14 @@ In a `follow-up <https://x.com/GfI_Himmelreich/status/2120124170365173848>`__ he
 By Andreas Himmelreich (Systematic AI Investing Portfolios).
 
 `Read the post <https://x.com/GfI_Himmelreich/status/2120059829242744856>`__.
+
+Your Returns Aren't What You Think
+----------------------------------
+
+Explains the difference between levered beta and true alpha. The examples are the traders who blew up after the 2020-2021 bull market, and Jesse Livermore: their returns came from amplified market exposure rather than skill, so the same leverage magnified their losses when the trend reversed.
+
+Pedma suggests measuring the correlation of strategy returns with market returns to estimate how much of the performance is beta. Traders should understand, measure and manage that exposure so it doesn't destroy them in drawdowns, rather than try to eliminate beta entirely.
+
+By Pedma.
+
+`Read the blog post <https://www.tradingresearchub.com/p/your-returns-arent-what-you-think>`__.

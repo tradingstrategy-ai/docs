@@ -8208,6 +8208,18 @@
     "short_description": null
   },
   {
+    "title": "Your Returns Aren't What You Think",
+    "authors": "Pedma",
+    "publication_year": 2024,
+    "download_page": "https://www.tradingresearchub.com/p/your-returns-arent-what-you-think",
+    "source_file": "risk-management.rst",
+    "included_in_index_at": "2026-12-02",
+    "filename": "your-returns-arent-what-you-think.pdf",
+    "downloaded_at": "2026-12-02",
+    "download_failure_reason": null,
+    "short_description": "Distinguishes levered beta from alpha and shows how to measure market exposure in strategy returns, so that leveraged beta isn't mistaken for skill."
+  },
+  {
     "title": "A Decision-Support Framework for Stock Index Forecasting and Trading: Genetic-Optimized VMD with Convolutional LSTM",
     "authors": "Jiangcheng Li, You-Cheng Wang, Bin Gui, and Guang-Yan Zhong",
     "publication_year": 2025,
