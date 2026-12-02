@@ -147,7 +147,7 @@ The article explores whether data mining is an overlooked virtue or a hidden pit
 
 By Pedma.
 
-`Read the blog post <https://www.tradingresearchub.com/p/navigating-the-treacherous-waters>`__.
+`Read the blog post <https://www.tradingresearchub.com/p/striking-gold-in-the-data-mine-pursuing>`__.
 
 The Overfitting Problem in Quant Finance
 -----------------------------------------

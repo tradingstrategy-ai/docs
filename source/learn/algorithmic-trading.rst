@@ -134,7 +134,7 @@ An article exploring the optimal approach to combining multiple trading strategi
 
 By Pedma.
 
-`Read the blog post <https://www.tradingresearchub.com/p/multi-model-diversification-balancing>`__.
+`Read the blog post <https://www.tradingresearchub.com/p/broadening-the-horizons-the-art-of>`__.
 
 Understanding Directional Edge Decay and System Robustness in Trading
 ----------------------------------------------------------------------
@@ -165,7 +165,7 @@ A technical tutorial on building an automated cryptocurrency market scanner in P
 
 By Pedma.
 
-`Read the blog post <https://www.tradingresearchub.com/p/building-a-crypto-market-scanner>`__.
+`Read the blog post <https://www.tradingresearchub.com/p/how-to-build-a-crypto-market-scanner>`__.
 
 Key Lessons from The Robot James on Quantitative Trading
 --------------------------------------------------------
