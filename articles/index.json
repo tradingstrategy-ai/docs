@@ -3864,6 +3864,54 @@
     "short_description": "Contrarian crypto factor that classifies executed trades as retail or institutional by size and type, measures retail imbalance with a five-method ensemble and trades against it; illustrative Top 40 portfolio by Unravel. Sharpe 0.97 on Binance since late 2020 and 0.23 on Hyperliquid since October 2024."
   },
   {
+    "title": "Crowding",
+    "authors": "Unravel",
+    "publication_year": 2026,
+    "download_page": "https://unravel.finance/portfolio/crowding.40",
+    "source_file": "factor-examples.rst",
+    "included_in_index_at": "2026-12-02",
+    "filename": "factor-example-crowding.pdf",
+    "downloaded_at": "2026-12-02",
+    "download_failure_reason": null,
+    "short_description": "Positioning factor from Unravel's November 2026 release; illustrative Top 40 long/short portfolio. Sharpe 0.98 on Binance since October 2020 and 0.69 on Hyperliquid since October 2024, but the weakest daily IC of the new factors, negative in 2025-2026."
+  },
+  {
+    "title": "Exhaustion Rebound",
+    "authors": "Unravel",
+    "publication_year": 2026,
+    "download_page": "https://unravel.finance/portfolio/exhaustion_rebound.40",
+    "source_file": "factor-examples.rst",
+    "included_in_index_at": "2026-12-02",
+    "filename": "factor-example-exhaustion-rebound.pdf",
+    "downloaded_at": "2026-12-02",
+    "download_failure_reason": null,
+    "short_description": "Positioning factor from Unravel's November 2026 release; illustrative Top 40 long/short portfolio at about 116% gross. Rank IC t-stat 8.9, but most of the IC is explained by low volatility and the portfolio Sharpe is only 0.36 on Binance since 2020 and 0.55 on Hyperliquid since October 2024."
+  },
+  {
+    "title": "Flow Reversal",
+    "authors": "Unravel",
+    "publication_year": 2026,
+    "download_page": "https://unravel.finance/portfolio/flow_reversal.40",
+    "source_file": "factor-examples.rst",
+    "included_in_index_at": "2026-12-02",
+    "filename": "factor-example-flow-reversal.pdf",
+    "downloaded_at": "2026-12-02",
+    "download_failure_reason": null,
+    "short_description": "Order-flow factor from Unravel's November 2026 release; illustrative Top 40 long/short portfolio. Sharpe 1.49 on Binance since 2020 and 0.82 on Hyperliquid since October 2024, with a rank IC t-stat of 9.0, but down about 22-29% in 2026; the ranking overlaps strongly with low BTC beta and low volatility."
+  },
+  {
+    "title": "Flow Saturation",
+    "authors": "Unravel",
+    "publication_year": 2026,
+    "download_page": "https://unravel.finance/portfolio/flow_saturation.40",
+    "source_file": "factor-examples.rst",
+    "included_in_index_at": "2026-12-02",
+    "filename": "factor-example-flow-saturation.pdf",
+    "downloaded_at": "2026-12-02",
+    "download_failure_reason": null,
+    "short_description": "Order-flow factor used as a sleeve in Unravel's Prism portfolio. Positive mean rank IC but inverted extremes and a -0.86 correlation with 30-day momentum, so the standalone Top 40 long/short book loses heavily: Sharpe -1.47 and -98.7% max drawdown on Binance since 2020."
+  },
+  {
     "title": "Fundamental Indexation Verified on Japanese TOPIX500 (Arnott, Hsu & Moore 2005)",
     "authors": "AI Data Lab",
     "publication_year": null,
@@ -3898,6 +3946,18 @@
     "downloaded_at": "2026-09-05",
     "download_failure_reason": null,
     "short_description": "A Macrosynergy study testing whether theory-based macroeconomic factors predict gold futures returns over 1996-2026. Three conceptual macro themes - persistent U.S. financial/monetary ease, U.S. dollar stability risk, and global economic doom - are z-scored from point-in-time JPMaQS data and combined into a composite 'macro support score' for gold. The composite predicts next-month gold returns with 55% accuracy (Pearson 0.13, p=0.01); a vol-targeted long-short gold strategy earned 6.6% annualised at Sharpe 0.47 versus 4.1%/0.34 for long-only gold, and a macro-timed gold-versus-S&P 500 strategy returned 5.7% (Sharpe 0.28) against -2.2% for a static long-gold-vs-equity position, both with near-zero correlation to gold and equity benchmarks. Fully reproducible via an attached Jupyter notebook."
+  },
+  {
+    "title": "Impact Relief",
+    "authors": "Unravel",
+    "publication_year": 2026,
+    "download_page": "https://unravel.finance/portfolio/impact_relief.40",
+    "source_file": "factor-examples.rst",
+    "included_in_index_at": "2026-12-02",
+    "filename": "factor-example-impact-relief.pdf",
+    "downloaded_at": "2026-12-02",
+    "download_failure_reason": null,
+    "short_description": "Liquidity factor from Unravel's November 2026 release; illustrative Top 40 long/short portfolio. Highest rank IC t-stat in the catalogue (12.0) yet a negative portfolio Sharpe (-0.24 on Binance since 2020, -0.50 on Hyperliquid) because the fast, daily-traded book breaks even at only 3.4 bps cost."
   },
   {
     "title": "Instantaneous Momentum",
@@ -3982,6 +4042,30 @@
     "downloaded_at": "2026-10-13",
     "download_failure_reason": null,
     "short_description": "Crypto positioning factor that trades divergences in perpetual futures open interest patterns across a Top 40 universe; illustrative long/short portfolio by Unravel. Sharpe 1.21 on Binance since 2020 and 0.90 on Hyperliquid since October 2024, with a -43% max drawdown on Binance."
+  },
+  {
+    "title": "Path Conviction",
+    "authors": "Unravel",
+    "publication_year": 2026,
+    "download_page": "https://unravel.finance/portfolio/path_conviction.40",
+    "source_file": "factor-examples.rst",
+    "included_in_index_at": "2026-12-02",
+    "filename": "factor-example-path-conviction.pdf",
+    "downloaded_at": "2026-12-02",
+    "download_failure_reason": null,
+    "short_description": "Momentum-category factor from Unravel's November 2026 release that is nearly uncorrelated with plain 30-day momentum; illustrative Top 40 long/short portfolio at about 120% gross. Sharpe 1.83 and -16.6% max drawdown on Binance since 2020, 1.13 on Hyperliquid since October 2024, with a strengthening IC."
+  },
+  {
+    "title": "Position Pressure",
+    "authors": "Unravel",
+    "publication_year": 2026,
+    "download_page": "https://unravel.finance/portfolio/position_pressure.40",
+    "source_file": "factor-examples.rst",
+    "included_in_index_at": "2026-12-02",
+    "filename": "factor-example-position-pressure.pdf",
+    "downloaded_at": "2026-12-02",
+    "download_failure_reason": null,
+    "short_description": "Positioning factor from Unravel's November 2026 release; illustrative Top 40 long/short portfolio with high turnover. Sharpe 1.99 on Binance since 2020 and 1.64 on Hyperliquid since October 2024, rank IC t-stat 8.7, largely independent of price styles; breaks even at 22.9 bps cost."
   },
   {
     "title": "Quality-Adjusted Size Effect Verified on Japanese TOPIX500 (Asness et al. 2018)",
@@ -10762,6 +10846,30 @@
     "downloaded_at": "2026-10-13",
     "download_failure_reason": null,
     "short_description": "Unravel market-neutral crypto portfolio combining three academically inspired cross-sectional factors (momentum, mean reversion and funding-rate carry) on a Top 40 universe with inverse-volatility sizing and daily rebalancing. Sharpe 1.83 on Binance since 2020 and 1.69 on Hyperliquid since October 2024."
+  },
+  {
+    "title": "Unravel Prism",
+    "authors": "Unravel",
+    "publication_year": 2026,
+    "download_page": "https://unravel.finance/portfolio/prism.40",
+    "source_file": "strategy-examples.rst",
+    "included_in_index_at": "2026-12-02",
+    "filename": "unravel-prism.pdf",
+    "downloaded_at": "2026-12-02",
+    "download_failure_reason": null,
+    "short_description": "Unravel's dynamically weighted multi-factor crypto portfolio released in November 2026: eight cross-sectional factor sleeves reweighted with market conditions, beta-hedged to BTC/ETH, with drawdown control. Reports a Sharpe of 3.40 on Binance since 2020 and 3.19 on Hyperliquid since October 2024, but the whole record is a backtest of a regime-switching model designed after the fact."
+  },
+  {
+    "title": "Unravel Prism Market-Neutral",
+    "authors": "Unravel",
+    "publication_year": 2026,
+    "download_page": "https://unravel.finance/portfolio/prism_market_neutral.40",
+    "source_file": "strategy-examples.rst",
+    "included_in_index_at": "2026-12-02",
+    "filename": "unravel-prism-market-neutral.pdf",
+    "downloaded_at": "2026-12-02",
+    "download_failure_reason": null,
+    "short_description": "Dollar- and beta-neutral version of Unravel's Prism, with the same eight dynamically weighted crypto factor sleeves and drawdown control. Reports a Sharpe of 2.99 on Binance since 2020 and 3.47 on Hyperliquid since November 2024, with a 2026 year-to-date return of about +100%; released in November 2026, so the record is a backtest."
   },
   {
     "title": "Unravel Spectra",

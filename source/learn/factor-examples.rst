@@ -28,6 +28,10 @@ The metrics were taken from Unravel's portfolio pages on 2026-10-13, using each 
 
 Data and code availability: for every factor except the long-only trend factor, Unravel's public `dataroom repository <https://github.com/unravel-finance/dataroom>`__ has the raw daily factor values and the example portfolio's daily returns as CSV, plus a two-page factsheet. A `replication notebook <https://github.com/unravel-finance/dataroom/blob/main/notebooks/00_replicate_portfolio_backtest.ipynb>`__ replicates the example portfolio backtests in AlphaLens. The way each raw factor is calculated is proprietary, so the factors themselves cannot be recomputed from public information.
 
+The last seven crypto factors on this page, from Flow Reversal to Path Conviction, are new. Six were announced in Unravel's `26 November 2026 release <https://unravel.finance/changelog/2026-11-26-new-portfolio-prism-and-six-new-factors>`__, and Flow Saturation, a sleeve of the new Prism portfolio, has also been added to the catalogue since our October snapshot. Unravel describes the new factors as built "from the inside of the market": how liquidity is supplied and withdrawn, which way order flow leans and how positioning builds up and unwinds. Their metrics were taken from the portfolio pages on 2026-12-02, with the same template and 0.05% costs as above. The portfolio pages now also show a "Signal research" panel, recomputed weekly, with the daily rank IC, the IC by horizon, return by signal quantile, overlap with simple price styles (30-day momentum, 3-day return, 30-day volatility and 90-day BTC beta), the IC left after controlling for momentum and volatility, cost sensitivity and a robustness grid; we quote the key numbers. Keep in mind that these factors were published a week before these metrics were taken, so almost none of their history, including the Hyperliquid window, is a live track record, even though Unravel lists 2024-01-01 as the out-of-sample start. Their raw factor values and factsheets are not yet in the public dataroom.
+
+Mentioned by `Mark Aron Szulyovszky <https://www.linkedin.com/in/almostintuitive/>`__ of Unravel in `this LinkedIn post <https://www.linkedin.com/posts/almostintuitive_new-factors-ugcPost-7533882737993121793-NNbC/>`__, which explains why the catalogue has 22 factors rather than hundreds. Cross-sectional factor research in digital assets is hard: the liquid, tradeable universe is under 50 assets; dispersion in volatility is so large that anything outside the top five coins can behave like a penny stock; history before 2020, ideally 2022, is essentially irrelevant; and the return drivers sit in derivatives, liquidity, flow and microstructure data. On-chain and social-media signals, in his words, "sound good in theory until you actually run some point-in-time analysis on them." The new factors needed a new set of microstructure metrics and a revamped research methodology.
+
 Funding Rate Carry
 ------------------
 
@@ -895,6 +899,398 @@ This is the only directional factor on this page: CAGR is high, but so are volat
 By Unravel.
 
 `Read more <https://unravel.finance/portfolio/trend_longonly_adaptive.40>`__.
+
+Flow Reversal
+-------------
+
+An order-flow factor from Unravel's November 2026 release, built from derivatives-exchange data on which way order flow leans. Unravel classifies it under Flow and does not publish how the signal is calculated; the name suggests it bets on recent order-flow pressure reversing.
+
+How it is set up: the standard Top 40 long/short template with no smoothing. The ranking moves slowly: the rank half-life is over 30 days and the average holding period is 16 days.
+
+.. list-table:: Example portfolio, Top 40 universe, 0.05% transaction costs
+   :header-rows: 1
+   :widths: 40 30 30
+
+   * - Metric
+     - Binance
+     - Hyperliquid
+   * - Period
+     - Jan 1, 2020 – Dec 2, 2026
+     - Oct 29, 2024 – Dec 2, 2026
+   * - Sharpe ratio
+     - 1.49
+     - 0.82
+   * - CAGR
+     - 52.2%
+     - 20.5%
+   * - Max drawdown
+     - -35.7%
+     - -35.6%
+   * - Volatility (annualised)
+     - 31.5%
+     - 27.1%
+   * - Beta to BTC
+     - 0.12
+     - 0.04
+   * - Average daily turnover
+     - 26.4%
+     - 25.1%
+   * - Average gross exposure
+     - 206.5%
+     - 208.5%
+   * - 1-year CAGR
+     - -24.2%
+     - -29.8%
+   * - 2026 year-to-date
+     - -22.4%
+     - -28.7%
+   * - Rank IC t-stat (all years)
+     - 9.0
+     - 4.3
+
+Signal research (Binance, recomputed weekly): mean daily rank IC 0.051, IC information ratio 0.18, positive on 57% of days. The top-minus-bottom quintile spread is 6.5 bps a day with a perfectly monotonic quintile pattern, and the IC rises with the horizon to 0.131 at 30 days. The ranking is strongly related to two price styles: -0.58 with 90-day BTC beta and -0.54 with 30-day volatility, so the book tends to be long low-beta, low-volatility coins. Only 45% of the IC (0.052 to 0.023) survives controlling for momentum and volatility, and the average net exposure of 39% is the highest of the new factors. The net Sharpe ratio breaks even at 54 bps one-way cost, and all 12 universe and smoothing variants have a positive Sharpe.
+
+This has some of the strongest statistics of the new factors, but 2026 has been its worst year, with drawdowns on both venues. On the LinkedIn launch post, Julien Riposo pointed out the overlap with BTC beta and suggested adding lagged 90-day beta to the controls and re-running the IC test with a paired block bootstrap.
+
+By Unravel.
+
+`Read more <https://unravel.finance/portfolio/flow_reversal.40>`__.
+
+Flow Saturation
+---------------
+
+A second order-flow factor, listed in the Flow category. Unravel does not publish the construction. It is not one of the six factors announced in the November 2026 changelog, but it appears in the catalogue and is one of the eight sleeves of the new Prism portfolios.
+
+How it is set up: the standard Top 40 long/short template with no smoothing; the ranking turns over quickly (rank half-life 9.5 days, average holding 5.7 days).
+
+.. list-table:: Example portfolio, Top 40 universe, 0.05% transaction costs
+   :header-rows: 1
+   :widths: 40 30 30
+
+   * - Metric
+     - Binance
+     - Hyperliquid
+   * - Period
+     - Jan 1, 2020 – Dec 2, 2026
+     - Oct 29, 2024 – Dec 2, 2026
+   * - Sharpe ratio
+     - -1.47
+     - -1.06
+   * - CAGR
+     - -44.7%
+     - -30%
+   * - Max drawdown
+     - -98.7%
+     - -61.6%
+   * - Volatility (annualised)
+     - 35.8%
+     - 29.6%
+   * - Beta to BTC
+     - -0.06
+     - 0.04
+   * - Average daily turnover
+     - 68.8%
+     - 67.3%
+   * - Average gross exposure
+     - 196.7%
+     - 197.2%
+   * - 1-year CAGR
+     - -10.6%
+     - -9.2%
+   * - 2026 year-to-date
+     - -5.6%
+     - -5.6%
+   * - Rank IC t-stat (all years)
+     - 3.6
+     - 1.1
+
+Signal research (Binance): mean daily rank IC 0.019, IR 0.07, positive on 53% of days, with the IC concentrated at a 1-day horizon. Despite the positive average IC, the extremes are inverted: the top-minus-bottom bucket spread is -23.4 bps a day (monotonicity -0.54), and the mean return is negative even before costs. None of the 12 universe and smoothing variants has a positive Sharpe. The ranking has a -0.86 correlation with 30-day momentum, so it is close to an anti-momentum signal, and the IC rises to 0.030 once momentum and volatility are controlled for. The 1-day IC in the second half of the sample is 59% of the first half.
+
+As a standalone long/short book this loses almost everything (-98.7% maximum drawdown on Binance). Its use is as a sleeve that Prism weights up or down with market conditions, not as a tradable factor on its own.
+
+By Unravel.
+
+`Read more <https://unravel.finance/portfolio/flow_saturation.40>`__.
+
+Crowding
+--------
+
+A positioning factor from the November 2026 release, built from derivatives data on how positioning builds up and unwinds. Unravel does not publish the construction; the name suggests it trades against crowded positioning.
+
+How it is set up: the standard Top 40 long/short template with no smoothing. Binance data starts in October 2020.
+
+.. list-table:: Example portfolio, Top 40 universe, 0.05% transaction costs
+   :header-rows: 1
+   :widths: 40 30 30
+
+   * - Metric
+     - Binance
+     - Hyperliquid
+   * - Period
+     - Oct 17, 2020 – Dec 2, 2026
+     - Oct 29, 2024 – Dec 2, 2026
+   * - Sharpe ratio
+     - 0.98
+     - 0.69
+   * - CAGR
+     - 29.5%
+     - 16.7%
+   * - Max drawdown
+     - -30.6%
+     - -18.6%
+   * - Volatility (annualised)
+     - 31.3%
+     - 27.6%
+   * - Beta to BTC
+     - -0.00
+     - -0.21
+   * - Average daily turnover
+     - 72.2%
+     - 59.5%
+   * - Average gross exposure
+     - 201.7%
+     - 200.8%
+   * - 1-year CAGR
+     - 11.1%
+     - -5.3%
+   * - 2026 year-to-date
+     - 15.6%
+     - -1.1%
+   * - Rank IC t-stat (all years)
+     - 2.1
+     - -1.9
+
+Signal research (Binance): mean daily rank IC 0.009, IR 0.04, positive on 52% of days, the weakest daily IC of the new factors. The top-minus-bottom bucket spread is 19.4 bps a day (monotonicity 0.94), and the IC peaks at 0.064 at a 30-day horizon. The ranking is close to independent of the price styles (correlation 0.24 with 30-day momentum at most), and 58% of the IC survives the momentum and volatility controls. The 1-day IC has disappeared in the second half of the sample, and the rank IC t-stat is negative in 2025 and 2026 on Binance and over the whole Hyperliquid window. The net Sharpe breaks even at 16.7 bps one-way cost; all 12 variants have a positive Sharpe.
+
+The positive Sharpe rests on the extremes of the ranking and on earlier years; the daily IC evidence for recent years is negative.
+
+By Unravel.
+
+`Read more <https://unravel.finance/portfolio/crowding.40>`__.
+
+Position Pressure
+-----------------
+
+A positioning factor from the November 2026 release. Unravel does not publish the construction.
+
+How it is set up: the standard Top 40 long/short template with no smoothing, at a lower average gross exposure of about 177%. It is the fastest-trading of the new factors: 88-93% average daily turnover, a 4-day average holding period and an 8.5-day rank half-life.
+
+.. list-table:: Example portfolio, Top 40 universe, 0.05% transaction costs
+   :header-rows: 1
+   :widths: 40 30 30
+
+   * - Metric
+     - Binance
+     - Hyperliquid
+   * - Period
+     - Jan 5, 2020 – Dec 2, 2026
+     - Oct 29, 2024 – Dec 2, 2026
+   * - Sharpe ratio
+     - 1.99
+     - 1.64
+   * - CAGR
+     - 70.4%
+     - 46.5%
+   * - Max drawdown
+     - -22.6%
+     - -19.9%
+   * - Volatility (annualised)
+     - 28.8%
+     - 25.1%
+   * - Beta to BTC
+     - 0.07
+     - -0.00
+   * - Average daily turnover
+     - 88%
+     - 93%
+   * - Average gross exposure
+     - 176.8%
+     - 176.9%
+   * - 1-year CAGR
+     - 12.6%
+     - 0.6%
+   * - 2026 year-to-date
+     - 13.5%
+     - 5.6%
+   * - Rank IC t-stat (all years)
+     - 8.7
+     - 3.4
+
+Signal research (Binance): mean daily rank IC 0.033, IR 0.18, positive on 57% of days, with a significant rank IC t-stat in every calendar year except 2023. The top-minus-bottom bucket spread is 27.0 bps a day with perfect monotonicity, and the IC rises to 0.105 at 30 days. The ranking is nearly independent of momentum, short-term reversal, volatility and BTC beta (all correlations within ±0.14), and the IC is 0.022 after controls. It is strongest in BTC up-trends (0.040) and weakest in down-trends (0.024). The net Sharpe breaks even at 22.9 bps one-way cost; all 6 tested variants have a positive Sharpe.
+
+This is the strongest new standalone factor: it has the highest Sharpe ratio on both venues and has stayed positive in 2026. The high turnover makes it the most sensitive to execution costs.
+
+By Unravel.
+
+`Read more <https://unravel.finance/portfolio/position_pressure.40>`__.
+
+Exhaustion Rebound
+------------------
+
+A positioning factor from the November 2026 release. Unravel does not publish the construction; the name suggests it buys coins whose selling or positioning looks exhausted and bets on a rebound.
+
+How it is set up: the standard Top 40 long/short template with no smoothing, but the book is only about 116-119% gross on average, so the signal is often neutral for much of the universe. The rank half-life is 26 days.
+
+.. list-table:: Example portfolio, Top 40 universe, 0.05% transaction costs
+   :header-rows: 1
+   :widths: 40 30 30
+
+   * - Metric
+     - Binance
+     - Hyperliquid
+   * - Period
+     - Jan 1, 2020 – Dec 2, 2026
+     - Oct 29, 2024 – Dec 2, 2026
+   * - Sharpe ratio
+     - 0.36
+     - 0.55
+   * - CAGR
+     - 5.5%
+     - 8.1%
+   * - Max drawdown
+     - -38.8%
+     - -18.2%
+   * - Volatility (annualised)
+     - 20.9%
+     - 16.8%
+   * - Beta to BTC
+     - 0.05
+     - 0.04
+   * - Average daily turnover
+     - 31.8%
+     - 30.7%
+   * - Average gross exposure
+     - 116.1%
+     - 118.9%
+   * - 1-year CAGR
+     - -9.2%
+     - -8.9%
+   * - 2026 year-to-date
+     - -9.4%
+     - -10.5%
+   * - Rank IC t-stat (all years)
+     - 8.9
+     - 5.3
+
+Signal research (Binance): mean daily rank IC 0.047, IR 0.18, positive on 58% of days, with a significant t-stat in every year from 2021, including 2026. The IC rises to 0.110 at 30 days. But the top-minus-bottom bucket spread is only 6.7 bps a day, and the ranking overlaps with low volatility (-0.57) and low BTC beta (-0.33): only about a quarter of the IC (0.048 to 0.013) survives the momentum and volatility controls. The net Sharpe breaks even at 11.5 bps one-way cost; all 6 tested variants have a positive Sharpe.
+
+A clear example of a strong IC that does not turn into a strong portfolio: the statistics are among the best in the catalogue, but the example book returns 5-8% a year and is down about 10% in 2026.
+
+By Unravel.
+
+`Read more <https://unravel.finance/portfolio/exhaustion_rebound.40>`__.
+
+Impact Relief
+-------------
+
+A liquidity factor from the November 2026 release, built from data on how liquidity is supplied and withdrawn. Unravel does not publish the construction; the name suggests it bets on prices recovering after liquidity-driven price impact fades.
+
+How it is set up: the standard Top 40 long/short template with no smoothing, at about 137% average gross exposure. It trades heavily: about 92-96% average daily turnover and a 3-day average holding period.
+
+.. list-table:: Example portfolio, Top 40 universe, 0.05% transaction costs
+   :header-rows: 1
+   :widths: 40 30 30
+
+   * - Metric
+     - Binance
+     - Hyperliquid
+   * - Period
+     - Jan 1, 2020 – Dec 2, 2026
+     - Oct 29, 2024 – Dec 2, 2026
+   * - Sharpe ratio
+     - -0.24
+     - -0.50
+   * - CAGR
+     - -7.6%
+     - -9.5%
+   * - Max drawdown
+     - -45.6%
+     - -35.4%
+   * - Volatility (annualised)
+     - 22.4%
+     - 17%
+   * - Beta to BTC
+     - 0.07
+     - 0.10
+   * - Average daily turnover
+     - 91.5%
+     - 96.1%
+   * - Average gross exposure
+     - 138.3%
+     - 136.3%
+   * - 1-year CAGR
+     - -25.6%
+     - -28.1%
+   * - 2026 year-to-date
+     - -26.1%
+     - -28.4%
+   * - Rank IC t-stat (all years)
+     - 12.0
+     - 4.9
+
+Signal research (Binance): mean daily rank IC 0.054, IR 0.24, positive on 59% of days, and a rank IC t-stat of 12.0, the highest of any factor in the catalogue. The IC rises to 0.111 at 30 days and is strongest when the cross-sectional return dispersion is high. The ranking overlaps with low volatility (-0.41), and about half of the IC survives the controls. Yet the top-minus-bottom bucket spread is only 4.6 bps a day, the net Sharpe breaks even at just 3.4 bps one-way cost, and only 3 of 6 variants have a positive Sharpe.
+
+This is the starkest IC-versus-PnL gap in the catalogue: a highly significant predictive signal whose daily-traded example portfolio loses money on both venues after 5 bps costs. The IC peaks at a 30-day horizon while the book is rebalanced daily on a fast-moving ranking, so a slower implementation or heavier smoothing is the obvious thing to test.
+
+By Unravel.
+
+`Read more <https://unravel.finance/portfolio/impact_relief.40>`__.
+
+Path Conviction
+---------------
+
+A momentum factor from the November 2026 release. Unravel does not publish the construction; the name suggests it scores how consistently, rather than how far, a coin's price has moved.
+
+How it is set up: the standard Top 40 long/short template with no smoothing, at about 120% average gross exposure. The ranking is persistent (rank half-life over 30 days, 6-day average holding).
+
+.. list-table:: Example portfolio, Top 40 universe, 0.05% transaction costs
+   :header-rows: 1
+   :widths: 40 30 30
+
+   * - Metric
+     - Binance
+     - Hyperliquid
+   * - Period
+     - Jan 1, 2020 – Dec 2, 2026
+     - Oct 29, 2024 – Dec 2, 2026
+   * - Sharpe ratio
+     - 1.83
+     - 1.13
+   * - CAGR
+     - 39.5%
+     - 19.6%
+   * - Max drawdown
+     - -16.6%
+     - -12.7%
+   * - Volatility (annualised)
+     - 19.2%
+     - 17%
+   * - Beta to BTC
+     - 0.02
+     - 0.03
+   * - Average daily turnover
+     - 39.3%
+     - 39.5%
+   * - Average gross exposure
+     - 121%
+     - 119.8%
+   * - 1-year CAGR
+     - 17.7%
+     - 10.3%
+   * - 2026 year-to-date
+     - 19.7%
+     - 10.7%
+   * - Rank IC t-stat (all years)
+     - 5.8
+     - 4.0
+
+Signal research (Binance): mean daily rank IC 0.023, IR 0.12, positive on 56% of days. The top-minus-bottom bucket spread is 26.6 bps a day (monotonicity 0.90), and the IC rises to 0.082 at 30 days. Although Unravel files it under Momentum, its ranking has almost no correlation with plain 30-day momentum (-0.03), 3-day return, volatility or BTC beta, and 0.014 of the 0.023 IC survives the controls. It is the only new factor whose 1-day IC has strengthened over time: the second half of the sample gained 141% as much as the first. The net Sharpe breaks even at 29.6 bps one-way cost; all 6 tested variants have a positive Sharpe.
+
+Together with Position Pressure, this is the most convincing new factor: the smallest drawdowns, positive in 2026 on both venues, and largely independent of the existing momentum factors.
+
+By Unravel.
+
+`Read more <https://unravel.finance/portfolio/path_conviction.40>`__.
 
 Equity Factors
 ==============

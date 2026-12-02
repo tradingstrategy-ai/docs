@@ -11,7 +11,7 @@ Related topics include :doc:`Cryptocurrency <./cryptocurrency>` for crypto asset
 Crypto Multi-Factor Portfolios
 ==============================
 
-The portfolios in this section are published by `Unravel <https://unravel.finance/>`__, a Berlin- and London-based provider of cross-sectional crypto factors and multi-factor portfolios. Unravel publishes 5 multi-factor portfolios and 15 single-factor portfolios, each in Top 20, Top 30 and Top 40 market-cap universes. This section lists the multi-factor portfolios, one entry per portfolio type, using the Top 40 universe. The single-factor portfolios that they are built from are on the :doc:`Factor Examples <./factor-examples>` page. All of them share the same construction template:
+The portfolios in this section are published by `Unravel <https://unravel.finance/>`__, a Berlin- and London-based provider of cross-sectional crypto factors and multi-factor portfolios. Unravel publishes 7 multi-factor portfolios and 22 single-factor portfolios, each in Top 20, Top 30 and Top 40 market-cap universes. This section lists the multi-factor portfolios, one entry per portfolio type, using the Top 40 universe. The single-factor portfolios that they are built from are on the :doc:`Factor Examples <./factor-examples>` page. All of them share the same construction template:
 
 - **Universe**: the 40 largest crypto assets by market capitalisation, selected on a rolling basis and kept survivorship-bias free. The underlying factors are computed point-in-time over 400+ tickers.
 - **Signal**: several cross-sectional factor scores rank the coins and are combined into one portfolio.
@@ -287,6 +287,112 @@ Unravel also publishes a `two-page factsheet <https://raw.githubusercontent.com/
 By Unravel.
 
 `Read more <https://unravel.finance/portfolio/foundational_adaptive.40>`__.
+
+Unravel Prism
+-------------
+
+Prism is Unravel's first portfolio that changes its factor mix as market conditions change, released on 26 November 2026. Spectra and Foundational combine their factors in a fixed mix, and their Adaptive versions only scale total exposure up or down. Prism instead reweights eight sleeves of cross-sectional factors, leaning into the sleeves the current market rewards and away from those it punishes. The sleeves are continuation, reversal, carry, positioning, leverage, supply, trend and flow saturation. The book is hedged on its beta to BTC and ETH, and its exposure is scaled back automatically during drawdowns.
+
+How the portfolio is set up: the Top 40 universe, inverse-volatility sizing and daily rebalancing with hourly signal updates, like the other Unravel portfolios, but with dynamic sleeve weights, a BTC/ETH beta hedge and drawdown control. Average gross exposure is about 172% on Binance and 190% on Hyperliquid. Being beta-hedged rather than dollar-neutral, it carries a net long dollar exposure of about 20-35% on average. How the sleeve weights respond to market conditions is not published. Metrics were taken on 2026-12-02, later than the other portfolios on this page.
+
+.. list-table:: Key metrics, Top 40 universe, 0.05% transaction costs
+   :header-rows: 1
+   :widths: 40 30 30
+
+   * - Metric
+     - Binance
+     - Hyperliquid
+   * - Period
+     - Jan 1, 2020 – Dec 2, 2026
+     - Oct 29, 2024 – Dec 2, 2026
+   * - Sharpe ratio
+     - 3.40
+     - 3.19
+   * - CAGR
+     - 176.5%
+     - 138.5%
+   * - Max drawdown
+     - -17.8%
+     - -17.1%
+   * - Volatility (annualised)
+     - 31.3%
+     - 28.4%
+   * - Beta to BTC
+     - 0.04
+     - 0.02
+   * - Average daily turnover
+     - 61%
+     - 62.8%
+   * - Average gross exposure
+     - 172.1%
+     - 190.2%
+   * - 1-year CAGR
+     - 83.8%
+     - 52.8%
+   * - 2026 year-to-date
+     - 70.3%
+     - 40.2%
+
+Calendar-year returns on Binance: 2020 +378.6%, 2021 +922.0%, 2022 +19.9%, 2023 +16.7%, 2024 +272.5%, 2025 +163.0%, 2026 year-to-date +70.3%. The net Sharpe ratio breaks even at about 53 bps one-way cost.
+
+These are the highest numbers on the site, and they need the most caution. Prism was released on 26 November 2026, so practically every return shown, including the whole Hyperliquid window and a 2026 that was weak for Spectra and for several of the new single factors, is a backtest of a regime-switching model designed after the fact. A model that chooses which sleeves to weight is exactly where hindsight can enter, and nothing about the switching rule is public. Treat the record as a description of the design, and judge it on live returns from December 2026 onwards.
+
+By Unravel.
+
+`Read more <https://unravel.finance/portfolio/prism.40>`__.
+
+Unravel Prism Market-Neutral
+----------------------------
+
+Prism Market-Neutral holds the same eight dynamically weighted sleeves as Prism, made fully dollar- and beta-neutral for investors who want the factor premia without market exposure. Exposure is still scaled back during drawdowns.
+
+How the portfolio is set up: as Prism, but with the long and short sides balanced in both dollars and beta, so the average net exposure is close to 0%. Average gross exposure is about 170-180%. The Hyperliquid series starts on 2024-11-07.
+
+.. list-table:: Key metrics, Top 40 universe, 0.05% transaction costs
+   :header-rows: 1
+   :widths: 40 30 30
+
+   * - Metric
+     - Binance
+     - Hyperliquid
+   * - Period
+     - Jan 10, 2020 – Dec 2, 2026
+     - Nov 7, 2024 – Dec 2, 2026
+   * - Sharpe ratio
+     - 2.99
+     - 3.47
+   * - CAGR
+     - 129.2%
+     - 131.4%
+   * - Max drawdown
+     - -18.5%
+     - -17.9%
+   * - Volatility (annualised)
+     - 29.1%
+     - 25.1%
+   * - Beta to BTC
+     - 0.00
+     - -0.03
+   * - Average daily turnover
+     - 66.7%
+     - 70%
+   * - Average gross exposure
+     - 170.1%
+     - 180.1%
+   * - 1-year CAGR
+     - 113.7%
+     - 88.2%
+   * - 2026 year-to-date
+     - 100.7%
+     - 73.5%
+
+Calendar-year returns on Binance: 2020 +290.3%, 2021 +516.7%, 2022 +34.0%, 2023 +6.2%, 2024 +87.0%, 2025 +137.8%, 2026 year-to-date +100.7%. The net Sharpe ratio breaks even at about 41 bps one-way cost.
+
+The same caveat as for Prism applies: the portfolio was released in November 2026, so the whole record, including the 2026 year-to-date return of about +100%, is a backtest of a dynamically weighted model, not a live track record.
+
+By Unravel.
+
+`Read more <https://unravel.finance/portfolio/prism_market_neutral.40>`__.
 
 Crypto Factor Leadership and the Seven-Factor Composite
 -------------------------------------------------------
