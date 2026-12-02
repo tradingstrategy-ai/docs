@@ -6888,6 +6888,18 @@
     "short_description": "Using a newly assembled monthly UK equity dataset for 1869-2024, the authors build 16 Jegadeesh-Titman momentum strategies and condition them on business-cycle phases and the Caldara-Iacoviello geopolitical risk index. The 12-1 strategy earns 1.16% per month and remains profitable in both expansions and recessions. Recession strength comes mainly from sharper losses on prior losers. Lower geopolitical risk predicts higher next-month momentum returns after cycle, market and volatility controls, because high geopolitical risk lifts loser returns and compresses cross-sectional dispersion."
   },
   {
+    "title": "Why is the Memecoin Craze Bad for Crypto",
+    "authors": "Pedma",
+    "publication_year": 2025,
+    "download_page": "https://www.tradingresearchub.com/p/why-is-the-memecoin-craze-bad-for",
+    "source_file": "momentum.rst",
+    "included_in_index_at": "2026-12-02",
+    "filename": "why-is-the-memecoin-craze-bad-for-crypto.pdf",
+    "downloaded_at": "2026-12-02",
+    "download_failure_reason": null,
+    "short_description": "Argues that the proliferation of memecoins has dispersed crypto trading volume across many more assets, making momentum bursts rarer and weaker."
+  },
+  {
     "title": "Aperiodic: Democratizing Crypto Order Flow, Liquidity & Market Microstructure Metrics",
     "authors": "Mark Aron Szulyovszky, Daniel Szemerey",
     "publication_year": 2026,

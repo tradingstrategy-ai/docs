@@ -612,3 +612,14 @@ The article explains Minervini's four-stage market cycle of neglect, advance, to
 By Pedma.
 
 `Read the blog post <https://www.tradingresearchub.com/p/traders-tales-1-155-annual-return>`__.
+
+Why is the Memecoin Craze Bad for Crypto
+----------------------------------------
+
+A data-driven market report arguing that the memecoin boom has weakened crypto momentum. In March 2025, Bitcoin was back at November 2024 price levels and total crypto market capitalisation excluding the top 10 coins was at March 2021 levels. Meanwhile, the number of coins above $100M market capitalisation has grown exponentially, scattering trading volume across many more assets.
+
+Pedma shows how this volume dispersion has made momentum bursts less frequent and less pronounced than in earlier cycles, when attention was concentrated on fewer coins.
+
+By Pedma.
+
+`Read the blog post <https://www.tradingresearchub.com/p/why-is-the-memecoin-craze-bad-for>`__.
