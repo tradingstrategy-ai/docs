@@ -11808,6 +11808,18 @@
     "short_description": null
   },
   {
+    "title": "Testing a 2.41 Sharpe Trend Following Strategy — From Paper to Backtest",
+    "authors": "Pedma",
+    "publication_year": 2026,
+    "download_page": "https://www.tradingresearchub.com/p/testing-a-241-sharpe-trend-following",
+    "source_file": "trend-following.rst",
+    "included_in_index_at": "2026-12-02",
+    "filename": null,
+    "downloaded_at": null,
+    "download_failure_reason": "paywall",
+    "short_description": "Replicates a paper's 2.41-Sharpe trend-following strategy, starting from a daily binary-signal version and iterating. Compares the paper's claims with a practitioner's backtest."
+  },
+  {
     "title": "Testing the Low-of-Day Stop Loss Rule in Crypto Trend-Following",
     "authors": "Pedma",
     "publication_year": null,

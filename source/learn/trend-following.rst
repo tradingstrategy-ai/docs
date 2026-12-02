@@ -645,3 +645,14 @@ The specific signals are kept proprietary. The focus is on the long-term robustn
 By Pedma.
 
 `Read the blog post <https://www.tradingresearchub.com/p/one-net-or-fifteen>`__.
+
+Testing a 2.41 Sharpe Trend Following Strategy — From Paper to Backtest
+-----------------------------------------------------------------------
+
+Pedma tries to replicate a trend-following strategy from an academic paper that claims a Sharpe ratio of 2.41, asking how a trend model could reach such a figure. The paper trades intraday while the author's infrastructure rebalances daily. The article therefore starts from the simplest daily implementation with binary signals and iterates from there.
+
+The post documents the gap between paper results and a practitioner's backtest, and the author says the final iteration gives quite decent results. Full results are for paid subscribers.
+
+By Pedma.
+
+`Read the blog post <https://www.tradingresearchub.com/p/testing-a-241-sharpe-trend-following>`__.
