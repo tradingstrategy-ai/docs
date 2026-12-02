@@ -7524,6 +7524,18 @@
     "short_description": "Estimates the maximal Sharpe ratio directly using higher-order debiased GRS statistics and random matrix theory, without constructing the efficient portfolio. US equity estimates are approximately 7.4 overall and 5.0 excluding microcaps, gross of trading costs; ridge-regularized portfolios face a persistent shortfall. Upper-bound estimates depend on an additional assumption and coincide with lower bounds by construction in most broad-universe rolling windows."
   },
   {
+    "title": "The Jumpiness Problem",
+    "authors": "Pedma",
+    "publication_year": 2026,
+    "download_page": "https://www.tradingresearchub.com/p/the-jumpiness-problem",
+    "source_file": "portfolio-construction.rst",
+    "included_in_index_at": "2026-12-02",
+    "filename": "the-jumpiness-problem.pdf",
+    "downloaded_at": "2026-12-02",
+    "download_failure_reason": null,
+    "short_description": "Diagnoses turnover in a live crypto portfolio and finds that entering and exiting short-held positions drives most costs. Signal smoothing halved costs but lost more PnL than it saved, showing the jumpy signals carry real information."
+  },
+  {
     "title": "Trading Volume Alpha",
     "authors": "Ruslan Goyenko, Bryan T. Kelly, Tobias J. Moskowitz, Yinan Su, Chao Zhang",
     "publication_year": 2026,

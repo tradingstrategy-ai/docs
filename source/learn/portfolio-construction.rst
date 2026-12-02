@@ -596,3 +596,14 @@ The fix is a buffer band: a new candidate must have a signal at least 50% strong
 By Pedma.
 
 `Read the blog post <https://www.tradingresearchub.com/p/how-i-saved-600-trades-with-1-simple>`__.
+
+The Jumpiness Problem
+---------------------
+
+An exploratory study of what drives turnover in Pedma's live crypto portfolio, which was running at roughly 300x annual turnover. The author reviews the volatility-targeted position sizing formula and finds that daily changes in signal strength and in volatility forecasts are only weakly related to turnover. About 80% of traded volume comes from entering and exiting positions, and 58% of costs come from positions held for three days or less.
+
+Holding more positions barely helped, and requiring a 50% stronger signal before replacing a position hurt PnL more than it saved. Smoothing the output signal cut total costs by 52%, from $8.7k to $4.2k, but lost more performance than it saved, which shows the jumpy signals carry real information. The open question is how to reduce churn without discarding that information, ideally by comparing expected return after costs before each trade.
+
+By Pedma.
+
+`Read the blog post <https://www.tradingresearchub.com/p/the-jumpiness-problem>`__.
