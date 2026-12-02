@@ -5316,6 +5316,18 @@
     "short_description": "Tests Level-1 order-flow imbalance as an intraday alpha signal across twelve U.S. equity, ETF, and futures instruments using walk-forward Ridge regressions and a two-state HMM regime model. The signal has small but statistically positive out-of-sample information coefficients, yet at ten-second execution its gross edge is overwhelmed by bid-ask crossing costs. A holding-period analysis identifies 30 minutes as the minimum viable horizon under the stated cost model, while passive execution and richer order-book depth remain proposed extensions."
   },
   {
+    "title": "Proportional Portfolio Adjustment and the Price Impact of Flows",
+    "authors": "Carter Davis, Mahyar Kargar, Jiacui Li",
+    "publication_year": 2026,
+    "download_page": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7721058",
+    "source_file": "market-microstructure.rst",
+    "included_in_index_at": "2026-12-02",
+    "filename": "proportional-portfolio-adjustment-and-the-price-impact-of-flows.pdf",
+    "downloaded_at": "2026-12-02",
+    "download_failure_reason": null,
+    "short_description": "Shows with US mutual fund and 13F holdings that institutions adjust positions by similar percentages regardless of size, which mean-variance portfolio choice cannot explain, and adds a relative-entropy adjustment cost so the marginal cost depends on the percentage change. Through market clearing, this implies that buying 1% of shares outstanding moves prices similarly across firm sizes (flow-induced trading estimates of 2.7%-4.5% per quarter) while a fixed dollar order moves small stocks far more. The model fits price responses much better than mean-variance demand, but demand estimated from holdings disagrees with demand estimated from prices."
+  },
+  {
     "title": "Side, Not Price: How On-Chain Market Makers Manage Inventory, and What It Does to Prices",
     "authors": "Kethan S E",
     "publication_year": 2026,

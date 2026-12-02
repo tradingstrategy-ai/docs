@@ -666,3 +666,25 @@ After a sell quote fills, the author proposes sending a buy order to offset that
 By Boywus (@Boywus), December 1, 2026. The heading is an English rendering of the opening question.
 
 `Read the post <https://x.com/Boywus/status/2127602047306584346>`__.
+
+Proportional Portfolio Adjustment and the Price Impact of Flows
+---------------------------------------------------------------
+
+Carter Davis, Mahyar Kargar and Jiacui Li study how institutions resize their positions and what this means for the :term:`price impact` of capital flows. US mutual funds and 13F institutions trade far more dollars in their larger holdings but change positions by similar percentages regardless of size. Mean-variance portfolio choice explains neither this pattern nor how prices react to flow-induced trading. The authors add a relative-entropy (Kullback-Leibler) cost to the investor's objective, so the marginal cost of adjusting a position depends on its percentage change. The model keeps portfolio risk, reduces to mean-variance when the new cost is zero and to the Koijen-Yogo demand system when it dominates, and fits both institutional trading and flow-induced price responses much better than mean-variance demand.
+
+Our summary: the starting puzzle is simple. A fund holding $1M of one stock and $50M of another adjusts both by about the same percentage, so the larger position produces about fifty times as much trading. Within the same fund and quarter, the average trade is just under 0.2% of the portfolio in the smallest stocks and about 0.6% in the largest. Across investor types, a 1% larger position comes with a 0.6-0.8% larger weight change but almost no difference in percentage change. In a mean-variance model, the response to a change in expected returns does not depend on the starting position, so it cannot produce this. Through market clearing, proportional adjustment has a direct consequence for price impact. Large firms make up a large share of investors' portfolios, so more capital is ready to absorb a purchase. Buying 1% of shares outstanding therefore moves prices by a similar amount in small and large firms, while a fixed dollar order moves a small firm much more. The authors test this with flow-induced trading (FIT): the trades mutual funds make when they scale existing holdings up or down with inflows and outflows, a standard proxy for uninformed demand. For a trader the main use is capacity, not a signal. Impact scales with the fraction of the company traded, so a book sized in dollars gets expensive quickly in smaller names. This matches the gap between gross and net momentum returns in small caps in Noax's :doc:`Momentum <./momentum>` note "Momentum Earns More the Smaller the Stocks". Caveats the authors report themselves: demand estimated from holdings data does not agree with demand estimated from prices. The holdings-based coefficients imply price multipliers of 0.03-0.74 against FIT values of 1.65-5.91, so the model rests mainly on the price evidence. The fits to holdings compare the size of trades, not their direction. The relative-entropy cost could come from transaction costs, costly information or the stickiness of allocation decisions, and the paper does not separate these.
+
+Data and code: Thomson Reuters S12 mutual fund holdings and S34 13F holdings, linked with MFLINKS and CRSP prices, returns and volume, plus Chen-Zimmermann characteristics. The holdings sample runs 1991-2023 and is restricted to active portfolios: no ETFs or index funds, at least 50% annual active turnover, at least 40% active share, at least 20 positions and at least $10M AUM. That leaves 124-375 mutual funds and 572-1,218 13F institutions. The FIT regressions use the 2,000 largest US stocks, 2003Q2-2024Q4 (167,226 stock-quarters). The structural model solves market clearing over 91.3 million investor positions, 2008Q1-2024Q4. All data is from WRDS and no code is released.
+
+Key metrics:
+
+- FIT price impact of buying 1% of shares outstanding, across five size groups from smallest to largest: 2.71%, 2.85%, 2.95%, 3.19% and 4.47% over the quarter.
+- Fit to the fifteen size-by-volatility price moments (GMM J, lower is better): proportional demand 14.04 (p = 0.263), without the quadratic term 36.70, quadratic adjustment only 54.54, mean-variance 81.32. Without the quadratic term, cross-sectional R² falls from 0.785 to -1.129.
+- Fit to holdings: errors in percentage changes are 3-22% of the average observed adjustment, against 86-100% for mean-variance demand.
+- No trading strategy, Sharpe ratio or returns are reported.
+
+Mentioned by Ivan Blanco in `this LinkedIn post <https://www.linkedin.com/posts/ivanblancosanchez_a-fixed-dollar-order-moves-a-small-stock-share-7533832947267706880-Yifh/>`__: "My reading is that this is a capacity lesson more than a signal. If impact scales with the share of the company you trade, a book sized in dollars gets expensive quickly as you move down in size."
+
+By Carter Davis, Mahyar Kargar and Jiacui Li.
+
+`Read the paper <https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7721058>`__
