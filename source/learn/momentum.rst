@@ -590,3 +590,14 @@ The exploratory analysis compares daily returns per exchange, which are mostly a
 By Pedma.
 
 `Read the blog post <https://www.tradingresearchub.com/p/same-model-four-exchanges-four-different>`__.
+
+Research #20 - Kristjan Kullamägi, an 8-Figure Swing Trader
+-----------------------------------------------------------
+
+A profile of Kristjan Kullamägi, who reportedly grew a $9,000 account in 2013 to over $82 million by 2021. It covers his move from day trading to swing trading and his position sizing: positions of about 10-20% of the account, with 0.25-1% of the account at risk per trade.
+
+The article details his breakout setup. It needs a 30-100% move over a few weeks with rising 10, 20 and 50-day moving averages, followed by a two to eight week consolidation. The entry is on the breakout, with a stop at the low of the breakout bar that is never wider than the ATR. The strategy is then backtested on the top 20 cryptocurrencies by market capitalisation, with code for paid subscribers.
+
+By Pedma.
+
+`Read the blog post <https://www.tradingresearchub.com/p/research-20-kristjan-kullamagi-an>`__.

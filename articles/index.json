@@ -6660,6 +6660,18 @@
     "short_description": null
   },
   {
+    "title": "Research #20 - Kristjan Kullamägi, an 8-Figure Swing Trader",
+    "authors": "Pedma",
+    "publication_year": 2023,
+    "download_page": "https://www.tradingresearchub.com/p/research-20-kristjan-kullamagi-an",
+    "source_file": "momentum.rst",
+    "included_in_index_at": "2026-12-02",
+    "filename": null,
+    "downloaded_at": null,
+    "download_failure_reason": "paywall",
+    "short_description": "Profiles Kristjan Kullamägi's breakout swing trading setup and position sizing rules, then backtests the strategy on the top 20 cryptocurrencies by market capitalisation."
+  },
+  {
     "title": "Risk-Adjusted Momentum Oscillator (RAMO)",
     "authors": "EdgeTools",
     "publication_year": null,
