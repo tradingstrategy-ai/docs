@@ -12228,6 +12228,18 @@
     "short_description": "Applies hierarchical forecast reconciliation across a wavelet decomposition hierarchy so scale-level forecasts aggregate coherently to the total. Addresses the missing piece when forecasting each scale band separately and summing, where band forecasts can silently contradict the aggregate. Catalogued from the bibliographic record; author list and results unverified."
   },
   {
+    "title": "Euan Sinclair's Interview",
+    "authors": "Pedma",
+    "publication_year": 2024,
+    "download_page": "https://www.tradingresearchub.com/p/euan-sinclairs-interview",
+    "source_file": "volatility.rst",
+    "included_in_index_at": "2026-12-02",
+    "filename": null,
+    "downloaded_at": null,
+    "download_failure_reason": "paywall",
+    "short_description": "Summarises an interview with options trader Euan Sinclair on volatility trading, applying traditional strategies to crypto, Kelly-based sizing and stress-focused risk management."
+  },
+  {
     "title": "Faster Volatility Estimators and the Gross-versus-Net Trap",
     "authors": "DeltaDog (@the_delta_dog)",
     "publication_year": 2026,

@@ -735,3 +735,22 @@ The second half puts the model to work on a hypothetical SSVI equity surface. Th
 By Inflection Quant, 23 July 2026.
 
 `Read the article <https://inflectionquant.com/articles/local_vol/>`__.
+
+Euan Sinclair's Interview
+-------------------------
+
+A write-up of an interview with options trader and author Euan Sinclair. It traces his career from market making and quantitative position trading, through risk management, to trading his own capital, including applying traditional volatility strategies to cryptocurrencies.
+
+The key takeaways are:
+
+- Every trader is effectively trading volatility.
+- Time-tested methods beat novel ones.
+- Markets are best viewed as numbers and patterns rather than narratives.
+- Position sizing should blend the Kelly criterion with judgment.
+- Strategies should be judged by how they behave under stress, not only by profitability.
+
+The full interview notes are for paid subscribers.
+
+By Pedma.
+
+`Read the blog post <https://www.tradingresearchub.com/p/euan-sinclairs-interview>`__.
