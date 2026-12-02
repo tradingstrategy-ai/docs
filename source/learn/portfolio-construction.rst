@@ -574,3 +574,14 @@ Mentioned by Matthias Hanauer, one of the authors, in `this discussion <https://
 By David Blitz, Matthias X. Hanauer and Harald Lohre.
 
 `Read the paper <https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7771338>`__
+
+Sector Caps in Crypto — Do They Actually Help?
+----------------------------------------------
+
+On one day, memecoins caused 74% of a -6% loss in Pedma's volatility-weighted long/short crypto portfolio, while making up over 45% of gross exposure. After that day, the author tests whether sector exposure caps improve risk-adjusted returns. Memecoins and AI have the fattest return tails of all crypto sectors.
+
+On Hyperliquid perpetuals, a blanket 20% cap on every sector cut CAGR from 77.4% to 19.5% and Sharpe from 1.61 to 0.81, because crypto returns come largely from sector rotation. A 20% cap on short memecoin exposure only kept CAGR at 73.8%, nudged Sharpe up to 1.63 and shortened the longest drawdown from 145 to 97 days. A longer Binance spot test going back to 2017 confirmed the pattern.
+
+By Pedma.
+
+`Read the blog post <https://www.tradingresearchub.com/p/sector-caps-in-crypto-do-they-actually>`__.

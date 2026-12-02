@@ -7440,6 +7440,18 @@
     "short_description": null
   },
   {
+    "title": "Sector Caps in Crypto — Do They Actually Help?",
+    "authors": "Pedma",
+    "publication_year": 2026,
+    "download_page": "https://www.tradingresearchub.com/p/sector-caps-in-crypto-do-they-actually",
+    "source_file": "portfolio-construction.rst",
+    "included_in_index_at": "2026-12-02",
+    "filename": "sector-caps-in-crypto-do-they-actually-help.pdf",
+    "downloaded_at": "2026-12-02",
+    "download_failure_reason": null,
+    "short_description": "Tests sector exposure caps in a long/short crypto portfolio. Blanket 20% caps destroy returns because crypto alpha comes from sector rotation, while a targeted cap on short memecoin exposure roughly preserves returns and shortens drawdowns."
+  },
+  {
     "title": "Simple Dynamic Stock/Bond/Gold Portfolios",
     "authors": "Nikhil Devanathan, Alexandros E. Tzikas, Stephen P. Boyd",
     "publication_year": 2026,
