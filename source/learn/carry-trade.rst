@@ -402,3 +402,14 @@ Extreme funding readings are less persistent and mean revert faster than normal 
 By Pedma.
 
 `Read the blog post <https://www.tradingresearchub.com/p/dirty-crypto-carry-part-2>`__.
+
+Dirty Crypto Carry Part 3: The Money's in the Middle
+----------------------------------------------------
+
+The third part of the Dirty Crypto Carry series revisits the funding carry signal after the first model turned over more than 100x its capital a year. Rather than judging the signal by backtest equity curves, which are prone to path dependency and luck, the author evaluates it by its average forward returns. The horizon is the one to five day window where funding was shown to be sticky.
+
+The article stresses that price movement matters, not only the funding collected. The two legs of a long/short carry book, such as BTC against DOGE, have very different volatility, so forward returns need to be normalised to compare assets like for like. The title points to the middle of the funding distribution, rather than the extremes, as where the money is. Full results are for paid subscribers.
+
+By Pedma.
+
+`Read the blog post <https://www.tradingresearchub.com/p/dirty-crypto-carry-part-3-the-moneys>`__.
