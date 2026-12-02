@@ -607,3 +607,20 @@ Holding more positions barely helped, and requiring a 50% stronger signal before
 By Pedma.
 
 `Read the blog post <https://www.tradingresearchub.com/p/the-jumpiness-problem>`__.
+
+Top Takes of Giuseppe Paleologo's Interview - Part 1
+----------------------------------------------------
+
+A summary of a podcast interview with Giuseppe Paleologo ("Gappy"), a quantitative researcher who has worked at Axioma, Citadel, Millennium and HRT. The interview covers how multi-manager funds support portfolio managers through central services: hedging, factor models, internal alpha capture and portfolio management advice.
+
+The takeaways are:
+
+- A drawdown can't be diagnosed without knowing the portfolio's factor exposures.
+- Most PnL comes from being on the right side of bets rather than from sizing skill.
+- Hedging factor risk can improve risk-adjusted performance by 10-50%.
+- It's unclear whether portfolio managers should be paid for factor exposures such as momentum.
+- Scaling to billions at a Sharpe ratio of 2 is harder than running a Sharpe-10 strategy that makes $50 million.
+
+By Pedma.
+
+`Read the blog post <https://www.tradingresearchub.com/p/top-takes-of-giuseppe-paleologos>`__.

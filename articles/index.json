@@ -7560,6 +7560,18 @@
     "short_description": "Diagnoses turnover in a live crypto portfolio and finds that entering and exiting short-held positions drives most costs. Signal smoothing halved costs but lost more PnL than it saved, showing the jumpy signals carry real information."
   },
   {
+    "title": "Top Takes of Giuseppe Paleologo's Interview - Part 1",
+    "authors": "Pedma",
+    "publication_year": 2024,
+    "download_page": "https://www.tradingresearchub.com/p/top-takes-of-giuseppe-paleologos",
+    "source_file": "portfolio-construction.rst",
+    "included_in_index_at": "2026-12-02",
+    "filename": "top-takes-of-giuseppe-paleologos-interview-part-1.pdf",
+    "downloaded_at": "2026-12-02",
+    "download_failure_reason": null,
+    "short_description": "Summarises Giuseppe Paleologo's views on factor models, hedging, position sizing and scaling at multi-manager hedge funds, with lessons on separating alpha from factor exposure."
+  },
+  {
     "title": "Trading Volume Alpha",
     "authors": "Ruslan Goyenko, Bryan T. Kelly, Tobias J. Moskowitz, Yinan Su, Chao Zhang",
     "publication_year": 2026,
