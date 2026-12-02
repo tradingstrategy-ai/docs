@@ -436,3 +436,19 @@ The learning tasks are to optimise fund trading strategies, to optimise investor
 By Aymeric Vié.
 
 `Watch the presentation <https://slideslive.com/38985923/evology-an-empiricallycalibrated-market-ecology-agentbased-model-for-trading-strategy-search>`__.
+
+The Alpha Advantage: Finding Edge in Modern Markets
+---------------------------------------------------
+
+An overview of where trading alpha comes from and how to build a portfolio of alphas. Pedma distinguishes alpha from beta and lists the main sources of edge:
+
+- Pricing inefficiencies in less liquid markets.
+- Supply and demand imbalances, such as month-end rebalancing flows and liquidation cascades.
+- Providing market services, such as liquidity and risk transfer.
+- Informational advantages.
+
+The second half moves to implementation. It covers a positioning-based alpha strategy, an expected value framework for continuously evaluating positions, combining alphas at the portfolio level, and developing and testing alpha strategies by starting simple and adding complexity.
+
+By Pedma.
+
+`Read the blog post <https://www.tradingresearchub.com/p/the-alpha-advantage-finding-edge>`__.

@@ -1260,6 +1260,18 @@
     "short_description": "Simplified Chinese X post (the PDF includes the English auto-translation and screenshots) measuring a Python-to-Rust rewrite of an Arcus-maker/Lighter-IOC-hedge SPY perp arbitrage bot. Client-side latency falls about 3x (from 47 ms to 26 ms to exchange acknowledgement), but end-to-end time to the hedge fill only drops from 455 to 419 ms because Lighter's matching takes about 90% of the round trip, so Rust saves just 3-4%. The quoted PnL table shows tiny, early-stage results (+$1.19 on about $69K of volume for the latest configuration, -$9.59 on about $263K overall)."
   },
   {
+    "title": "The Alpha Advantage: Finding Edge in Modern Markets",
+    "authors": "Pedma",
+    "publication_year": 2025,
+    "download_page": "https://www.tradingresearchub.com/p/the-alpha-advantage-finding-edge",
+    "source_file": "algorithmic-trading.rst",
+    "included_in_index_at": "2026-12-02",
+    "filename": "the-alpha-advantage-finding-edge-in-modern-markets.pdf",
+    "downloaded_at": "2026-12-02",
+    "download_failure_reason": null,
+    "short_description": "Outlines the main sources of trading alpha (inefficiencies, flow imbalances, market services and information) and an expected value framework for implementing and combining them."
+  },
+  {
     "title": "The CoinAlg Bind: Profitability-Fairness Tradeoffs in Collective Investment Algorithms",
     "authors": null,
     "publication_year": null,
