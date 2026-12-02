@@ -2196,6 +2196,18 @@
     "short_description": "An X thread arguing that raw perpetual funding rates make a noisy factor because funding baselines differ structurally across tokens, so absolute cross-sectional comparison measures how retail-driven a token is rather than how crowded it is; the fix is a per-token rolling Z-score before cross-sectional ranking, plus an open-interest-weighted composite across Binance, Bybit, OKX and Hyperliquid. Open interest and price are used as cross-validation: high funding with rising OI means crowding is still accumulating while high funding with falling OI means it is clearing, and funding that stays high while price stalls signals longs paying an expensive carry. The author notes these crowding factors decay fast, suiting short- to medium-horizon swing strategies rather than daily-or-slower CTA rebalancing."
   },
   {
+    "title": "Dirty Crypto Carry — Part 1",
+    "authors": "Pedma",
+    "publication_year": 2026,
+    "download_page": "https://www.tradingresearchub.com/p/dirty-crypto-carry-part-1",
+    "source_file": "carry-trade.rst",
+    "included_in_index_at": "2026-12-02",
+    "filename": null,
+    "downloaded_at": null,
+    "download_failure_reason": "paywall",
+    "short_description": "Tests a naive cross-sectional funding carry strategy (long low-funding, short high-funding perps) on Hyperliquid, which the author has traded live for points farming at roughly break-even. Starts by examining how funding payments are distributed across assets."
+  },
+  {
     "title": "Dissecting Investment Strategies in the Cross Section and Time Series",
     "authors": null,
     "publication_year": null,

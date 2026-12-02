@@ -380,3 +380,14 @@ By Lockstep (@lockstep_eth), published November 24, 2026.
 Mentioned by Lockstep in `this discussion <https://x.com/lockstep_eth/status/2125243410680258876>`__, which announces the product launch and highlights the options and perpetuals hedge, historical performance and execution workflow.
 
 `Read the article <https://x.com/i/article/2124600178686496768>`__.
+
+Dirty Crypto Carry — Part 1
+---------------------------
+
+First article in Pedma's Trading Research Hub series on a "dirty" funding rate carry trade on Hyperliquid perpetuals. The author has been running a cross-sectional carry book by hand on a points-farming perp DEX without an API: long the lowest-funding coins and short the highest-funding coins. The book has done over $3M of volume on a roughly $12.5k account at about break-even, and the article sets out to test whether the strategy actually works before scaling it.
+
+The article explains how perpetual funding pays the side that pushes price back towards spot, and why a simple long-low/short-high funding spread looks attractive for points programmes that reward open interest. It then starts examining how funding payments are distributed across Hyperliquid assets. The full backtest is for paid subscribers.
+
+By Pedma.
+
+`Read the blog post <https://www.tradingresearchub.com/p/dirty-crypto-carry-part-1>`__.
