@@ -601,3 +601,14 @@ The article details his breakout setup. It needs a 30-100% move over a few weeks
 By Pedma.
 
 `Read the blog post <https://www.tradingresearchub.com/p/research-20-kristjan-kullamagi-an>`__.
+
+Traders' Tales #1 - 155% Annual Return Trading Stocks: Mark Minervini
+---------------------------------------------------------------------
+
+The first post of the Traders' Tales series, which reviews traders with notable track records. It covers Mark Minervini's results, including 220% a year from 1994 to 2000 and U.S. Investing Championship wins in 1997 and 2021. It also covers his Specific Entry Point Analysis (SEPA) framework, whose five elements are a price uptrend, improving earnings and margins, a catalyst, a low-risk entry base and stop-loss based exits.
+
+The article explains Minervini's four-stage market cycle of neglect, advance, topping and decline, defined relative to the 200-day moving average. He only buys in stage 2, at pivot points such as cup-and-handle breakouts. The article ends with his emphasis on tight stop losses and risk mitigation.
+
+By Pedma.
+
+`Read the blog post <https://www.tradingresearchub.com/p/traders-tales-1-155-annual-return>`__.

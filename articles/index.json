@@ -6816,6 +6816,18 @@
     "short_description": "This paper documents strong time-series and cross-sectional momentum in the long-short returns of a comprehensive sample of anomalies, finding that strategies exploiting this persistence deliver significant abnormal returns unexplained by traditional asset pricing models. The momentum in anomaly returns dissipates but does not reverse in the long run, consistent with limits-to-arbitrage and slow-moving capital, with the level and persistence of anomaly returns positively related to idiosyncratic volatility."
   },
   {
+    "title": "Traders' Tales #1 - 155% Annual Return Trading Stocks: Mark Minervini",
+    "authors": "Pedma",
+    "publication_year": 2024,
+    "download_page": "https://www.tradingresearchub.com/p/traders-tales-1-155-annual-return",
+    "source_file": "momentum.rst",
+    "included_in_index_at": "2026-12-02",
+    "filename": "traders-tales-1-155-annual-return-trading-stocks-mark-minervini.pdf",
+    "downloaded_at": "2026-12-02",
+    "download_failure_reason": null,
+    "short_description": "Reviews Mark Minervini's SEPA momentum stock-trading framework, his four-stage market cycle with stage-2 pivot entries, and his stop-loss-centred risk management."
+  },
+  {
     "title": "Two Centuries of Multi-Asset Momentum",
     "authors": "Geczy and Samonov",
     "publication_year": null,
