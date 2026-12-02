@@ -585,3 +585,14 @@ On Hyperliquid perpetuals, a blanket 20% cap on every sector cut CAGR from 77.4%
 By Pedma.
 
 `Read the blog post <https://www.tradingresearchub.com/p/sector-caps-in-crypto-do-they-actually>`__.
+
+How I Saved 600 Trades With 1 Simple Filter
+-------------------------------------------
+
+Pedma's best live crypto strategy holds a fixed top-20 ranking of signals, and churn at the selection boundary created a 7.7% annual cost drag with a median holding period of two days. Almost 90% of costs came from round trips within three days. 90% of exits happened only because an asset dropped out of the top ranks, and over 900 trades re-entered within three days.
+
+The fix is a buffer band: a new candidate must have a signal at least 50% stronger than the incumbent's to replace it. This removed about 600 trades and 34% of whipsaw events and cut trading costs by around 15%, lowering the annual drag to 6.6%. The median holding period rose to three days, and returns stayed stable or slightly improved.
+
+By Pedma.
+
+`Read the blog post <https://www.tradingresearchub.com/p/how-i-saved-600-trades-with-1-simple>`__.

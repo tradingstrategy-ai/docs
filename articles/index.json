@@ -7392,6 +7392,18 @@
     "short_description": null
   },
   {
+    "title": "How I Saved 600 Trades With 1 Simple Filter",
+    "authors": "Pedma",
+    "publication_year": 2026,
+    "download_page": "https://www.tradingresearchub.com/p/how-i-saved-600-trades-with-1-simple",
+    "source_file": "portfolio-construction.rst",
+    "included_in_index_at": "2026-12-02",
+    "filename": "how-i-saved-600-trades-with-1-simple-filter.pdf",
+    "downloaded_at": "2026-12-02",
+    "download_failure_reason": null,
+    "short_description": "A rank-based crypto strategy lost most of its trading costs to churn at the top-N selection boundary. A buffer band requiring a 50% stronger signal to replace a holding removed 600 trades and cut costs by about 15% without hurting returns."
+  },
+  {
     "title": "Mitigating Return Drag and Regime Whipsaws in Sector Rotation: An Asymmetric Downside-Aware Nested Clustered Optimization Framework",
     "authors": "Supriadi",
     "publication_year": 2026,
