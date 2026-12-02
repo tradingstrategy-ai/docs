@@ -5371,9 +5371,9 @@
     "source_file": "market-microstructure.rst",
     "included_in_index_at": "2026-11-30",
     "filename": "market-impact-when-everyone-can-see-your-wallet.pdf",
-    "downloaded_at": "2026-11-30",
+    "downloaded_at": "2026-12-02",
     "download_failure_reason": null,
-    "short_description": "Part 4 of a series testing Bonart's diffusive market-impact theory on Hyperliquid, where every trade carries a public wallet address. It splits post-trade drift into lead-lag from the primary venue, wallet-specific information and a possible identity term, and finds that wallet informedness rankings are persistent at 10 seconds (rank correlation 0.43-0.47 between sample halves) but pure noise at one hour (0.03-0.04). This suggests wallet-aware quoting for makers and a seconds-scale signal for takers rather than hourly smart-wallet copy trading; the impact floor, maker-loss and cost-model results are paywalled."
+    "short_description": "Part 4 of a series testing Bonart's diffusive market-impact theory on Hyperliquid, where every trade carries a public wallet address. Wallet informedness rankings persist at 10 seconds (rank correlation 0.43-0.47) but not at one hour; only the top quintile carries an impact floor, and makers earn about 1 bp against the bottom quintiles and lose about 1 bp against the top ones. Prices move faster after informed wallets trade, though this is not yet separable from information, and the series closes with a cost model of half-spread + 0.8 x sigma x sqrt(Q / (HL + Binance volume))."
   },
   {
     "title": "Market Liquidity",
