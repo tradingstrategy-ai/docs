@@ -11196,6 +11196,18 @@
     "short_description": null
   },
   {
+    "title": "Seasonal Shifts in Crypto: From September's Silence to Q4's Rally",
+    "authors": "Pedma",
+    "publication_year": 2023,
+    "download_page": "https://www.tradingresearchub.com/p/seasonal-shifts-in-crypto-from-septembers",
+    "source_file": "technical-indicators.rst",
+    "included_in_index_at": "2026-12-02",
+    "filename": "seasonal-shifts-in-crypto-from-septembers-silence-to-q4s-rally.pdf",
+    "downloaded_at": "2026-12-02",
+    "download_failure_reason": null,
+    "short_description": "Looks at crypto seasonality since 2011: September is historically the weakest month and Q4 the strongest. Also checks whether first-half returns predict the second half, as context rather than a trading signal."
+  },
+  {
     "title": "Seasonality in Bitcoin Intraday Trend Trading",
     "authors": "Concretum Research",
     "publication_year": null,

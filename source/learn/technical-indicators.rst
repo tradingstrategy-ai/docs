@@ -204,3 +204,14 @@ The article applies systematic testing methodology to determine if Bitcoin's ret
 By Pedma.
 
 `Read the blog post <https://www.tradingresearchub.com/p/research-article-28-turn-of-the-month>`__.
+
+Seasonal Shifts in Crypto: From September's Silence to Q4's Rally
+-----------------------------------------------------------------
+
+A short seasonality study of crypto market returns since 2011. September has historically been the weakest month and Q4 the strongest quarter, and two weak Q4s in a row have usually been followed by a strong one.
+
+The post also checks whether a positive first half of the year predicts a positive second half. The author stresses the small sample and uses these statistics as context for being ready to act, not as trading signals.
+
+By Pedma.
+
+`Read the blog post <https://www.tradingresearchub.com/p/seasonal-shifts-in-crypto-from-septembers>`__.
