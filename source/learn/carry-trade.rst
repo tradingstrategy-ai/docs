@@ -413,3 +413,14 @@ The article stresses that price movement matters, not only the funding collected
 By Pedma.
 
 `Read the blog post <https://www.tradingresearchub.com/p/dirty-crypto-carry-part-3-the-moneys>`__.
+
+Why Is the WTIOIL Contract on Hyperliquid Paying -400% Funding?
+---------------------------------------------------------------
+
+An explainer on why the WTIOIL-USDC perpetual on Hyperliquid, deployed by trade.xyz, paid 200-400% annualised funding to longs in April 2026. The contract's oracle tracks the front-month CME WTI crude oil future. With the oil futures curve in steep backwardation, the perpetual traded at a sticky discount to the front month ahead of the scheduled roll to the June contract.
+
+The article walks through contango and backwardation and the deployer's documented roll schedule. It then runs a back-of-the-envelope arbitrage: shorting the perpetual and buying the June future captures about $729 of basis on $10,000. Paying roughly $725 in funding over the roll window wipes that out even before fees and market impact.
+
+By Pedma.
+
+`Read the blog post <https://www.tradingresearchub.com/p/why-is-the-wtioil-contract-on-hyperliquid>`__.
