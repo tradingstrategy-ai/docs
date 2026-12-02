@@ -634,3 +634,14 @@ Mentioned by Petr Podhajsky in `this LinkedIn post <https://www.linkedin.com/pos
 By Peter, CrackingMarkets.
 
 `Read the blog post <https://www.crackingmarkets.com/intraday-breakout-details-that-matter-exits-slippage-and-0dte-options/>`__.
+
+One Net or Fifteen
+------------------
+
+Pedma makes the case for turning a single-signal trend model into a multi-signal continuous model. The analogy is a fisherman choosing between one small net and many nets and boats to harvest a known effect. The article covers converting one of the author's live crypto trend models into a blend of continuous signals selected by information coefficient (IC).
+
+The specific signals are kept proprietary. The focus is on the long-term robustness of the method, including the hedge it gives against construction risk, which the author says nobody quantifies. Full content is for paid subscribers.
+
+By Pedma.
+
+`Read the blog post <https://www.tradingresearchub.com/p/one-net-or-fifteen>`__.

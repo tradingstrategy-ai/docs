@@ -11712,6 +11712,18 @@
     "included_in_index_at": "2026-08-05"
   },
   {
+    "title": "One Net or Fifteen",
+    "authors": "Pedma",
+    "publication_year": 2026,
+    "download_page": "https://www.tradingresearchub.com/p/one-net-or-fifteen",
+    "source_file": "trend-following.rst",
+    "included_in_index_at": "2026-12-02",
+    "filename": null,
+    "downloaded_at": null,
+    "download_failure_reason": "paywall",
+    "short_description": "Makes the case for capturing a crypto trend effect with many continuous signals selected by information coefficient instead of a single signal, treating signal diversity as a hedge against construction risk."
+  },
+  {
     "title": "Quantitative Evaluation of Volatility-Adaptive Trend-Following Models in Cryptocurrency Markets",
     "authors": null,
     "publication_year": null,
