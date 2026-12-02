@@ -6684,6 +6684,18 @@
     "short_description": null
   },
   {
+    "title": "Same Model, Four Exchanges, Four Different Stories",
+    "authors": "Pedma",
+    "publication_year": 2026,
+    "download_page": "https://www.tradingresearchub.com/p/same-model-four-exchanges-four-different",
+    "source_file": "momentum.rst",
+    "included_in_index_at": "2026-12-02",
+    "filename": null,
+    "downloaded_at": null,
+    "download_failure_reason": "paywall",
+    "short_description": "Runs one crypto momentum model on Binance, Kraken, Hyperliquid and Extended and finds large performance differences between exchanges. Investigates exchange-specific losses such as a 15% Binance-only drawdown in November 2025."
+  },
+  {
     "title": "Simple Crypto Momentum Strategy: Buying Corrections",
     "authors": "Pavel (Robuxio)",
     "publication_year": null,

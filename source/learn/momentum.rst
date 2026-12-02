@@ -579,3 +579,14 @@ Key metrics: The benchmark 12-1 winner-minus-loser portfolio earns 1.16% per mon
 Mentioned by Ralph Sueppel in `this discussion <https://x.com/macro_synergy/status/2126217711839756291>`__, where he highlights the short leg's role in recessions and the link between lower geopolitical risk and stronger subsequent momentum returns.
 
 `Read the paper <https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7691978>`__
+
+Same Model, Four Exchanges, Four Different Stories
+--------------------------------------------------
+
+Pedma runs the same crypto momentum model on Binance, Kraken, Hyperliquid and Extended and finds large differences between the simulated equity curves, especially between decentralised and centralised exchanges. The author argues the DEX/CEX distinction itself is probably not the root cause. The more likely drivers are second-order effects that newer exchanges create.
+
+The exploratory analysis compares daily returns per exchange, which are mostly aligned. It then drills into early November 2025, when only the Binance book lost over 15% in a day, and traces the divergence to the positions held there. The rest of the analysis is for paid subscribers.
+
+By Pedma.
+
+`Read the blog post <https://www.tradingresearchub.com/p/same-model-four-exchanges-four-different>`__.
