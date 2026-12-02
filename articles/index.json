@@ -2208,6 +2208,18 @@
     "short_description": "Tests a naive cross-sectional funding carry strategy (long low-funding, short high-funding perps) on Hyperliquid, which the author has traded live for points farming at roughly break-even. Starts by examining how funding payments are distributed across assets."
   },
   {
+    "title": "Dirty Crypto Carry — Part 2",
+    "authors": "Pedma",
+    "publication_year": 2026,
+    "download_page": "https://www.tradingresearchub.com/p/dirty-crypto-carry-part-2",
+    "source_file": "carry-trade.rst",
+    "included_in_index_at": "2026-12-02",
+    "filename": "dirty-crypto-carry-part-2.pdf",
+    "downloaded_at": "2026-12-02",
+    "download_failure_reason": null,
+    "short_description": "Hyperliquid funding rates are sticky for about five days, but extreme readings decay faster and cluster in low-volume coins. Carry harvesting should be restricted to the liquid universe rather than chasing the highest rates."
+  },
+  {
     "title": "Dissecting Investment Strategies in the Cross Section and Time Series",
     "authors": null,
     "publication_year": null,

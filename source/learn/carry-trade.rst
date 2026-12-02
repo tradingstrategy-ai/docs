@@ -391,3 +391,14 @@ The article explains how perpetual funding pays the side that pushes price back 
 By Pedma.
 
 `Read the blog post <https://www.tradingresearchub.com/p/dirty-crypto-carry-part-1>`__.
+
+Dirty Crypto Carry — Part 2
+---------------------------
+
+The second part of the Dirty Crypto Carry series studies the statistical properties of Hyperliquid funding rates before building a strategy. Today's funding predicts funding up to about five days ahead, after which the correlation decays. A one to five day holding window is therefore where the carry can reasonably be expected to be collected.
+
+Extreme funding readings are less persistent and mean revert faster than normal readings. The author's own attempts to chase the highest rates ran into fast decay and illiquid order books. Using dollar volume as a liquidity proxy, low-volume coins turn out to be a "factory of outliers" with much higher funding variance. The conclusion is to restrict the carry signal to the most liquid universe instead of chasing the juiciest rates.
+
+By Pedma.
+
+`Read the blog post <https://www.tradingresearchub.com/p/dirty-crypto-carry-part-2>`__.
