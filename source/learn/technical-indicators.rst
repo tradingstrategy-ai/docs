@@ -215,3 +215,32 @@ The post also checks whether a positive first half of the year predicts a positi
 By Pedma.
 
 `Read the blog post <https://www.tradingresearchub.com/p/seasonal-shifts-in-crypto-from-septembers>`__.
+
+Do Crypto Calendar Effects Actually Work?
+-----------------------------------------
+
+dima (@dima_quant) tests 14 pieces of crypto calendar folklore and economically motivated calendar effects on Bitcoin. The tests cover Uptober, the day of the week, Monday undoing the weekend, the 10am New York dump, US hours selling while Asia buys, CME gaps, three red days, the full moon as a control, turn of the month, paydays, the day before scheduled Fed decisions, funding time, option expiry and Fed-day volatility. The rules were written down before running anything. Each claim gets one test against the rest of the same day, week or month, plus a correction for testing many claims at once (corrected p must be below 0.05), and the effect must point the same way in 2017–2021 and 2022–2026. The data is Binance spot hourly Bitcoin from August 2017 to November 2026, Bitstamp daily prices back to 2011 for the monthly test, and an untouched Bitstamp 2013–2017 sample for a final out-of-sample check.
+
+Our summary: none of the ten return effects passes. October was up in 10 of 16 years, but February beats it by the median, and November wins the average only because of +450% in November 2013; at its current size Uptober would need about 185 Octobers to tell apart from luck. The 10am dump was 1.1 bps a day over the whole sample and −4.7 and −6.4 bps in 2024 and 2025, inside the noise and below a 10 bps round trip. The day before the Fed came closest: Bitcoin rose 60% of the time in the 24 hours before 73 scheduled statements, +0.70% on average against +0.12% on other weekdays, but the corrected p is 0.79, it has been flat since 2024 and it was absent in 2013–2017. Funding time shows a real but tiny 1.6 bps move against the paying side in the hour before each payment. What the calendar does predict is volatility: weekends run at 0.81x weekday volatility (0.76x in 2013–2016 too), the 9–11am New York open at 1.29x (about 1.75x since 2024, but not before 2017), and the two hours after a Fed statement at 2.00x since 2020.
+
+Each return claim was then turned into the simplest trade in its claimed direction at 5 bps per side, with a Sharpe ratio above 0.5 after costs in both halves as the bar. Before costs several look tempting (SR 0.59–0.76 while in the market only 2–14% of the time), but none survives. Long on Mondays came closest, with an SR of 0.57 in 2017–2021 and 0.49 since, but it depends on using UTC days (0.26 with a New York midnight) and funding on a long perp drops it further. The author's conclusion is to use the calendar for stops, sizing and risk, not direction. Strategies and Sharpe ratios after costs, decoded from the growth-of-$1 chart in the thread (Bitcoin spot, August 2017 – November 2026, unless noted):
+
+- **Uptober**: long every October; Bitstamp 2011–2026; SR 0.49.
+- **Day of the week (Monday pumps)**: long on Mondays; SR 0.53.
+- **Monday undoes the weekend**: on Monday, fade the weekend's move; SR −0.80.
+- **The 10am dump**: short 9–11am New York; SR −1.21.
+- **US hours sell, Asia buys**: long outside US hours; SR 0.26.
+- **Full moon (control)**: long around new moons; SR 0.07.
+- **Turn of the month**: long the last day and the first three days of the month; SR 0.58.
+- **Paydays**: long the 1st–2nd and 15th–16th; SR 0.55.
+- **The day before the Fed**: long the 24 hours before scheduled Fed decisions; SR 0.51.
+- **Funding time**: against the funding payer in the last hour before payment; September 2019 – October 2026; SR −4.27.
+- **For comparison, holding Bitcoin**: SR 0.73.
+
+Split by period in the article, Uptober had an SR of 0.38 in 2011–2018 and 0.68 in 2019–2026, turn of the month 1.28 then −0.31, paydays 0.82 then 0.19, and the day before the Fed 0.63 then 0.36. After costs, that last trade made +0.60% per trade, 8 times a year: +49% over nine years with a 14% maximum drawdown. Shorting the 10am dump every day turns $1 into 7 cents.
+
+The author summarised the article in `this X thread <https://x.com/dima_quant/status/2128182222054175056>`__: "None of the 10 return effects passed", Uptober is not the best month, the 10am dump was noise and smaller than costs, no return claim held up on older data while weekend calm did, and "the calendar predicts volatility, not direction".
+
+By dima (@dima_quant).
+
+`Read the blog post <https://dimaquant.substack.com/p/do-crypto-calendar-effects-actually>`__.

@@ -11148,6 +11148,18 @@
     "short_description": null
   },
   {
+    "title": "Do Crypto Calendar Effects Actually Work?",
+    "authors": "dima (@dima_quant)",
+    "publication_year": 2026,
+    "download_page": "https://dimaquant.substack.com/p/do-crypto-calendar-effects-actually",
+    "source_file": "technical-indicators.rst",
+    "included_in_index_at": "2026-12-03",
+    "filename": "do-crypto-calendar-effects-actually-work.pdf",
+    "downloaded_at": "2026-12-03",
+    "download_failure_reason": null,
+    "short_description": "Tests 14 crypto calendar effects on Bitcoin (Uptober, day of the week, the 10am New York dump, US versus Asia hours, full moon, turn of the month, paydays, the day before the Fed, funding time and others) with pre-registered rules, a multiple-testing correction, a split-half consistency check, trades at 5 bps per side and an untouched 2013–2017 Bitstamp sample. None of the ten return effects passes and none is worth trading; long on Mondays came closest (SR 0.57 then 0.49) but depends on the UTC day boundary. The calendar predicts volatility rather than direction: weekends are calmer (0.81x), the US open and Fed afternoons are wilder, so the author uses it for stops and sizing only."
+  },
+  {
     "title": "Does Bitcoin's January Performance Predict the Rest of the Year?",
     "authors": null,
     "publication_year": null,
