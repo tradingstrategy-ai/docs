@@ -4320,6 +4320,18 @@
     "short_description": "This ETH Zurich bachelor's thesis builds a precise backtester based on the original Uniswap V3 smart contract and uses it to evaluate eleven concentrated liquidity provision strategies on the USDC-ETH pool with a 0.05% fee. The study finds that strategies perform well when ETH price is rising but poorly in down markets, and also analyzes the delta exposure of different liquidity provision approaches."
   },
   {
+    "title": "Reconstructing the Lighter Liquidity Provider Strategy",
+    "authors": "filo (@petitfilo), Quote",
+    "publication_year": 2026,
+    "download_page": "https://x.com/petitfilo/status/2128888128282796293",
+    "source_file": "liquidity-provision.rst",
+    "included_in_index_at": "2026-12-04",
+    "filename": "reconstructing-the-lighter-liquidity-provider-strategy.pdf",
+    "downloaded_at": "2026-12-04",
+    "download_failure_reason": null,
+    "short_description": "Reverse-engineers the Lighter Liquidity Provider (LLP) vault from 7.7 days of public order, fill and position data: LLP quotes stacked fixed-size price grids that reprice only at the edge, anchored to Binance futures for crypto and gold, with inventory steered via touch quotes and ladder display rather than grid size. A short rule set reproduces 83% of its resting orders out of sample; fills keep about 2 bps after five minutes on weekdays, and the vault has made $25.6M cumulative perp profit since January 2025."
+  },
+  {
     "title": "What Drives Liquidity on Decentralized Exchanges? Evidence from the Uniswap Protocol",
     "authors": null,
     "publication_year": null,

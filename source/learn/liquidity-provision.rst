@@ -147,3 +147,18 @@ Mentioned by `cryppi <https://x.com/cryppimagic>`__ in `this discussion <https:/
 By `路克 (0xLUKE777crypt) <https://x.com/0xLUKE777crypt>`__.
 
 `Read the post <https://x.com/0xLUKE777crypt/status/2115621807562821745>`__
+
+Reconstructing the Lighter Liquidity Provider Strategy
+------------------------------------------------------
+
+An X article by filo of Quote that reverse-engineers the quoting rules of the Lighter Liquidity Provider (LLP), the public market making vault behind most of the order book depth on the Lighter perpetual DEX. Lighter publishes every LLP fill, every resting order with its owner, and the vault's positions and PnL. The authors recorded this data for 7.7 days in November 2026, together with Binance futures prices, and asked whether the strategy is simple enough to write down and simulate. They find it is.
+
+Our summary: LLP does not recentre its quotes around a fair price like a textbook market maker. It keeps one to four stacked layers of fixed grids per market. Each layer has a fixed dollar size at evenly spaced price levels, for example $666,667 every 2 bps on Bitcoin, more than 70 levels deep. When the anchor price crosses the next grid point, LLP adds a level at the inner edge and drops the deepest one, and every other order stays where it is. For Bitcoin, Ether, Solana and gold the anchor is Binance futures. LLP moves a few hundred milliseconds after Binance, and Lighter's own mid then follows LLP. Equity, index and FX markets track an outside feed. On weekends, when spot gold is shut, LLP nearly stops repricing gold. Inventory control does not change the grid sizes. It shows instead in small touch quotes near the mid, in how far the inner level sits from the mid, and in how much of each ladder is displayed. Arbitrage flow leaves the vault holding offsetting pairs, such as SPY against the S&P 500 perpetual at −0.99 correlation. Written as a short list of rules (step, dollar size, level count and inner offset per layer), the model placed 83% of 1.9 million out-of-sample resting orders within one tick: 96% on BTC/ETH/SOL and 66% on single stocks. The main gap is an occasional "regrid" whose trigger the authors could not identify.
+
+On fills, LLP bought and sold about 6.7 bps from the mid and kept 2.0 bps after five minutes. Weekday fills kept 2.5–3.2 bps, against under 1 bp at weekends and on Thanksgiving. Liquidations, 83% of which landed on LLP's resting levels, were its most profitable flow at about 15 bps. Its own aggressive orders, 4.6% of volume and apparently for inventory control, lost about 5 bps. The vault still lost about $47k over the sample week, because price moves on its $11–15M inventory outweighed the edge on its fills. Since its January 2025 launch it has made $25.6M of cumulative perp trading profit. That includes a $19.9M loss on the 11 October 2025 liquidation cascade, after which it reached a new high in November 2026. Monthly volume has fallen from $118B to $1–3B, while profit per dollar traded rose from 0.3 to 2.7 bps.
+
+Mentioned by `filo <https://x.com/petitfilo>`__ in `this discussion <https://x.com/petitfilo/status/2128888128282796293>`__, who calls LLP "one of the greatest experiments in DeFi" and notes that the strategy is fully replicable.
+
+By `filo (petitfilo) <https://x.com/petitfilo>`__, Quote.
+
+`Read the article <https://x.com/petitfilo/status/2128888128282796293>`__
