@@ -3228,6 +3228,18 @@
     "short_description": null
   },
   {
+    "title": "Research Harness: A No-Code Workspace for Crypto Factor Research",
+    "authors": "Astraeus (@AstraeusCap)",
+    "publication_year": 2026,
+    "download_page": "https://x.com/AstraeusCap/status/2128954367440990491",
+    "source_file": "cryptocurrency.rst",
+    "included_in_index_at": "2026-12-04",
+    "filename": "research-harness-a-no-code-workspace-for-crypto-factor-research.pdf",
+    "downloaded_at": "2026-12-04",
+    "download_failure_reason": null,
+    "short_description": "X post showing a placeholder screenshot of a no-code crypto quant research workspace that goes from idea to research, signal, portfolio and simulation. Its dashboard tracks six cross-sectional long-short factors on the top 100 coins by volume (30d momentum, funding carry, size, low vol, 1d reversal, OI crowding) and research workspaces such as funding reversal, OI squeeze and weekend momentum. The numbers are placeholders, so the value is the factor set and workflow design; our notes flag beta exposure in size and low vol, momentum/carry overlap and best-of-N Sharpe selection bias."
+  },
+  {
     "title": "Risks and Returns of Cryptocurrency",
     "authors": null,
     "publication_year": null,
