@@ -4658,7 +4658,7 @@ and algorithmic trading.
 
         Heteroskedasticity and Autocorrelation Consistent (HAC) refers to a family of statistical estimators that produce covariance or standard-error estimates that remain consistent when observations have non-constant variance and serial correlation.
 
-        Heteroskedasticity means the variance of a return or model error changes over time. Autocorrelation means neighbouring observations are statistically related. Both are common in financial time series, especially in :term:`volatility` clusters, rolling :term:`technical indicator` signals, overlapping returns, and :term:`algorithmic trading` strategy PnL.
+        Heteroskedasticity means the variance of a return or model error changes over time. Autocorrelation measures the :term:`Pearson correlation` of a series with its own lagged values. Both are common in financial time series, especially in :term:`volatility` clusters, rolling :term:`technical indicator` signals, overlapping returns, and :term:`algorithmic trading` strategy PnL.
 
         HAC estimators are used because many familiar statistics assume independent observations with constant variance. If those assumptions are false, the point estimate can look precise even when the uncertainty estimate is too optimistic. HAC adjusts the estimated variance for both effects, making inference more robust.
 
@@ -6644,7 +6644,9 @@ and algorithmic trading.
 
     Pearson correlation
 
-        Pearson correlation, also called the Pearson product-moment correlation coefficient or Pearson's *r*, measures the strength and direction of a linear relationship between two variables. It is their covariance divided by the product of their standard deviations, and ranges from -1 to 1. A value of +1 or -1 indicates a perfect positive or negative linear relationship; a value near zero indicates no linear relationship.
+        Pearson correlation, also called the Pearson product-moment correlation coefficient or Pearson's *r*, measures the strength and direction of a linear relationship between two variables. It is their covariance divided by the product of their standard deviations, and ranges from -1 to 1. A value of +1 or -1 indicates a perfect positive or negative linear relationship; a value near zero indicates a weak linear relationship (see :term:`non-correlation`).
+
+        For ranked observations, see :term:`Spearman rank correlation`. For correlations between a series and its own lagged values, see :term:`Heteroskedasticity and Autocorrelation Consistent (HAC)`. For long-run relationships between price levels, see :term:`cointegration`.
 
         Pearson correlation is invariant to changes of scale and location, but it can be strongly affected by outliers and can miss a non-linear relationship. It is the usual form of an :term:`information coefficient (IC)` when raw model predictions are correlated with realised returns.
 
@@ -7022,11 +7024,11 @@ and algorithmic trading.
 
     Spearman rank correlation
 
-        Spearman rank correlation, also called Spearman's rho, is a non-parametric measure of the monotonic relationship between two variables. It is calculated as the Pearson correlation of the variables' ranks rather than of their raw values. Its value ranges from -1 to 1: +1 means the observations have exactly the same ordering, -1 means exactly the reverse ordering, and 0 indicates no monotonic association.
+        Spearman rank correlation, also called Spearman's rho, is a non-parametric measure of the monotonic relationship between two variables. It is calculated as the :term:`Pearson correlation` of the variables' ranks rather than of their raw values. Its value ranges from -1 to 1: +1 means the observations have exactly the same ordering, -1 means exactly the reverse ordering, and 0 indicates no monotonic association.
 
         Unlike ordinary (Pearson) correlation, Spearman rank correlation does not require a linear relationship and is less affected by extreme values. It measures whether one variable generally rises as the other rises, even if the size of each change is not proportional.
 
-        In quantitative finance, it is commonly used to calculate rank IC: at a rebalance date, rank the assets by a signal and by their forward returns, then correlate the two sets of ranks. This makes it useful for cross-sectional factor research and machine-learning stock selection, where correctly ordering assets can matter more than predicting exact returns.
+        In quantitative finance, it is commonly used to calculate :term:`rank IC`: at a rebalance date, rank the assets by a signal and by their forward returns, then correlate the two sets of ranks. This makes it useful for cross-sectional factor research and machine-learning stock selection, where correctly ordering assets can matter more than predicting exact returns.
 
         See also
 
@@ -8483,7 +8485,7 @@ and algorithmic trading.
         - *Portfolio Risk Calculation*: This captures both individual asset risks and how they interact, allowing for diversification benefits (negative or low covariances reduce total risk).
         - *Optimization*: In mean-variance optimization (Markowitz), the covariance matrix helps find the portfolio with the minimum risk for a given return or the maximum return for a given risk.
         - *Hierarchical Risk Parity*: it’s used to cluster assets and allocate risk based on their correlation structure.
-        - *Diversification*: Assets with low or negative covariance provide diversification, reducing portfolio risk. The covariance matrix quantifies these relationships.
+        - *Diversification*: Assets with low or negative covariance provide :term:`diversification`, reducing portfolio risk. Dividing each pair’s covariance by the product of its return standard deviations gives its :term:`Pearson correlation`. A zero off-diagonal covariance indicates :term:`non-correlation` for two assets with positive volatility.
         - *Statistical arbitrage (stat arb)*: the covariance matrix plays a critical role in identifying and exploiting pricing inefficiencies in financial markets while managing risk. Stat arb strategies rely on statistical relationships between asset prices or returns, often using mean-reverting properties, and the covariance matrix helps quantify these relationships, assess portfolio risk, and optimize positions.
 
         See also
@@ -10917,15 +10919,113 @@ and algorithmic trading.
         The SEC's investor glossary gives both the fund-level and per-share calculations.
         See `Net Asset Value <https://www.investor.gov/introduction-investing/investing-basics/glossary/net-asset-value>`__.
 
-    Portfolio sleeve
+    Multistrategy
 
-        A sleeve groups positions and their allocated capital under one mandate within a larger portfolio.
+        A multistrategy combines two or more trading strategies in one :term:`portfolio`.
+        Each strategy manages a share of the capital called a :term:`sleeve`.
+        The benefit is :term:`diversification`: when sleeves earn their returns at different times,
+        a gain in one can cushion a loss in another. See :term:`non-correlation`.
+
+        Two common ways to allocate capital across sleeves are:
+
+        - **Equal weighting** gives each sleeve the same share of capital. With two sleeves,
+          each receives 50%, so the more volatile sleeve can have a larger effect on portfolio returns.
+        - **Inverse volatility weighting** gives each sleeve a weight proportional to the reciprocal
+          of its estimated :term:`volatility`, then scales the weights to sum to 100%.
+          For two sleeves with annualised volatilities of 10% and 20%, the target weights are
+          two-thirds and one-third, respectively.
+
+        At each :term:`rebalance`, the manager can update the volatility estimates using sleeve returns
+        measured over the same dates. Two sleeves can both receive large inverse-volatility weights
+        even if they hold similar positions. Their :term:`covariance matrix` helps assess that shared exposure.
+
+        Browse `vaults tagged Multistrategy on Trading Strategy <https://tradingstrategy.ai/vaults/strategies/multistrategy>`__.
+
+        See also
+
+        - :term:`Sleeve`
+        - :term:`Portfolio construction`
+        - :term:`Diversification`
+        - :term:`Non-correlation`
+
+        Research and literature
+
+        - Victor DeMiguel, Lorenzo Garlappi and Raman Uppal, `Optimal Versus Naive Diversification: How Inefficient Is the 1/N Portfolio Strategy? <https://doi.org/10.1093/rfs/hhm075>`__, compares equal capital weights with estimated portfolio weights out of sample.
+
+    Diversification
+
+        Diversification means spreading capital across assets or strategies whose returns move differently.
+        In a :term:`multistrategy`, the :term:`covariance matrix` of :term:`sleeve` returns shows how much their fluctuations can offset each other for a given allocation.
+        For example, splitting capital equally between two equally volatile strategies with
+        :term:`non-correlation` reduces portfolio volatility to about 71% of either strategy's volatility.
+        If both have the same positive expected excess return, the combination preserves that expected
+        excess return and improves the portfolio's expected :term:`Sharpe` ratio.
+        For instance, if each sleeve has 10% annual volatility and a 5% expected annual excess return,
+        each has a Sharpe ratio of 0.50. At zero correlation the equal-weight portfolio has about 7.1%
+        annual volatility and a Sharpe ratio of about 0.71. At a correlation of +1, the portfolio has
+        the same 10% volatility and 0.50 Sharpe ratio as either sleeve.
+        The benefit can shrink if the strategies start losing money together in a market downturn.
+
+        See also
+
+        - :term:`Multistrategy`
+        - :term:`Non-correlation`
+        - :term:`Covariance matrix`
+        - :term:`Sharpe`
+
+        Research and literature
+
+        - Harry Markowitz, `Portfolio Selection <https://doi.org/10.1111/j.1540-6261.1952.tb01525.x>`__, shows how portfolio variance depends on the weights and pairwise covariances of the holdings.
+
+    Non-correlation
+
+        Two return series are uncorrelated when their :term:`Pearson correlation` is zero.
+        This means they have no linear relationship over the period measured. Both can still
+        lose money in the same period. Their covariance is also zero (see :term:`covariance matrix`).
+        See :term:`Spearman rank correlation` for association between ranks and :term:`diversification` for the effect on portfolio risk.
+
+        For example, suppose a market return takes three equally likely values of −2%, 0% and +2%.
+        A sleeve earns +1%, −1% and +1%, respectively. Its return depends entirely on the size of the
+        market move, yet its correlation with the signed market return is zero. In live data, a
+        near-zero sample correlation can also mask changes in the relationship over time.
+
+        See also
+
+        - :term:`Pearson correlation`
+        - :term:`Spearman rank correlation`
+        - :term:`Covariance matrix`
+        - :term:`Diversification`
+
+        Research and literature
+
+        - J. L. Rodgers and W. A. Nicewander, `Thirteen Ways to Look at the Correlation Coefficient <https://doi.org/10.1080/00031305.1988.10475524>`__, examines interpretations of Pearson's correlation coefficient.
+
+    Portfolio sleeve
+    Sleeve
+    Substrategy
+    Subportfolio
+
+        A sleeve groups positions and their allocated capital under one mandate within a larger :term:`portfolio`.
+        In a :term:`multistrategy`, each sleeve runs an individual strategy, also called a substrategy or subportfolio.
         For example, a report might attribute 25% of starting :term:`net asset value` to :term:`trend-following` and the rest to cash.
         If the sleeve gains 8% and cash earns zero, its contribution to the portfolio return is 2 percentage points, assuming no transfers during the period.
         Where allocations change, calculate contributions over the subperiods in which those weights applied.
 
-        Orion's managed-account documentation illustrates how sleeves within one custodial account can follow different models and have their performance reported separately.
-        See `Orion's guide to managed-account sleeves <https://orionadvisorservices.my.site.com/OrionSupportApp/s/article/Guidance-on-Sleeves-and-Associated-Areas>`__.
+        Two sleeves can trade the same asset under different rules. For example, a trend-following sleeve
+        might buy after a price rise while a :term:`mean reversion` sleeve sells. Tracking their positions
+        separately lets the manager see what each strategy earned even when the trades offset at portfolio level.
+        Browse `vaults tagged Multistrategy on Trading Strategy <https://tradingstrategy.ai/vaults/strategies/multistrategy>`__.
+
+        See also
+
+        - :term:`Multistrategy`
+        - :term:`Portfolio`
+        - :term:`Net asset value`
+        - :term:`Rebalance`
+
+        Research and literature
+
+        - `Orion's guide to managed-account sleeves <https://orionadvisorservices.my.site.com/OrionSupportApp/s/article/Guidance-on-Sleeves-and-Associated-Areas>`__ shows how sleeves within one custodial account can follow different models and have their performance reported separately.
 
     Weighted average cost
 

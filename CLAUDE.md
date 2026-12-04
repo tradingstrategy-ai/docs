@@ -4,6 +4,13 @@
 
 **Never run a Sphinx build** (`sphinx-build`, `make html`, `make build-html` or similar) unless the user explicitly asks for it. To check edited `.rst` files, use lightweight checks such as `python scripts/check-rst-tables.py <file>` instead.
 
+## Glossary terms
+
+- Every term in `source/glossary.rst` must include a `See also` section listing related glossary terms. Follow the indentation and bullet format of the `Spearman rank correlation` entry.
+- Use Sphinx glossary cross-references both in the definition and in `See also`. Use `` :term:`Pearson correlation` `` for an exact term or `` :term:`sleeves <sleeve>` `` when the displayed wording differs.
+- When a term relates to a vault strategy category, link directly to the matching category on the Trading Strategy website. For example, the `Trend-following` entry links to [vaults tagged Trend-following](https://tradingstrategy.ai/vaults/strategies/trend-following).
+- Each term should include a `Research and literature` section with direct links to relevant papers, books, or other authoritative literature. Follow the `Spearman rank correlation` entry for an example of a linked citation.
+
 ## Websites and skills
 
 There are websites that do not work with the _WebFetch_ tool.
