@@ -8160,6 +8160,18 @@
     "short_description": null
   },
   {
+    "title": "Dynamic Replication and Hedging: A Reinforcement Learning Approach",
+    "authors": "Petter N. Kolm, Gordon Ritter",
+    "publication_year": 2019,
+    "download_page": "https://doi.org/10.3905/jfds.2019.1.1.159",
+    "source_file": "reinforcement-learning.rst",
+    "included_in_index_at": "2026-12-05",
+    "filename": "dynamic-replication-and-hedging-a-reinforcement-learning-approach.pdf",
+    "downloaded_at": "2026-12-05",
+    "download_failure_reason": null,
+    "short_description": "Trains a reinforcement learning agent with fitted SARSA and a mean-variance reward to hedge a European call under discrete trading and nonlinear transaction costs, without giving it the strike, volatility, pricing model or Greeks. In simulated GBM it learns the delta hedge when trading is free, and with high costs it cuts total trading cost sharply against rounded delta hedging (t = -143.22) with no significant rise in P&L volatility."
+  },
+  {
     "title": "Evaluation of Deep Reinforcement Learning Algorithms for Portfolio Optimisation",
     "authors": "Lu Chung I",
     "publication_year": 2023,
