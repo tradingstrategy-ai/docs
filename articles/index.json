@@ -6720,6 +6720,18 @@
     "short_description": "Profiles Kristjan Kullamägi's breakout swing trading setup and position sizing rules, then backtests the strategy on the top 20 cryptocurrencies by market capitalisation."
   },
   {
+    "title": "Residual Momentum",
+    "authors": "David Blitz, Joop Huij, Martin Martens",
+    "publication_year": 2011,
+    "download_page": "https://doi.org/10.1016/j.jempfin.2011.01.003",
+    "source_file": "momentum.rst",
+    "included_in_index_at": "2026-12-05",
+    "filename": "residual-momentum.pdf",
+    "downloaded_at": "2026-12-05",
+    "download_failure_reason": null,
+    "short_description": "Ranks US stocks on their 12-1 month Fama-French three-factor residual returns, scaled by residual volatility, instead of on total returns, which removes most of momentum's time-varying factor bets. Over 1930-2009 residual momentum earns similar returns at about half the volatility, roughly doubling the Sharpe ratio (0.90 against 0.45 with one-month holding), and it stays profitable in 2000-2009, in recessions and in large caps."
+  },
+  {
     "title": "Risk-Adjusted Momentum Oscillator (RAMO)",
     "authors": "EdgeTools",
     "publication_year": null,
