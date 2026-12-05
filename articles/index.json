@@ -7020,6 +7020,18 @@
     "short_description": null
   },
   {
+    "title": "Understanding Momentum and Reversal",
+    "authors": "Bryan T. Kelly, Tobias J. Moskowitz, Seth Pruitt",
+    "publication_year": 2021,
+    "download_page": "https://doi.org/10.1016/j.jfineco.2020.06.024",
+    "source_file": "momentum.rst",
+    "included_in_index_at": "2026-12-05",
+    "filename": "understanding-momentum-and-reversal.pdf",
+    "downloaded_at": "2026-12-05",
+    "download_failure_reason": null,
+    "short_description": "Shows that momentum and long-term reversal predict stocks' future realised betas, then uses a five-factor IPCA model with characteristic-based betas to explain these effects as time-varying risk exposure. The model's expected return subsumes momentum in panel regressions and cuts momentum's alpha from 9.2% against Fama-French five factors to an insignificant -3.2%. A long-short portfolio sorted on the model earns a gross Sharpe of 2.39 and largely avoided the 2009 momentum crash."
+  },
+  {
     "title": "Value and Momentum Everywhere",
     "authors": "Clifford S. Asness, Tobias J. Moskowitz, and Lasse Heje Pedersen",
     "publication_year": null,
