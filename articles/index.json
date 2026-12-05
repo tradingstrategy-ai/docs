@@ -1848,6 +1848,18 @@
     "short_description": "An X post arguing that strategies published decades ago still work because durable edges rest on one of four foundations: structural (institutional flows, hedging, rebalancing, forced buying and selling), behavioral (repeated investor mistakes), risk premium (compensation for tolerating a payoff others cannot), or capital constraint (profitable at small size but too small to interest institutions). The takeaway is that publishing such a strategy does not crowd it out, and that research should ask what persistent market behavior a strategy harvests rather than hunting for secret indicators. Illustrated with a 1990s Larry Williams strategy returning roughly +82R long and short from 2008 to 2025, though the rules, trade count and cost assumptions are not disclosed."
   },
   {
+    "title": "… and the Cross-Section of Expected Returns",
+    "authors": "Campbell R. Harvey, Yan Liu, Heqing Zhu",
+    "publication_year": 2016,
+    "download_page": "https://doi.org/10.1093/rfs/hhv059",
+    "source_file": "backtesting.rst",
+    "included_in_index_at": "2026-12-05",
+    "filename": "and-the-cross-section-of-expected-returns.pdf",
+    "downloaded_at": "2026-12-05",
+    "download_failure_reason": null,
+    "short_description": "Catalogues 316 published return factors and applies Bonferroni, Holm and BHY multiple-testing corrections, plus a model with hidden tests and correlated test statistics, to set significance thresholds from 1967 to 2032. A newly discovered factor needs a t-statistic above about 3.0 rather than 2.0, and between 80 and 158 of 296 published significant factors are likely false discoveries depending on the method."
+  },
+  {
     "title": "A Wavelet Tour of Signal Processing: The Sparse Way",
     "authors": "Stéphane Mallat",
     "publication_year": 2009,
