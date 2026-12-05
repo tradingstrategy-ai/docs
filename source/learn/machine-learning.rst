@@ -1825,3 +1825,37 @@ Key metrics: GKX value-weighted long-short returns per month: full sample 1.56% 
 By Doron Avramov (Arison School of Business, Reichman University), Si Cheng (Whitman School of Management, Syracuse University) and Lior Metzker (School of Business Administration, The Hebrew University of Jerusalem).
 
 `Read the paper <https://doi.org/10.1287/mnsc.2022.4449>`__
+
+Empirical Asset Pricing via Machine Learning
+--------------------------------------------
+
+Shihao Gu, Bryan Kelly and Dacheng Xiu compare machine learning methods on a central task of empirical asset pricing: forecasting the expected excess return (risk premium) of individual US stocks one month ahead. The paper appeared in the Review of Financial Studies 33(5), 2020, pages 2223-2273. The version read here is NBER working paper 25398, revised September 2019. Its headline numbers match the published version. The authors fit 13 models to the same panel: OLS with all predictors, OLS with only size, book-to-market and momentum (OLS-3), partial least squares (PLS), principal components regression (PCR), elastic net, a generalised linear model with splines and group lasso (GLM), random forest, gradient boosted trees and feed-forward neural networks with one to five hidden layers (NN1 to NN5). All models are compared out of sample over the same 30-year test period.
+
+Our summary: this is the standard benchmark paper for machine learning in cross-sectional stock selection, and most later work compares against it. OLS with all 920 covariates fails badly out of sample. Shrinkage (elastic net) and dimension reduction (PCR, PLS) make the large predictor set usable. Trees and neural networks do best because they capture interactions between predictors. The GLM uses splines but no interactions, and it does not robustly beat the linear models. Shallow networks beat deep ones. Performance peaks at three hidden layers (32, 16 and 8 neurons) and falls as more layers are added. The tree models choose trees with fewer than six leaves on average. The authors blame the small amount of data and the low signal-to-noise ratio of returns. All methods agree on the most useful predictors. These are price trends (short-term reversal, stock and industry momentum), liquidity (market value, dollar volume, bid-ask spread) and risk (return and idiosyncratic volatility, market beta, beta squared). Stock-level R² is small, but summing stock forecasts into portfolio forecasts averages out noise, so portfolio-level R² is several times higher. A few caveats matter for a trader. All portfolio results are before transaction costs, and neural network long-short portfolios turn over 110% to 130% a month. The equal-weighted results depend heavily on small stocks. Removing stocks below the 20th NYSE size percentile cuts the NN4 equal-weighted Sharpe ratio from 2.45 to 1.69. Out-of-sample R² is measured against a forecast of zero, not the historical mean. The authors say the historical-mean benchmark would add about three percentage points to every model's R². Models are refit once a year, not every month.
+
+Data and code: monthly CRSP returns for all NYSE, AMEX and NASDAQ stocks from March 1957 to December 2016. That is nearly 30,000 stocks, with more than 6,200 a month on average. Excess returns use the Treasury bill rate. The predictors are 94 stock characteristics based on Green et al. (2017) (61 updated annually, 13 quarterly and 20 monthly). Each characteristic is also interacted with eight macroeconomic series from Welch and Goyal (2008), and 74 two-digit SIC industry dummies are added, for 920 covariates in total. The data are split into training (1957-1974), validation (1975-1986) and out-of-sample test (1987-2016) periods. At each annual refit the training window grows by one year and the 12-year validation window rolls forward. Dacheng Xiu's homepage links the characteristics dataset (datashare.zip, updated June 2021) and a GitHub repository (xiubooth/ML_Codes) with the data and MATLAB simulation code. Estimation code for the empirical models is not released.
+
+Key metrics: all figures are out of sample for 1987-2016. Monthly stock-level R² is -3.46% for OLS with all covariates, 0.16% for OLS-3, 0.11% for elastic net, 0.26% for PCR, 0.27% for PLS, 0.19% for GLM, 0.33% for random forest, 0.34% for boosted trees, 0.33% for NN1 and a peak of 0.40% for NN3. For the 1,000 largest stocks it is 0.70% for NN3 and 0.63% for random forest. At the annual horizon it is 3.60% for NN4, 3.40% for NN3 and 2.50% for OLS-3. For bottom-up S&P 500 forecasts the monthly R² is -0.22% for OLS-3, 0.71% for GLM and 1.80% for NN3. Timing the S&P 500 with the neural network forecasts gives an annualised :term:`Sharpe` ratio of 0.77, against 0.51 for buy-and-hold. The table below gives annualised Sharpe ratios of value-weighted long-short decile portfolios.
+
+==========  ======
+Model       Sharpe
+==========  ======
+OLS-3       0.61
+PLS         0.72
+PCR         0.88
+ENet        0.39
+GLM         0.76
+RF          0.98
+GBRT        0.81
+NN1         1.17
+NN2         1.16
+NN3         1.20
+NN4         1.35
+NN5         1.15
+==========  ======
+
+The NN4 portfolio earns 2.26% a month (27.1% a year) at 20.1% annual volatility. Its alpha against the Fama-French five factors plus momentum is 1.76% a month (t = 6.00), with an information ratio of 1.18. With equal weights the NN4 Sharpe ratio is 2.45, against 0.83 for OLS-3. NN4's maximum drawdown is 51.78% value-weighted and 14.72% equal-weighted, against 69.60% and 84.74% for OLS-3. NN4's worst month is -33.03% value-weighted and -9.01% equal-weighted. Neural network portfolios turn over 121% to 127% a month value-weighted. For comparison, a short-term reversal decile spread turns over 172.6% a month.
+
+By Shihao Gu (Booth School of Business, University of Chicago), Bryan Kelly (Yale University, AQR Capital Management and NBER) and Dacheng Xiu (Booth School of Business, University of Chicago).
+
+`Read the paper <https://doi.org/10.1093/rfs/hhaa009>`__

@@ -4752,6 +4752,18 @@
     "short_description": null
   },
   {
+    "title": "Empirical Asset Pricing via Machine Learning",
+    "authors": "Shihao Gu, Bryan Kelly, Dacheng Xiu",
+    "publication_year": 2020,
+    "download_page": "https://doi.org/10.1093/rfs/hhaa009",
+    "source_file": "machine-learning.rst",
+    "included_in_index_at": "2026-12-05",
+    "filename": "empirical-asset-pricing-via-machine-learning.pdf",
+    "downloaded_at": "2026-12-05",
+    "download_failure_reason": null,
+    "short_description": "Compares linear, penalised, dimension-reduction, tree and neural network models for forecasting monthly US stock returns from 94 characteristics, 8 macro variables and industry dummies over 1957-2016. Trees and shallow neural networks win because they capture predictor interactions: NN3 reaches a 0.40% monthly out-of-sample R², and an NN4 value-weighted long-short decile portfolio earns an annualised Sharpe ratio of 1.35 before costs."
+  },
+  {
     "title": "Ex Machina: Financial Stability in the Age of Artificial Intelligence",
     "authors": "Kartik Anand, Sophia Kazinnik, Agnese Leonello, and Ettore Panetti",
     "publication_year": 2025,
