@@ -4680,6 +4680,18 @@
     "short_description": null
   },
   {
+    "title": "Deep Learning in Asset Pricing",
+    "authors": "Luyang Chen, Markus Pelger, Jason Zhu",
+    "publication_year": 2024,
+    "download_page": "https://doi.org/10.1287/mnsc.2023.4695",
+    "source_file": "machine-learning.rst",
+    "included_in_index_at": "2026-12-05",
+    "filename": "deep-learning-in-asset-pricing.pdf",
+    "downloaded_at": "2026-12-05",
+    "download_failure_reason": null,
+    "short_description": "Estimates the stochastic discount factor for US stocks with neural networks trained on the no-arbitrage condition, using an adversarial network to pick the hardest test portfolios and an LSTM to reduce 178 macro series to four economic states. Out of sample (1992-2016) the SDF portfolio has an annual Sharpe ratio of about 2.6, against 1.7 for a regularised linear SDF, 1.5 for a return-forecasting network and 0.8 for Fama-French five factors, but it drops to about 1.4 on the 1,500 largest stocks."
+  },
+  {
     "title": "Deep Learning with Long Short-Term Memory Networks for Financial Market Predictions",
     "authors": "Thomas Fischer, Christopher Krauss",
     "publication_year": 2018,
