@@ -6636,6 +6636,18 @@
     "short_description": null
   },
   {
+    "title": "Network Momentum across Asset Classes",
+    "authors": "Xingyue (Stacy) Pu, Stephen Roberts, Xiaowen Dong, Stefan Zohren",
+    "publication_year": 2023,
+    "download_page": "https://arxiv.org/abs/2308.11294",
+    "source_file": "momentum.rst",
+    "included_in_index_at": "2026-12-05",
+    "filename": "network-momentum-across-asset-classes.pdf",
+    "downloaded_at": "2026-12-05",
+    "download_failure_reason": null,
+    "short_description": "Learns a daily sparse graph between 64 futures across commodities, equities, bonds and currencies from the similarity of their momentum features, then trades each asset on a regression of its neighbours' edge-weighted momentum. Out of sample from 2000 to 2022 the strategy earns a 22% return and a Sharpe ratio of 1.51 at 15% target volatility, against 1.13 for the same regression on each asset's own momentum. These figures are before costs, and the edge is gone at about 3 bps per unit of turnover."
+  },
+  {
     "title": "Nonlinear Time Series Momentum",
     "authors": null,
     "publication_year": null,
