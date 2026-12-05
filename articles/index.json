@@ -7224,6 +7224,18 @@
     "short_description": "Decomposes the counterintuitive underperformance of 2x and 3x leveraged S&P 500 ETFs during 2022-2023 into volatility drag from compounding (two-thirds) and a timing effect from the negative covariance between realized leverage deviations and index returns (one-third)."
   },
   {
+    "title": "A Transaction-Cost Perspective on the Multitude of Firm Characteristics",
+    "authors": "Victor DeMiguel, Alberto Martín-Utrera, Francisco J. Nogales, Raman Uppal",
+    "publication_year": 2020,
+    "download_page": "https://doi.org/10.1093/rfs/hhz085",
+    "source_file": "portfolio-construction.rst",
+    "included_in_index_at": "2026-12-05",
+    "filename": "a-transaction-cost-perspective-on-the-multitude-of-firm-characteristics.pdf",
+    "downloaded_at": "2026-12-05",
+    "download_failure_reason": null,
+    "short_description": "Extends Brandt-Santa-Clara-Valkanov parametric portfolios to a mean-variance investor with proportional transaction costs and uses a lasso screen plus bootstrap test on 51 US stock characteristics (1980-2014). Combining characteristics cancels rebalancing trades and cuts turnover by 72%, so transaction costs raise the number of jointly significant characteristics from about six to 15. Out of sample, a portfolio using all 51 characteristics roughly doubles the net Sharpe ratio of a size/value/momentum portfolio."
+  },
+  {
     "title": "Admissible Portfolio Optimization: Information Constraints, Conditional Efficient Frontiers and the Price of Causal Identification",
     "authors": "Alejandro Rodriguez Dominguez",
     "publication_year": 2026,
