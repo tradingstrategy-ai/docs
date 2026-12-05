@@ -8280,6 +8280,18 @@
     "short_description": "This survey reviews recent developments in reinforcement learning applied to financial decision-making problems, covering the theoretical foundations from Markov decision processes through value-based and policy-based methods to deep RL algorithms. The paper surveys RL applications across optimal execution, portfolio optimization, option pricing and hedging, market making, smart order routing, and robo-advising."
   },
   {
+    "title": "Reinforcement Learning for Optimized Trade Execution",
+    "authors": "Yuriy Nevmyvaka, Yi Feng, Michael Kearns",
+    "publication_year": 2006,
+    "download_page": "https://doi.org/10.1145/1143844.1143929",
+    "source_file": "reinforcement-learning.rst",
+    "included_in_index_at": "2026-12-05",
+    "filename": "reinforcement-learning-for-optimized-trade-execution.pdf",
+    "downloaded_at": "2026-12-05",
+    "download_failure_reason": null,
+    "short_description": "Learns limit-order execution policies with a Q-learning and dynamic-programming hybrid on 1.5 years of millisecond NASDAQ order book data for AMZN, QCOM and NVDA. Conditioning on time and inventory left cuts execution cost by 27-36% against an optimised submit-and-leave limit order, order book features add up to about 13% more, and the authors report 50% or more improvement overall."
+  },
+  {
     "title": "Reinforcement Learning for Quantitative Trading: A Survey",
     "authors": "Shuo Sun, Rundong Wang, and Bo An",
     "publication_year": 2023,
