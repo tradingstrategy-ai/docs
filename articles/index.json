@@ -8088,6 +8088,18 @@
     "short_description": "Crosses four deep RL algorithms with four state representations and four rewards, trains each of the 64 combinations with five seeds (320 agents), and backtests them on 20 S&P 500 stocks over 2021-2022. The best agents gain 23-28% and beat a mean-variance baseline, but their out-of-sample information ratio falls to about 0.6 of the validation value and declines month by month, showing that the agents overfit to assets that won during training."
   },
   {
+    "title": "Deep Deterministic Portfolio Optimization",
+    "authors": "Ayman Chaouki, Stephen Hardiman, Christian Schmidt, Emmanuel Sérié, Joachim de Lataillade",
+    "publication_year": 2020,
+    "download_page": "https://doi.org/10.1016/j.jfds.2020.06.002",
+    "source_file": "reinforcement-learning.rst",
+    "included_in_index_at": "2026-12-05",
+    "filename": "deep-deterministic-portfolio-optimization.pdf",
+    "downloaded_at": "2026-12-05",
+    "download_failure_reason": null,
+    "short_description": "Tests DDPG on three simulated single-asset trading problems whose optimal policies are known: quadratic cost and risk, proportional cost with a no-trade band, and a maximum-position threshold rule. DDPG recovers the key features of each optimal policy and reaches close to the reference reward, but performance drops when rewards include return noise and the threshold problem needed extra stabilisation to stop agents diverging."
+  },
+  {
     "title": "Deep Direct Reinforcement Learning for Financial Signal Representation and Trading",
     "authors": "Yue Deng, Feng Bao, Youyong Kong, Zhiquan Ren, Qionghai Dai",
     "publication_year": 2016,
