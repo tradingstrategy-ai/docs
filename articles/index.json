@@ -12324,6 +12324,18 @@
     "short_description": "An Aalto University master's thesis that develops a model-free method for detecting structural changes in the S&P 500 implied volatility surface by computing local gradients (partial derivatives of implied volatility with respect to moneyness and maturity) and clustering their daily changes with HDBSCAN. Using SPX option data from 2007 to 2025, it finds that the majority of daily surface changes are noise while a small number of recurring clusters (up to 18 observations each) capture distinct, interpretable skew and term-structure regimes, providing a framework for monitoring regime shifts across the entire volatility surface."
   },
   {
+    "title": "Dynamic Conditional Correlation: A Simple Class of Multivariate Generalized Autoregressive Conditional Heteroskedasticity Models",
+    "authors": "Robert Engle",
+    "publication_year": 2002,
+    "download_page": "https://doi.org/10.1198/073500102288618487",
+    "source_file": "volatility.rst",
+    "included_in_index_at": "2026-12-05",
+    "filename": null,
+    "downloaded_at": null,
+    "download_failure_reason": "publisher_paywall",
+    "short_description": "Proposes dynamic conditional correlation (DCC) models, estimated in two steps: univariate GARCH models for each asset's volatility, then a GARCH-like recursion with only two parameters for the correlations of the standardised residuals, so the number of correlation parameters does not depend on the number of assets. In bivariate Monte Carlo tests against BEKK, orthogonal GARCH, a 100-day moving average and the RiskMetrics exponential smoother, the mean-reverting DCC has the smallest correlation error summed over all cases; on real stock, bond and currency data, DCC is competitive with multivariate GARCH and better than moving averages."
+  },
+  {
     "title": "Early Birds Get the Vol: Morning Volatility Uncertainty and Variance Risk Premium",
     "authors": null,
     "publication_year": null,
