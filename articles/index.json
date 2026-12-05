@@ -7500,6 +7500,18 @@
     "short_description": "Replaces symmetric covariance in Nested Clustered Optimization with the Bawa-Lindenberg downside semi-covariance matrix and adds a Sticky Gaussian HMM for tactical rotation across the 11 S&P 500 sector ETFs. Over 65 out-of-sample months (August 2020 to December 2025) CAGR rises from 10.65% for Plain NCO to 13.41%, regime switches fall from 16 to 4, and Calmar reaches 0.94, while Sharpe of 0.63 stays below SPY's 0.86. PBO on the nine-point hyperparameter grid is 0.85, which the author treats as a warning against in-sample selection and offsets with a DSR of 0.9976 and a plateau of six identical configurations."
   },
   {
+    "title": "Multi-Period Trading via Convex Optimization",
+    "authors": "Stephen Boyd, Enzo Busseti, Steven Diamond, Ronald N. Kahn, Kwangmoo Koh, Peter Nystrup, Jan Speth",
+    "publication_year": 2017,
+    "download_page": "https://web.stanford.edu/~boyd/papers/cvx_portfolio.html",
+    "source_file": "portfolio-construction.rst",
+    "included_in_index_at": "2026-12-05",
+    "filename": "multi-period-trading-via-convex-optimization.pdf",
+    "downloaded_at": "2026-12-05",
+    "download_failure_reason": null,
+    "short_description": "A tutorial framework that chooses trades by convex optimisation, weighing forecast return against risk, transaction costs and holding costs; multi-period optimisation plans trades over a horizon and executes only the first, as in model predictive control. In S&P 500 back-tests with synthetic forecasts, tuning the cost and risk aversion multipliers turns out to be critical, and a two-period plan beats single-period optimisation on the risk-return frontier. Companion code is the open-source cvxportfolio package."
+  },
+  {
     "title": "Optimal Versus Naive Diversification: How Inefficient is the 1/N Portfolio Strategy?",
     "authors": "Victor DeMiguel, Lorenzo Garlappi, Raman Uppal",
     "publication_year": 2009,
