@@ -8076,6 +8076,18 @@
     "short_description": null
   },
   {
+    "title": "Deep Reinforcement Learning that Matters",
+    "authors": "Peter Henderson, Riashat Islam, Philip Bachman, Joelle Pineau, Doina Precup, David Meger",
+    "publication_year": 2018,
+    "download_page": "https://doi.org/10.1609/aaai.v32i1.11694",
+    "source_file": "reinforcement-learning.rst",
+    "included_in_index_at": "2026-12-05",
+    "filename": "deep-reinforcement-learning-that-matters.pdf",
+    "downloaded_at": "2026-12-05",
+    "download_failure_reason": null,
+    "short_description": "Reruns TRPO, PPO, DDPG and ACKTR on MuJoCo benchmarks, changing network architecture, reward scale, random seeds, environments and codebases one at a time, and tests bootstrap intervals, power analysis and significance tests for reporting. Results swing widely with each factor; two groups of five seeds with identical settings differ significantly (p = 0.0016), and the authors call for many seeds, full hyperparameter disclosure and significance testing, which applies directly to RL trading backtests."
+  },
+  {
     "title": "DeepTrader: A Deep Reinforcement Learning Approach for Risk-Return Balanced Portfolio Management with Market Conditions Embedding",
     "authors": "Zhicheng Wang, Biwei Huang, Shikui Tu, Kun Zhang, and Lei Xu",
     "publication_year": 2021,
