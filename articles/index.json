@@ -7440,6 +7440,18 @@
     "short_description": null
   },
   {
+    "title": "End-to-End Risk Budgeting Portfolio Optimization with Neural Networks",
+    "authors": "A. Sinem Uysal, Xiaoyue Li, John M. Mulvey",
+    "publication_year": 2024,
+    "download_page": "https://doi.org/10.1007/s10479-023-05539-4",
+    "source_file": "portfolio-construction.rst",
+    "included_in_index_at": "2026-12-05",
+    "filename": "end-to-end-risk-budgeting-portfolio-optimization-with-neural-networks.pdf",
+    "downloaded_at": "2026-12-05",
+    "download_failure_reason": null,
+    "short_description": "A neural network learns per-asset risk budgets from recent returns and volatilities, and a differentiable convex risk-budgeting layer (CvxpyLayers) turns them into long-only weights trained to maximise the Sharpe ratio. On seven ETFs out of sample (2017 to mid-2021) it reaches a Sharpe ratio of 1.16 against 0.79 for nominal risk parity and 0.83 for equal weight, and 1.24 with stochastic gates that drop poorly performing assets. No transaction costs are modelled."
+  },
+  {
     "title": "Fixing Position Sizing by Accounting for Inter-Asset Correlations",
     "authors": "Pedma",
     "publication_year": null,
