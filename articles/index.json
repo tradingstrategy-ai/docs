@@ -7512,6 +7512,18 @@
     "short_description": "Trains return forecasters end to end through a differentiable, turnover-penalised multi-period mean-variance optimiser, with gradients from a mirror-descent fixed-point scheme (MDFP) that avoids KKT factorisation. On seven ETFs and a 100-stock CRSP universe (2019-2024 out of sample), it beats two-stage predict-then-optimise on net return and Sharpe with lower turnover for both a linear and a CNN-LSTM predictor, though the gains do not hold in every regime and the two-stage model did better in 2022."
   },
   {
+    "title": "Integrating Prediction in Mean-Variance Portfolio Optimization",
+    "authors": "Andrew Butler, Roy H. Kwon",
+    "publication_year": 2023,
+    "download_page": "https://doi.org/10.1080/14697688.2022.2162432",
+    "source_file": "portfolio-construction.rst",
+    "included_in_index_at": "2026-12-05",
+    "filename": "integrating-prediction-in-mean-variance-portfolio-optimization.pdf",
+    "downloaded_at": "2026-12-05",
+    "download_failure_reason": null,
+    "short_description": "Fits linear return-prediction coefficients to minimise the realised mean-variance cost of the resulting portfolios rather than forecast error, with closed-form solutions for unconstrained and equality-constrained cases and a differentiable-QP neural network for inequality constraints. On 24 commodity futures with trend and carry signals (2000-2020, gross of costs), the integrated approach roughly halves out-of-sample mean-variance cost and about doubles the Sharpe ratio versus OLS predict-then-optimise."
+  },
+  {
     "title": "Machine Learning and the Implementable Efficient Frontier",
     "authors": "Theis Ingerslev Jensen, Bryan Kelly, Semyon Malamud, Lasse Heje Pedersen",
     "publication_year": 2026,
