@@ -8256,6 +8256,18 @@
     "short_description": "This paper develops a high-fidelity limit order book simulation and uses temporal-difference reinforcement learning with tile coding as a value function approximator to design a market making agent that controls inventory risk via a custom reward function. The RL agent outperforms both simple benchmark strategies and a recent online learning approach, demonstrating that TD learning is effective for market making given appropriate function approximation and reward design."
   },
   {
+    "title": "MetaTrader: An Reinforcement Learning Approach Integrating Diverse Policies for Portfolio Optimization",
+    "authors": "Hui Niu, Siyuan Li, Jian Li",
+    "publication_year": 2022,
+    "download_page": "https://doi.org/10.1145/3511808.3557363",
+    "source_file": "reinforcement-learning.rst",
+    "included_in_index_at": "2026-12-05",
+    "filename": "metatrader-an-reinforcement-learning-approach-integrating-diverse-policies-for-portfolio-optimization.pdf",
+    "downloaded_at": "2026-12-05",
+    "download_failure_reason": null,
+    "short_description": "Trains four long-short stock policies with a policy-gradient differential-Sharpe objective, three of them also imitating momentum, mean-reversion and hindsight experts, then learns a DQN meta-policy that picks one policy each period from market conditions. On DJIA, HSI and CSI100 constituents it reports higher annualised return and Sharpe ratio (1.31, 1.38, 1.73) than AlphaStock, DeepTrader and classic baselines, but it models no transaction costs."
+  },
+  {
     "title": "Model-based Deep Reinforcement Learning for Dynamic Portfolio Optimization",
     "authors": "Pengqian Yu, Joon Sern Lee, Ilya Kulyatin, Zekun Shi, Sakyasingha Dasgupta",
     "publication_year": 2019,
