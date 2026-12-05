@@ -7068,6 +7068,18 @@
     "short_description": "Shows that momentum and long-term reversal predict stocks' future realised betas, then uses a five-factor IPCA model with characteristic-based betas to explain these effects as time-varying risk exposure. The model's expected return subsumes momentum in panel regressions and cuts momentum's alpha from 9.2% against Fama-French five factors to an insignificant -3.2%. A long-short portfolio sorted on the model earns a gross Sharpe of 2.39 and largely avoided the 2009 momentum crash."
   },
   {
+    "title": "Up or Down? Short-Term Reversal, Momentum, and Liquidity Effects in Cryptocurrency Markets",
+    "authors": "Adam Zaremba, Mehmet Huseyin Bilgin, Huaigang Long, Aleksander Mercik, Jan J. Szczygielski",
+    "publication_year": 2021,
+    "download_page": "https://doi.org/10.1016/j.irfa.2021.101908",
+    "source_file": "momentum.rst",
+    "included_in_index_at": "2026-12-05",
+    "filename": "up-or-down-short-term-reversal-momentum-and-liquidity-effects-in-cryptocurrency-markets.pdf",
+    "downloaded_at": "2026-12-05",
+    "download_failure_reason": null,
+    "short_description": "Using daily CoinMarketCap data on 3,607 coins from 2015 to 2021, the authors sort coins on the previous day's return and run Fama-MacBeth regressions with up to eight factor controls. Yesterday's losers strongly beat yesterday's winners in the broad, illiquid universe, but the effect flips to a small daily momentum of 0.2-0.3% a day among the roughly 2% most liquid coins, which make up most of the market's value. No transaction costs are modelled."
+  },
+  {
     "title": "Value and Momentum Everywhere",
     "authors": "Clifford S. Asness, Tobias J. Moskowitz, and Lasse Heje Pedersen",
     "publication_year": null,
