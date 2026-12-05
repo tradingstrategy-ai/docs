@@ -8016,6 +8016,18 @@
     "short_description": null
   },
   {
+    "title": "Dynamic Semiparametric Models for Expected Shortfall (and Value-at-Risk)",
+    "authors": "Andrew J. Patton, Johanna F. Ziegel, Rui Chen",
+    "publication_year": 2019,
+    "download_page": "https://public.econ.duke.edu/~ap172/Patton_Ziegel_Chen_ES_dec18.pdf",
+    "source_file": "risk-management.rst",
+    "included_in_index_at": "2026-12-05",
+    "filename": "dynamic-semiparametric-models-for-expected-shortfall-and-value-at-risk.pdf",
+    "downloaded_at": "2026-12-05",
+    "download_failure_reason": null,
+    "short_description": "Uses the joint elicitability of VaR and ES to build GAS-style dynamic models for both, estimated by minimising the zero-homogeneous FZ0 loss, with asymptotic theory and simulations. On daily S&P 500, DJIA, NIKKEI and FTSE returns from 2000 to 2016, the one-factor GAS and hybrid models have the lowest out-of-sample loss at alpha = 5% and rolling windows are clearly worst. The best dynamic models are rarely significantly different, and FZ-estimated GARCH ranks best at alpha of 1% and 2.5%."
+  },
+  {
     "title": "Expected shortfall estimation and capital coverage under overlapping scenarios",
     "authors": "Martin Aichele, Igor Cialenco, Damian Jelito, Marcin Pitera",
     "publication_year": 2026,
