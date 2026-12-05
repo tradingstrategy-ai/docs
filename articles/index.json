@@ -8244,6 +8244,18 @@
     "short_description": "This paper develops a high-fidelity limit order book simulation and uses temporal-difference reinforcement learning with tile coding as a value function approximator to design a market making agent that controls inventory risk via a custom reward function. The RL agent outperforms both simple benchmark strategies and a recent online learning approach, demonstrating that TD learning is effective for market making given appropriate function approximation and reward design."
   },
   {
+    "title": "Model-based Deep Reinforcement Learning for Dynamic Portfolio Optimization",
+    "authors": "Pengqian Yu, Joon Sern Lee, Ilya Kulyatin, Zekun Shi, Sakyasingha Dasgupta",
+    "publication_year": 2019,
+    "download_page": "https://arxiv.org/abs/1901.08740",
+    "source_file": "reinforcement-learning.rst",
+    "included_in_index_at": "2026-12-05",
+    "filename": "model-based-deep-reinforcement-learning-for-dynamic-portfolio-optimization.pdf",
+    "downloaded_at": "2026-12-05",
+    "download_failure_reason": null,
+    "short_description": "Adds a forecasting module, GAN-generated synthetic price data and a one-step greedy behaviour-cloning expert to a DDPG portfolio agent trading seven US stocks and cash with 20 bps fees and 50 bps slippage. On a 2017-2018 test period the full model reaches a Sharpe ratio of 0.63, against 0.57 for an equal-weight rebalanced portfolio and 0.56 for a model-free DDPG baseline, so the gains are modest."
+  },
+  {
     "title": "Multi-Agent Reinforcement Learning for Market Making: Competition without Collusion",
     "authors": "Ziyi Wang, Carmine Ventre, Maria Polukarov",
     "publication_year": 2025,
