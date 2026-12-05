@@ -8292,6 +8292,18 @@
     "short_description": null
   },
   {
+    "title": "Reinforcement Learning with Dynamic Convex Risk Measures",
+    "authors": "Anthony Coache, Sebastian Jaimungal",
+    "publication_year": 2024,
+    "download_page": "https://doi.org/10.1111/mafi.12388",
+    "source_file": "reinforcement-learning.rst",
+    "included_in_index_at": "2026-12-05",
+    "filename": "reinforcement-learning-with-dynamic-convex-risk-measures.pdf",
+    "downloaded_at": "2026-12-05",
+    "download_failure_reason": null,
+    "short_description": "Develops a model-free actor-critic RL algorithm that optimises time-consistent dynamic convex risk measures such as dynamic CVaR, using a derived policy-gradient formula and nested simulation. In simulated statistical arbitrage, option hedging under a Heston model and robot cliff-walking, risk-sensitive policies trade less aggressively and give narrower outcome distributions with fewer large losses than risk-neutral ones."
+  },
+  {
     "title": "Reinforcement-Learning Based Portfolio Management with Augmented Asset Movement Prediction States",
     "authors": "Y. Ye, H. Pei, B. Wang, P.-Y. Chen, Y. Zhu, J. Xiao, and B. Li",
     "publication_year": 2020,
