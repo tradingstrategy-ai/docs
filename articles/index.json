@@ -10548,6 +10548,18 @@
     "short_description": "This paper applies a conditional factor model with a state space framework to a multivariate US equity portfolio for statistical arbitrage, using online filter-based estimates of time-varying risk premia to identify mean reversion trading candidates. Demonstrated over a 29-year empirical period with realistic transaction costs, the strategy remains competitive against cutting-edge approaches and continues to offer compelling economics in recent years."
   },
   {
+    "title": "Deep Neural Networks, Gradient-Boosted Trees, Random Forests: Statistical Arbitrage on the S&P 500",
+    "authors": "Christopher Krauss, Xuan Anh Do, Nicolas Huck",
+    "publication_year": 2017,
+    "download_page": "https://doi.org/10.1016/j.ejor.2016.10.031",
+    "source_file": "statistical-arbitrage.rst",
+    "included_in_index_at": "2026-12-05",
+    "filename": "deep-neural-networks-gradient-boosted-trees-random-forests-statistical-arbitrage-on-the-s-p-500.pdf",
+    "downloaded_at": "2026-12-05",
+    "download_failure_reason": null,
+    "short_description": "Trains deep neural networks, gradient-boosted trees, random forests and their equal-weighted ensemble on 31 lagged-return features to predict which S&P 500 stocks beat the next-day cross-sectional median, trading the top and bottom 10 stocks daily from 1992 to 2015. The ensemble earns 0.45% per day before and 0.25% after transaction costs (Sharpe 1.81 after costs), with random forests the best single model. Profits decay strongly over time and turn negative after costs from 2010."
+  },
+  {
     "title": "Deep Reinforcement Learning Applied to Statistical Arbitrage Investment Strategy on Cryptomarket",
     "authors": "Vergara and Kristjanpoller",
     "publication_year": 2024,
