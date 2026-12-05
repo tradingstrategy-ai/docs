@@ -3624,6 +3624,18 @@
     "short_description": "Kolari, Liu, Liao and Butt use Fama-MacBeth cross-sectional regressions on CRSP daily bank-stock returns (1986-2023) to test whether multifactor models built for nonfinancial stocks can price bank stocks, comparing the CAPM and five multifactor models against the two-factor Mean Variance Pricing (MVP) model (market beta risk plus market-return-dispersion 'zeta' risk). Adding size, value, profitability, investment and momentum factors substantially improves pricing, but the parsimonious two-factor MVP model outperforms on goodness-of-fit and factor-loading significance, reaching an out-of-sample R-squared near 99% on size-sorted bank portfolios with zeta t-statistics above 4 — implying bank stocks are less anomalous than previously believed."
   },
   {
+    "title": "Characteristics Are Covariances: A Unified Model of Risk and Return",
+    "authors": "Bryan Kelly, Seth Pruitt, Yinan Su",
+    "publication_year": 2019,
+    "download_page": "https://doi.org/10.1016/j.jfineco.2019.05.001",
+    "source_file": "equity-factors.rst",
+    "included_in_index_at": "2026-12-05",
+    "filename": "characteristics-are-covariances-a-unified-model-of-risk-and-return.pdf",
+    "downloaded_at": "2026-12-05",
+    "download_failure_reason": null,
+    "short_description": "Introduces Instrumented Principal Components Analysis (IPCA), a latent-factor model whose loadings are linear functions of stock characteristics, with tests of whether characteristics act as risk exposures or as anomaly alphas. On US stocks from 1962 to 2014, a few IPCA factors price the cross-section with insignificant alphas and far higher predictive R² than Fama-French models. Only a handful of characteristics (size, momentum, reversal, beta, 52-week high) drive the fit."
+  },
+  {
     "title": "Covariance Implied Risk Factors",
     "authors": null,
     "publication_year": null,
