@@ -1792,3 +1792,36 @@ Key metrics: the main tests use T = 12 and P = 12,000, with alphas measured agai
 By Stefan Nagel (University of Chicago Booth School of Business and NBER).
 
 `Read the paper <https://www.nber.org/papers/w34104>`__
+
+Machine Learning vs. Economic Restrictions: Evidence from Stock Return Predictability
+-------------------------------------------------------------------------------------
+
+Doron Avramov, Si Cheng and Lior Metzker (Management Science 69(5), May 2023, pages 2587-2619; online June 2022) ask whether machine learning stock signals stay profitable under the same economic restrictions that weaken most individual anomalies. These signals look very profitable in the papers that introduced them. The authors replicate four stock-level signals:
+
+- the three-hidden-layer neural network (NN3) of Gu, Kelly and Xiu (GKX);
+- the no-arbitrage GAN SDF loadings of Chen, Pelger and Zhu (CPZ);
+- instrumented PCA (IPCA) of Kelly, Pruitt and Su;
+- the conditional autoencoder (CA2) of Gu, Kelly and Xiu.
+
+They also run the portfolio-level SDF of Kozak, Nagel and Santosh (KNS). Stocks are sorted each month into deciles on each signal, and value-weighted top-minus-bottom portfolios are evaluated. The restrictions come in three steps. The first drops microcaps below the 20th NYSE size percentile. The second keeps only firms with an S&P credit rating. The third also drops rated firms from 12 months before to 12 months after a downgrade. The authors then study turnover and break-even trading costs, performance across market states and after 2001, and which stock characteristics the signals pick.
+
+Our summary: the profits come mostly from hard-to-arbitrage stocks and hard-to-arbitrage periods. After removing microcaps, the value-weighted FF6 alpha falls by 66% for GKX, 71% for CPZ and 48% for CA. After removing distressed firms around downgrades, the falls are 78%, 69% and 94%. No deep learning signal keeps a significant value-weighted FF6 alpha at the 5% level once distressed firms are excluded. IPCA is weaker on the full sample but barely changes in the large-stock subsample, which suggests the nonlinear models get their extra edge from difficult stocks. OLS on the same 920 predictors and an average of the 94 single anomalies shrink by similar proportions. So machine learning is not unusually fragile, and it still beats both benchmarks by a wide margin. Turnover is the second problem. Monthly long-short turnover is 87-98% for GKX, 163-168% for CPZ, 113-119% for IPCA and 148-157% for CA. For large stocks the break-even cost per unit of turnover is 0.26-0.54%, below the 0.64-0.67% average cost from a Brandt et al. (2009) cost model. Most signals therefore leave little alpha after costs. The KNS SDF needs extreme weights: −234% and +190% at the 5th and 95th percentiles of the 94 characteristic portfolios. Restricting the universe reduces these extremes. Profits rise with volatility. The GKX FF6 alpha is an insignificant 0.22% a month when the VIX is low and 1.66% when it is high. There is good news too. Unlike most anomalies, the profit sits mainly in the long leg. The signals still work after 2001 on the full universe. GKX earned positive average returns in crisis months. The long side tilts towards stocks that are small, value, illiquid, old, low-priced, low-beta and medium-term winners, with low asset growth, low issuance and low analyst coverage. Within-industry versions beat across-industry ones.
+
+The authors finish with a backtesting protocol that any systematic trader can use:
+
+- value-weight returns after removing hard-to-arbitrage names;
+- report turnover and costs;
+- avoid extreme tangency-portfolio positions;
+- check performance outside high limits-to-arbitrage periods;
+- look at recent years;
+- look at the long leg alone.
+
+The same checks apply to crypto cross-sections, where small, illiquid coins play the role of microcaps. Caveats: the downgrade filter looks 12 months ahead, so it is a diagnostic and not a tradable rule. The networks are trained on the full universe, although retraining within subsamples gives similar results. The sample ends in 2017.
+
+Data and code: NYSE/AMEX/Nasdaq stocks from CRSP and Compustat. GKX and CA use 94 firm characteristics, 74 two-digit SIC dummies and 8 Goyal-Welch macro variables with interactions, 920 predictors in all. They train on 1957-1974 and validate on 1975-1986, then test out of sample from 1987 to 2017. Models are refit yearly with an expanding training window, and the GKX forecast is an ensemble of nine networks. That covers 21,882 stocks, 5,117-7,877 per month. CPZ uses 46 characteristics and 178 macro series, with an out-of-sample test from 1992 to 2016 on 7,904 stocks (1,933-2,755 per month). IPCA needs at least 120 months in sample and rolls forward monthly. KNS uses daily returns, estimated from September 1964 to December 2004 and tested from January 2005 to December 2017. Alphas come from the CAPM, Fama-French-Carhart plus Pastor-Stambaugh liquidity, FF5, FF6 and Stambaugh-Yuan models, with Newey-West t-statistics (4 lags). The cost model gives one-way costs of about 1.56% (smallest firms) to 0.91% (largest) in 1987, and about 0.6% to 0.35% after 2002. INFORMS hosts the data files and an online appendix as supplemental material at the DOI below. The underlying data need CRSP and Compustat subscriptions.
+
+Key metrics: GKX value-weighted long-short returns per month: full sample 1.56% (t = 4.53), FF6 alpha 0.92% (t = 4.08). Excluding microcaps: 1.05% (t = 3.24), FF6 alpha 0.31% (t = 1.51). Rated firms only: 1.02%, FF6 alpha 0.43%. Excluding downgrades: 0.72%, FF6 alpha an insignificant 0.20%. The GKX long leg earns an FF6 alpha of 0.77%, the short leg an insignificant −0.15%. CPZ: 2.18% with FF6 alpha 1.87% on the full sample, and 1.08% with 0.55% excluding microcaps. IPCA: FF6 alpha 0.62% full, 0.61% excluding microcaps and 0.43% excluding downgrades. CA2: 0.75%, 0.39% and 0.05%. Annualised :term:`Sharpe` ratios, with returns scaled to 10% volatility, going from full sample to excluding microcaps to excluding downgrades: GKX 0.94, 0.64, 0.45; CPZ 1.23, 0.84, 0.60; IPCA 0.97, 0.98, 0.70; CA 0.78, 0.75, 0.39. The market's full-sample Sharpe ratio is 0.53. Full-sample :term:`Maximum Drawdown` is 35% for GKX, 21% for CPZ and 20% for both IPCA and CA, against 49% for the market. In crisis months GKX averaged 4.10% a month while the market lost 6.95%. Full-sample break-even costs are 0.94% (GKX), 1.12% (CPZ), 0.53% (IPCA) and 0.48% (CA); excluding microcaps they are 0.36%, 0.34%, 0.54% and 0.26%. KNS SDF portfolio out of sample (2005-2017): Sharpe 2.32 with FF6 alpha above 3% a month on the full sample. It falls to 0.98 excluding microcaps, 0.90 for rated firms and 0.83 excluding downgrades. After 2001 the full-universe FF6 alphas are 1.18% (GKX), 1.02% (CPZ), 0.69% (IPCA) and 1.12% (CA).
+
+By Doron Avramov (Arison School of Business, Reichman University), Si Cheng (Whitman School of Management, Syracuse University) and Lior Metzker (School of Business Administration, The Hebrew University of Jerusalem).
+
+`Read the paper <https://doi.org/10.1287/mnsc.2022.4449>`__

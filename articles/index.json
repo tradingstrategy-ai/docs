@@ -4860,6 +4860,18 @@
     "short_description": "ICML 2019 AI for Finance workshop talk from J.P. Morgan AI Research and Georgia Tech. A neural network and a logistic regression predict each stock's direction at the close from minute returns up to 15:30, and a long-short strategy earns steady returns in 2003 to mid-2008 that vanish afterwards, which the speakers link to rising high-frequency trading volume."
   },
   {
+    "title": "Machine Learning vs. Economic Restrictions: Evidence from Stock Return Predictability",
+    "authors": "Doron Avramov, Si Cheng, Lior Metzker",
+    "publication_year": 2023,
+    "download_page": "https://doi.org/10.1287/mnsc.2022.4449",
+    "source_file": "machine-learning.rst",
+    "included_in_index_at": "2026-12-05",
+    "filename": "machine-learning-vs-economic-restrictions-evidence-from-stock-return-predictability.pdf",
+    "downloaded_at": "2026-12-05",
+    "download_failure_reason": null,
+    "short_description": "Replicates four machine learning stock signals (GKX neural net, CPZ GAN SDF, IPCA, conditional autoencoder) plus the KNS SDF on U.S. stocks over 1987-2017, then excludes microcaps, unrated firms and distressed firms around downgrades. Value-weighted FF6 alphas of the deep learning signals fall by about half to over 90% and lose significance once distressed firms are excluded. Monthly long-short turnover of 87-168% means break-even costs are mostly below realistic trading costs, but the signals still work in the long leg, after 2001 and in crises."
+  },
+  {
     "title": "Machine learning portfolio allocation",
     "authors": null,
     "publication_year": null,
