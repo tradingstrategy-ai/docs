@@ -8064,6 +8064,18 @@
     "short_description": null
   },
   {
+    "title": "Benchmarking Robustness of Deep Reinforcement Learning approaches to Online Portfolio Management",
+    "authors": "Marc Velay, Bich-Liên Doan, Arpad Rimmel, Fabrice Popineau, Fabrice Daniel",
+    "publication_year": 2023,
+    "download_page": "https://doi.org/10.1109/INISTA59065.2023.10310402",
+    "source_file": "reinforcement-learning.rst",
+    "included_in_index_at": "2026-12-05",
+    "filename": "benchmarking-robustness-of-deep-reinforcement-learning-approaches-to-online-portfolio-management.pdf",
+    "downloaded_at": "2026-12-05",
+    "download_failure_reason": null,
+    "short_description": "Crosses four deep RL algorithms with four state representations and four rewards, trains each of the 64 combinations with five seeds (320 agents), and backtests them on 20 S&P 500 stocks over 2021-2022. The best agents gain 23-28% and beat a mean-variance baseline, but their out-of-sample information ratio falls to about 0.6 of the validation value and declines month by month, showing that the agents overfit to assets that won during training."
+  },
+  {
     "title": "Deep Direct Reinforcement Learning for Financial Signal Representation and Trading",
     "authors": "Yue Deng, Feng Bao, Youyong Kong, Zhiquan Ren, Qionghai Dai",
     "publication_year": 2016,
