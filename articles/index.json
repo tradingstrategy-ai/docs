@@ -7500,6 +7500,18 @@
     "short_description": "Trains return forecasters end to end through a differentiable, turnover-penalised multi-period mean-variance optimiser, with gradients from a mirror-descent fixed-point scheme (MDFP) that avoids KKT factorisation. On seven ETFs and a 100-stock CRSP universe (2019-2024 out of sample), it beats two-stage predict-then-optimise on net return and Sharpe with lower turnover for both a linear and a CNN-LSTM predictor, though the gains do not hold in every regime and the two-stage model did better in 2022."
   },
   {
+    "title": "Machine Learning and the Implementable Efficient Frontier",
+    "authors": "Theis Ingerslev Jensen, Bryan Kelly, Semyon Malamud, Lasse Heje Pedersen",
+    "publication_year": 2026,
+    "download_page": "https://doi.org/10.1093/rfs/hhag022",
+    "source_file": "portfolio-construction.rst",
+    "included_in_index_at": "2026-12-05",
+    "filename": "machine-learning-and-the-implementable-efficient-frontier.pdf",
+    "downloaded_at": "2026-12-05",
+    "download_failure_reason": null,
+    "short_description": "Builds machine learning into a Gârleanu-Pedersen dynamic portfolio problem with quadratic market-impact costs, learning the aim portfolio directly with random Fourier features on 115 stock characteristics. For a $10B investor in US large caps over 1981-2020, the method reaches a net Sharpe ratio of 1.38, beating cost-agnostic and two-stage cost-aware ML portfolios. Net of costs, value, quality and momentum matter most, while short-term reversal matters little."
+  },
+  {
     "title": "Mitigating Return Drag and Regime Whipsaws in Sector Rotation: An Asymmetric Downside-Aware Nested Clustered Optimization Framework",
     "authors": "Supriadi",
     "publication_year": 2026,
