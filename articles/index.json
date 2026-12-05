@@ -4656,6 +4656,18 @@
     "short_description": null
   },
   {
+    "title": "Deep Learning with Long Short-Term Memory Networks for Financial Market Predictions",
+    "authors": "Thomas Fischer, Christopher Krauss",
+    "publication_year": 2018,
+    "download_page": "https://doi.org/10.1016/j.ejor.2017.11.054",
+    "source_file": "machine-learning.rst",
+    "included_in_index_at": "2026-12-05",
+    "filename": "deep-learning-with-long-short-term-memory-networks-for-financial-market-predictions.pdf",
+    "downloaded_at": "2026-12-05",
+    "download_failure_reason": null,
+    "short_description": "Trains LSTM networks on 240-day sequences of standardised daily returns to predict which S&P 500 stocks beat the next-day cross-sectional median, trading the top and bottom 10 stocks daily from 1992 to 2015 against random forest, deep net and logistic regression benchmarks. The LSTM earns 0.46% per day before and 0.26% after transaction costs (Sharpe 5.83 and 2.34), but profits fade over time and are roughly flat after costs from 2010. A simple five-day short-term reversal rule explains about half of the LSTM's return variance."
+  },
+  {
     "title": "Deep Reinforcement Learning for Financial Portfolio Optimisation",
     "authors": null,
     "publication_year": null,
