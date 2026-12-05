@@ -7488,6 +7488,18 @@
     "short_description": "Replaces symmetric covariance in Nested Clustered Optimization with the Bawa-Lindenberg downside semi-covariance matrix and adds a Sticky Gaussian HMM for tactical rotation across the 11 S&P 500 sector ETFs. Over 65 out-of-sample months (August 2020 to December 2025) CAGR rises from 10.65% for Plain NCO to 13.41%, regime switches fall from 16 to 4, and Calmar reaches 0.94, while Sharpe of 0.63 stays below SPY's 0.86. PBO on the nine-point hyperparameter grid is 0.85, which the author treats as a warning against in-sample selection and offsets with a DSR of 0.9976 and a plateau of six identical configurations."
   },
   {
+    "title": "Optimal Versus Naive Diversification: How Inefficient is the 1/N Portfolio Strategy?",
+    "authors": "Victor DeMiguel, Lorenzo Garlappi, Raman Uppal",
+    "publication_year": 2009,
+    "download_page": "https://doi.org/10.1093/rfs/hhm075",
+    "source_file": "portfolio-construction.rst",
+    "included_in_index_at": "2026-12-05",
+    "filename": null,
+    "downloaded_at": null,
+    "download_failure_reason": "publisher_paywall",
+    "short_description": "Compares 14 mean-variance-based portfolio models with the equal-weight 1/N rule out of sample on seven empirical datasets and on simulated data, using Sharpe ratio, certainty-equivalent return and turnover. None of the models is consistently better than 1/N, and calibrated to US equities, sample mean-variance needs about 3,000 months of data to beat 1/N with 25 assets and about 6,000 months with 50."
+  },
+  {
     "title": "Optimizing Portfolio Performance through Clustering and Sharpe Ratio-Based Optimization",
     "authors": null,
     "publication_year": null,
