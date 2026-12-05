@@ -5040,6 +5040,18 @@
     "short_description": "Mid-LSTM combines an LSTM, hidden Markov model, and regression layer grounded in an ARMA/CAPM-inspired formulation to forecast 30--60-day stock-price paths and handle market anomalies. On 451 S&P 500 components, it reports modest gains over a conventional LSTM in prediction and trend accuracy, while its selected-portfolio backtest reports a 2.99 average Sharpe ratio but omits execution costs, turnover, and public code."
   },
   {
+    "title": "Seemingly Virtuous Complexity in Return Prediction",
+    "authors": "Stefan Nagel",
+    "publication_year": 2025,
+    "download_page": "https://www.nber.org/papers/w34104",
+    "source_file": "machine-learning.rst",
+    "included_in_index_at": "2026-12-05",
+    "filename": "seemingly-virtuous-complexity-in-return-prediction.pdf",
+    "downloaded_at": "2026-12-05",
+    "download_failure_reason": null,
+    "short_description": "Shows that ridgeless regression on thousands of random Fourier features with 12-month training windows reduces to a kernel-weighted average of recent returns, which works out to a volatility-timed momentum strategy. A simple volatility-timed momentum rule explains most of the market-timing alpha in Kelly, Malamud and Zhou's 'virtue of complexity' result (RFF alpha t-stat falls from 2.42 to 0.95). The method builds the same positions even on artificial data with return reversals, so it does not learn from the training data."
+  },
+  {
     "title": "Signal or Noise in Multi-Agent LLM-based Stock Recommendations?",
     "authors": "George Fatouros and Kostas Metaxas",
     "publication_year": 2026,
