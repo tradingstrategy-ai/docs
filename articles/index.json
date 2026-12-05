@@ -8100,6 +8100,18 @@
     "short_description": "This paper presents FinRL-Meta, an open-source library providing hundreds of gym-style market environments built via a DataOps pipeline that collects dynamic real-world market datasets and processes them for financial reinforcement learning research. The framework addresses key challenges of low signal-to-noise ratio, survivorship bias, and backtesting overfitting by providing standardized environments, reproduced benchmark papers, and community competition infrastructure."
   },
   {
+    "title": "FinRL: A Deep Reinforcement Learning Library for Automated Stock Trading in Quantitative Finance",
+    "authors": "Xiao-Yang Liu, Hongyang Yang, Qian Chen, Runjia Zhang, Liuqing Yang, Bowen Xiao, Christina Dan Wang",
+    "publication_year": 2020,
+    "download_page": "https://arxiv.org/abs/2011.09607",
+    "source_file": "reinforcement-learning.rst",
+    "included_in_index_at": "2026-12-05",
+    "filename": "finrl-a-deep-reinforcement-learning-library-for-automated-stock-trading-in-quantitative-finance.pdf",
+    "downloaded_at": "2026-12-05",
+    "download_failure_reason": null,
+    "short_description": "Describes FinRL, an open-source three-layer library (Gym market environments, wrapped DRL algorithms such as PPO, DDPG and TD3, and trading demonstrations) with transaction costs, a turbulence index and standard baselines for DRL stock trading. Its single test window (January 2019 to September 2020) shows DRL agents with higher Sharpe ratios than the S&P 500 and DJIA, but with no stated training period, seeds or significance tests, so the results are demonstrations rather than evidence."
+  },
+  {
     "title": "Financial Context-Rich Strategy for Actor-Critic based Agents: A Deep Reinforcement Learning Approach for Stock Trading",
     "authors": "Hrishikesh Singh, Aarti Sharma, Millie Pant",
     "publication_year": 2026,
