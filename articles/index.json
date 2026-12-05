@@ -8160,6 +8160,18 @@
     "short_description": "Tests A2C, PPO, DDPG, TD3 and SAC on a simulated three-asset market where the log-utility optimal portfolio is known analytically. Off-policy methods fail to learn the Q-function under noisy rewards, while PPO with generalised advantage estimation gets close to the optimum (0.100 against 0.114 annual log growth), but only after about 2 million steps, which the author equates to almost 8,000 years of daily data."
   },
   {
+    "title": "FLAG-Trader: Fusion LLM-Agent with Gradient-based Reinforcement Learning for Financial Trading",
+    "authors": "Guojun Xiong, Zhiyang Deng, Keyi Wang, Yupeng Cao, Haohang Li, Yangyang Yu, Xueqing Peng, Mingquan Lin, Kaleb E Smith, Xiao-Yang Liu Yanglet, Jimin Huang, Sophia Ananiadou, Qianqian Xie",
+    "publication_year": 2025,
+    "download_page": "https://doi.org/10.18653/v1/2025.findings-acl.716",
+    "source_file": "reinforcement-learning.rst",
+    "included_in_index_at": "2026-12-05",
+    "filename": "flag-trader-fusion-llm-agent-with-gradient-based-reinforcement-learning-for-financial-trading.pdf",
+    "downloaded_at": "2026-12-05",
+    "download_failure_reason": null,
+    "short_description": "Uses a partially fine-tuned 135M-parameter LLM as the policy and value network of a PPO trader, with text prompts describing prices and the account and a reward equal to the daily change in running Sharpe ratio. On five stocks and Bitcoin over about seven-month test periods it has the best Sharpe ratio on four assets against buy and hold and 13 prompted LLM agents, but there are no transaction costs and no conventional RL baselines."
+  },
+  {
     "title": "FinRL-Meta: Market Environments and Benchmarks for Data-Driven Financial Reinforcement Learning",
     "authors": "Xiao-Yang Liu et al.",
     "publication_year": 2022,
