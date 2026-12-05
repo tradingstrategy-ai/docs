@@ -7500,6 +7500,18 @@
     "short_description": "Replaces symmetric covariance in Nested Clustered Optimization with the Bawa-Lindenberg downside semi-covariance matrix and adds a Sticky Gaussian HMM for tactical rotation across the 11 S&P 500 sector ETFs. Over 65 out-of-sample months (August 2020 to December 2025) CAGR rises from 10.65% for Plain NCO to 13.41%, regime switches fall from 16 to 4, and Calmar reaches 0.94, while Sharpe of 0.63 stays below SPY's 0.86. PBO on the nine-point hyperparameter grid is 0.85, which the author treats as a warning against in-sample selection and offsets with a DSR of 0.9976 and a plateau of six identical configurations."
   },
   {
+    "title": "Multi-Period Portfolio Selection with Drawdown Control",
+    "authors": "Peter Nystrup, Stephen Boyd, Erik Lindström, Henrik Madsen",
+    "publication_year": 2019,
+    "download_page": "https://web.stanford.edu/~boyd/papers/multiperiod_portfolio_drawdown.html",
+    "source_file": "portfolio-construction.rst",
+    "included_in_index_at": "2026-12-05",
+    "filename": "multi-period-portfolio-selection-with-drawdown-control.pdf",
+    "downloaded_at": "2026-12-05",
+    "download_failure_reason": null,
+    "short_description": "Uses model predictive control with mean and covariance forecasts from an adaptive two-state hidden Markov model to run a ten-asset multi-class portfolio day by day, raising risk aversion as realised drawdown approaches a limit. Over an 18-year out-of-sample test (1999-2016) with 10 bp trading costs, the long-only portfolio had a Sharpe ratio of 0.97 and a 19% maximum drawdown, against 0.51 and 38% for a fixed mix; a leveraged version with a 10% drawdown limit reached a Sharpe ratio of 1.00, a 10% maximum drawdown and a Calmar ratio of 1.07."
+  },
+  {
     "title": "Multi-Period Trading via Convex Optimization",
     "authors": "Stephen Boyd, Enzo Busseti, Steven Diamond, Ronald N. Kahn, Kwangmoo Koh, Peter Nystrup, Jan Speth",
     "publication_year": 2017,
