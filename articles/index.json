@@ -4500,6 +4500,18 @@
     "short_description": "This paper proposes a Deep Q-Network (DQN) framework for multi-asset portfolio management that discretizes the action space as portfolio weights and combines CNN with dueling DQN to enhance signal recognition. Tested on five low-correlated US stocks, the DQN strategy produces 30% more profit than ten traditional strategies while achieving the lowest risk of policy as measured by Sharpe ratio relative to Max Drawdown."
   },
   {
+    "title": "Artificial Intelligence Asset Pricing Models",
+    "authors": "Bryan T. Kelly, Boris Kuznetsov, Semyon Malamud, Teng Andrea Xu",
+    "publication_year": 2025,
+    "download_page": "https://www.nber.org/papers/w33351",
+    "source_file": "machine-learning.rst",
+    "included_in_index_at": "2026-12-05",
+    "filename": "artificial-intelligence-asset-pricing-models.pdf",
+    "downloaded_at": "2026-12-05",
+    "download_failure_reason": null,
+    "short_description": "Embeds a transformer in the stochastic discount factor so each stock's portfolio weight can use the characteristics of other, similar stocks through attention. On monthly U.S. stocks with 132 JKP characteristics, 1968-2022, a ten-block transformer reaches an out-of-sample Sharpe ratio of 4.57 (gross of costs), against 4.31 for a deep own-asset network and 3.87 for the DKKM random-feature model, with significant alpha over all of them."
+  },
+  {
     "title": "Attention-Based Deep Learning Models for Cryptocurrency Price Prediction: A Comparative Analysis with Technical Indicators",
     "authors": null,
     "publication_year": null,
