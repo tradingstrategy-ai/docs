@@ -8004,6 +8004,18 @@
     "short_description": "This paper introduces YAND, a geometric optimization framework where search directions are derived from the equi-affine normal of level-set hypersurfaces, making them invariant under volume-preserving affine transformations. YAND achieves one-step convergence on convex quadratics (matching Newton's method), proves robust under arbitrarily ill-conditioned affine scalings, and establishes global, linear, and quadratic local convergence guarantees for general smooth objectives."
   },
   {
+    "title": "A Review of Reinforcement Learning in Financial Applications",
+    "authors": "Yahui Bai, Yuhe Gao, Runzhe Wan, Sheng Zhang, Rui Song",
+    "publication_year": 2025,
+    "download_page": "https://doi.org/10.1146/annurev-statistics-112723-034423",
+    "source_file": "reinforcement-learning.rst",
+    "included_in_index_at": "2026-12-05",
+    "filename": "a-review-of-reinforcement-learning-in-financial-applications.pdf",
+    "downloaded_at": "2026-12-05",
+    "download_failure_reason": null,
+    "short_description": "Surveys RL for market making, portfolio management and optimal execution, and meta-analyses published results using an 'RL Premium': the RL Sharpe ratio's relative improvement over the strongest non-RL baseline reported in each paper. None of the tested design factors significantly explains the premium, and most surveyed papers assume zero slippage, so reported premiums mostly reflect self-chosen baselines and frictionless assumptions."
+  },
+  {
     "title": "A Tutorial on Thompson Sampling",
     "authors": "Daniel Russo, Benjamin Van Roy, Abbas Kazerouni, Ian Osband, Zheng Wen",
     "publication_year": 2018,
