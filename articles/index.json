@@ -4632,6 +4632,18 @@
     "short_description": "ACM ICAIF 2025 paper proposing CMS-VAE, a VAE for synthetic crypto market data that uses a dilated CNN encoder/decoder to capture long-range temporal and cross-asset structure, plus an Ensemble Financial Performance Loss (EFPL) that supervises the generator against a set of trading strategies so the output is strategy-consistent rather than only distributionally plausible. Authors report up to 96.8% lower prediction errors and 1.4x Sharpe improvement over state-of-the-art baselines; summary based on the abstract only, as the paper is closed-access."
   },
   {
+    "title": "Can LLM-based Financial Investing Strategies Outperform the Market in Long Run?",
+    "authors": "Weixian Waylon Li, Hyeonjun Kim, Mihai Cucuringu, Tiejun Ma",
+    "publication_year": 2026,
+    "download_page": "https://doi.org/10.1145/3770854.3785702",
+    "source_file": "machine-learning.rst",
+    "included_in_index_at": "2026-12-05",
+    "filename": "can-llm-based-financial-investing-strategies-outperform-the-market-in-long-run.pdf",
+    "downloaded_at": "2026-12-05",
+    "download_failure_reason": null,
+    "short_description": "Introduces FINSABER, a bias-aware backtesting framework with 20 years of US prices, news and filings, point-in-time S&P 500 membership and rolling windows, and tests the LLM agents FinMem and FinAgent against rule-based, forecaster and FinRL strategies. Buy and hold beats both LLM agents on Sharpe ratio in every composite setup with significant paired t-tests; the LLM agents are too cautious in bull years and lose heavily in bear years."
+  },
+  {
     "title": "Can Machines Time Markets? The Virtue of Complexity in Return Prediction",
     "authors": null,
     "publication_year": null,
