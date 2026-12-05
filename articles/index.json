@@ -7488,6 +7488,18 @@
     "short_description": "A rank-based crypto strategy lost most of its trading costs to churn at the top-N selection boundary. A buffer band requiring a 50% stronger signal to replace a holding removed 600 trades and cut costs by about 15% without hurting returns."
   },
   {
+    "title": "Integrated Prediction and Multi-period Portfolio Optimization",
+    "authors": "Yuxuan Linghu, Zhiyuan Liu, Qi Deng",
+    "publication_year": 2025,
+    "download_page": "https://arxiv.org/abs/2512.11273",
+    "source_file": "portfolio-construction.rst",
+    "included_in_index_at": "2026-12-05",
+    "filename": "integrated-prediction-and-multi-period-portfolio-optimization.pdf",
+    "downloaded_at": "2026-12-05",
+    "download_failure_reason": null,
+    "short_description": "Trains return forecasters end to end through a differentiable, turnover-penalised multi-period mean-variance optimiser, with gradients from a mirror-descent fixed-point scheme (MDFP) that avoids KKT factorisation. On seven ETFs and a 100-stock CRSP universe (2019-2024 out of sample), it beats two-stage predict-then-optimise on net return and Sharpe with lower turnover for both a linear and a CNN-LSTM predictor, though the gains do not hold in every regime and the two-stage model did better in 2022."
+  },
+  {
     "title": "Mitigating Return Drag and Regime Whipsaws in Sector Rotation: An Asymmetric Downside-Aware Nested Clustered Optimization Framework",
     "authors": "Supriadi",
     "publication_year": 2026,
