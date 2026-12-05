@@ -3852,6 +3852,18 @@
     "short_description": null
   },
   {
+    "title": "Shrinking the Cross-Section",
+    "authors": "Serhiy Kozak, Stefan Nagel, Shrihari Santosh",
+    "publication_year": 2020,
+    "download_page": "https://doi.org/10.1016/j.jfineco.2019.06.008",
+    "source_file": "equity-factors.rst",
+    "included_in_index_at": "2026-12-05",
+    "filename": "shrinking-the-cross-section.pdf",
+    "downloaded_at": "2026-12-05",
+    "download_failure_reason": null,
+    "short_description": "Estimates the stochastic discount factor from many characteristic-based factors using an economically motivated Bayesian prior that works like a ridge penalty and shrinks low-variance principal components the most, with an optional lasso penalty for sparsity. On US stocks, models built from a few characteristics fail out of sample, while a few high-variance principal components price the cross-section well. The resulting MVE portfolio earns large 2005-2017 hold-out alphas against the CAPM and Fama-French six-factor models."
+  },
+  {
     "title": "Skewness Managed Portfolios",
     "authors": "Rui Gong, John Lynch, and Richard Ogden",
     "publication_year": 2026,
