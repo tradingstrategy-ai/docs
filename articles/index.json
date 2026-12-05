@@ -7596,6 +7596,18 @@
     "short_description": null
   },
   {
+    "title": "Deep Learning for Portfolio Optimization",
+    "authors": "Zihao Zhang, Stefan Zohren, Stephen Roberts",
+    "publication_year": 2020,
+    "download_page": "https://doi.org/10.3905/jfds.2020.1.042",
+    "source_file": "portfolio-construction.rst",
+    "included_in_index_at": "2026-12-05",
+    "filename": "deep-learning-for-portfolio-optimization.pdf",
+    "downloaded_at": "2026-12-05",
+    "download_failure_reason": null,
+    "short_description": "A single-layer LSTM maps the past 50 days of prices and returns for VTI, AGG, DBC and VIX to long-only softmax weights and is trained by gradient ascent directly on portfolio Sharpe ratio, with no return forecasts. Over 2011 to April 2020 with 10% volatility targeting it reports a Sharpe ratio of 1.96 at 1 bp costs against 1.58 for the best fixed mix, but the edge falls to 1.40 against 1.30 at 10 bp because the model rebalances daily."
+  },
+  {
     "title": "Dynamic Black-Litterman",
     "authors": null,
     "publication_year": null,
