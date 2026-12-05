@@ -7452,6 +7452,18 @@
     "short_description": null
   },
   {
+    "title": "Honey, I Shrunk the Sample Covariance Matrix",
+    "authors": "Olivier Ledoit, Michael Wolf",
+    "publication_year": 2004,
+    "download_page": "https://econ-papers.upf.edu/papers/691.pdf",
+    "source_file": "portfolio-construction.rst",
+    "included_in_index_at": "2026-12-05",
+    "filename": "honey-i-shrunk-the-sample-covariance-matrix.pdf",
+    "downloaded_at": "2026-12-05",
+    "download_failure_reason": null,
+    "short_description": "Proposes replacing the sample covariance matrix in mean-variance optimization with a shrinkage estimator: a weighted average of the sample matrix and a constant correlation target, with the optimal weight estimated in closed form. In an out-of-sample test on U.S. stocks from 1983 to 2002 with long-only, benchmark-relative portfolios, shrinkage raises the realised information ratio by about 28-54% and cuts tracking error by about 10-32% compared with the sample covariance matrix, while also lowering turnover."
+  },
+  {
     "title": "How Binary Signals Create Inefficient Capital Allocation in Multi-Asset Frameworks",
     "authors": "Pedma",
     "publication_year": null,
