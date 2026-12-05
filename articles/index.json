@@ -8100,6 +8100,18 @@
     "short_description": null
   },
   {
+    "title": "Deep Reinforcement Learning for Cryptocurrency Trading: Practical Approach to Address Backtest Overfitting",
+    "authors": "Berend Jelmer Dirk Gort, Xiao-Yang Liu, Jiechao Gao, Shuaiyu Chen, Christina Dan Wang",
+    "publication_year": 2022,
+    "download_page": "https://arxiv.org/abs/2209.05559",
+    "source_file": "reinforcement-learning.rst",
+    "included_in_index_at": "2026-12-05",
+    "filename": "deep-reinforcement-learning-for-cryptocurrency-trading-practical-approach-to-address-backtest-overfitting.pdf",
+    "downloaded_at": "2026-12-05",
+    "download_failure_reason": null,
+    "short_description": "Trains PPO, TD3 and SAC crypto trading agents on five-minute data for 10 coins, tunes hyperparameters with combinatorial cross-validation, and rejects agents whose estimated probability of backtest overfitting is 10% or more. Over a 58-day test period in May-June 2022 with two crashes, every agent loses money, but the selected PPO agent loses least (-34.96%) against -50.78% for the S&P Broad Digital Market Index and -47.78% for equal weight."
+  },
+  {
     "title": "Deep Reinforcement Learning that Matters",
     "authors": "Peter Henderson, Riashat Islam, Philip Bachman, Joelle Pineau, Doina Precup, David Meger",
     "publication_year": 2018,
