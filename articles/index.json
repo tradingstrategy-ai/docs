@@ -4536,6 +4536,18 @@
     "short_description": "An LLM-driven factor-research workflow combines report-guided ideas, iterative backtesting, persistent experience and human admission. A retrospectively selected 105-factor library produces a weekly Chinese A-share Top-300 backtest with 16.81% annualized return, Sharpe 0.763 and 32.16% maximum drawdown after stated costs. Rolling combination weights do not remove factor-selection hindsight, and the study does not establish out-of-sample generalization or causal benefits of the agent architecture."
   },
   {
+    "title": "Autoencoder Asset Pricing Models",
+    "authors": "Shihao Gu, Bryan Kelly, Dacheng Xiu",
+    "publication_year": 2021,
+    "download_page": "https://doi.org/10.1016/j.jeconom.2020.07.009",
+    "source_file": "machine-learning.rst",
+    "included_in_index_at": "2026-12-05",
+    "filename": "autoencoder-asset-pricing-models.pdf",
+    "downloaded_at": "2026-12-05",
+    "download_failure_reason": null,
+    "short_description": "Extends IPCA with a conditional autoencoder: a neural network maps 94 stock characteristics into factor betas, while the factors are linear portfolios of characteristic-managed portfolios, and no intercept is allowed (no-arbitrage). On US stocks over a 1987-2016 out-of-sample period it reaches a monthly predictive R² of 0.58% and long-short decile Sharpe ratios up to 2.63 (equal-weighted) and 1.53 (value-weighted), with far fewer significant pricing errors than Fama-French or PCA."
+  },
+  {
     "title": "BITCOIN-USD Trading Using SVM to Detect The Current day's Trend in The Market",
     "authors": null,
     "publication_year": null,
