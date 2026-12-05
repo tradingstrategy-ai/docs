@@ -3144,6 +3144,18 @@
     "short_description": "Combines the continuous wavelet transform (LA(8) filter) with DCC-MGARCH on Bitcoin, gold and six equity indices, daily 2014-2022 (2,183 obs). Bitcoin shows low coherence with all six indices in the 2-16 day band across all periods; 16-64 day diversification is conditional and weakens in crises; 64-256 day is mixed. Supplies a literature-backed 2-16 / 16-64 / 64-256 day scale banding for daily crypto features."
   },
   {
+    "title": "Failure of Cross-Sectional Alpha Screening on Cryptocurrency Perpetual Futures: A Quantitative Post-Mortem Using OHLCV and Funding Rate Signals",
+    "authors": "Azka Fayez Junior",
+    "publication_year": 2026,
+    "download_page": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6701738",
+    "source_file": "cryptocurrency.rst",
+    "included_in_index_at": "2026-12-05",
+    "filename": "failure-of-cross-sectional-alpha-screening-on-cryptocurrency-perpetual-futures-a-quantitative-post-mortem-using-ohlcv-an.pdf",
+    "downloaded_at": "2026-12-05",
+    "download_failure_reason": null,
+    "short_description": "Ranks ten large-cap Binance USDT perpetual futures every eight hours on momentum, reversal, volatility, volume, candle-position and funding-rate signals, comparing a parameter-free linear score, an orthogonalised linear score and an XGBoost ranker in a six-fold purged walk-forward backtest from 2022 to 2026. All three lose about 94-96% at the worst point after costs (net Sharpe -2.9 to -3.6), and the parameter-free baseline has a slightly negative rank IC, so the author rejects cross-sectional alpha in this signal set and universe."
+  },
+  {
     "title": "Fractal Dynamics and Wavelet Analysis: Deep Volatility and Return Properties of Bitcoin, Ethereum and Ripple",
     "authors": "Valerio Celeste, Shaen Corbet, Constantin Gurdgiev",
     "publication_year": 2019,
