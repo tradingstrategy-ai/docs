@@ -6936,6 +6936,18 @@
     "short_description": null
   },
   {
+    "title": "The Cryptocurrency Trend Factor Revisited: Predictive Information, Portfolio Construction, and Pricing Claims",
+    "authors": "Yifei Wang, Zhenling Pang",
+    "publication_year": 2026,
+    "download_page": "https://arxiv.org/abs/2611.01951",
+    "source_file": "momentum.rst",
+    "included_in_index_at": "2026-12-05",
+    "filename": "the-cryptocurrency-trend-factor-revisited-predictive-information-portfolio-construction-and-pricing-claims.pdf",
+    "downloaded_at": "2026-12-05",
+    "download_failure_reason": null,
+    "short_description": "A replication audit of the CTREND crypto trend factor that rebuilds the CoinMarketCap data and corrects look-ahead, indicator, forecast-coverage and return-accounting errors in the original code. Fixing timing alone keeps the mean but cuts the weekly-factor Sharpe from 2.08 to 1.48. The full correction drops it to 0.01, or 1.21 when one coin with suspect prices is excluded, and the advantage from replacing momentum with CTREND falls significantly and turns negative."
+  },
+  {
     "title": "The Intramonth Momentum Cycle",
     "authors": "Daniel Nathan, Matti Suominen, Joni Tasa",
     "publication_year": 2026,
