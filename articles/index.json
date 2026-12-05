@@ -8220,6 +8220,18 @@
     "short_description": "This paper proposes SARL, a State-Augmented RL framework for portfolio management that addresses data heterogeneity and environment uncertainty by augmenting financial time series with asset movement predictions derived from alternative sources such as news articles. Tested on Bitcoin and HiTech stock datasets, SARL achieves 140.9% improvement over state-of-the-art RL methods on accumulated return on Bitcoin and outperforms all PM baselines in Sharpe ratio."
   },
   {
+    "title": "The Evolution of Reinforcement Learning in Quantitative Finance: A Survey",
+    "authors": "Nikolaos Pippas, Elliot A. Ludvig, Cagatay Turkay",
+    "publication_year": 2025,
+    "download_page": "https://doi.org/10.1145/3733714",
+    "source_file": "reinforcement-learning.rst",
+    "included_in_index_at": "2026-12-05",
+    "filename": "the-evolution-of-reinforcement-learning-in-quantitative-finance-a-survey.pdf",
+    "downloaded_at": "2026-12-05",
+    "download_failure_reason": null,
+    "short_description": "Survey of 167 publications (1996-2022) on reinforcement learning in quantitative finance, organised by algorithm family, state features, actions, rewards and application area. The authors find that RL agents usually beat their benchmarks in the surveyed papers, but flag unfair benchmark comparisons, implausible Sharpe ratios that point to look-ahead bias, survivorship bias, fixed transaction-cost assumptions and over-engineered architectures."
+  },
+  {
     "title": "Universal Trading for Order Execution with Oracle Policy Distillation",
     "authors": "Yuchen Fang, Kan Ren, Weiqing Liu, Dong Zhou, Weinan Zhang, Jiang Bian, Yong Yu, and Tie-Yan Liu",
     "publication_year": 2021,
