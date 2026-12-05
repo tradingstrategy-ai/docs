@@ -8160,6 +8160,18 @@
     "short_description": null
   },
   {
+    "title": "Double Deep Q-Learning for Optimal Execution",
+    "authors": "Brian Ning, Franco Ho Ting Lin, Sebastian Jaimungal",
+    "publication_year": 2021,
+    "download_page": "https://doi.org/10.1080/1350486X.2022.2077783",
+    "source_file": "reinforcement-learning.rst",
+    "included_in_index_at": "2026-12-05",
+    "filename": "double-deep-q-learning-for-optimal-execution.pdf",
+    "downloaded_at": "2026-12-05",
+    "download_failure_reason": null,
+    "short_description": "Adapts double deep Q-learning with experience replay to liquidating an inventory over one hour using market orders, with time, inventory, price and quadratic variation as state features and a quadratic penalty standing in for impact. On 2017-2018 order book data for nine US stocks and ETFs it beats TWAP on seven, by about 2 to 15 basis points of mean P&L, with no gain on AMZN or GOOG."
+  },
+  {
     "title": "Dynamic Replication and Hedging: A Reinforcement Learning Approach",
     "authors": "Petter N. Kolm, Gordon Ritter",
     "publication_year": 2019,
