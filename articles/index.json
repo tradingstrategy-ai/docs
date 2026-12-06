@@ -6300,6 +6300,18 @@
     "short_description": "Concretum Research (Carlo Zarattini) present a deliberately simple systematic model that exploits cross-sectional dispersion by actively timing three sector ETFs — SOXX (semiconductors), IGV (software), and IBB (biotech) — to lean against temporary price dislocations. The net-of-fee portfolio (fees at USD 0.0035/share) is reported to deliver a 24.6% CAGR, a 1.17 Sharpe, and a ~20% maximum drawdown; the full rules sit behind a paid Substack."
   },
   {
+    "title": "Reverse Engineering a EURUSD Trend-Pullback Mean Reversion Backtest",
+    "authors": "Ggwp (@rackscrypto_)",
+    "publication_year": 2026,
+    "download_page": "https://x.com/rackscrypto_/status/2129243186333982883",
+    "source_file": "mean-reversion.rst",
+    "included_in_index_at": "2026-12-06",
+    "filename": "reverse-engineering-a-eurusd-trend-pullback-mean-reversion-backtest.pdf",
+    "downloaded_at": "2026-12-06",
+    "download_failure_reason": null,
+    "short_description": "X thread that reverse engineers a EURUSD strategy from a stats-only backtest report: on hourly bars, buy closes below the lower Bollinger band (50, 2) while above the 500 SMA (mirror for shorts), exit at the 50 SMA or after 120 hours, no stop. On CME 6E futures 2010-2026 after 1 pip costs it made 741 trades, 72% winners, +4,468 pips and a -665 pip drawdown, but 2018-2020 lost money, shorts made nearly all the profit, and the edge is concentrated in 2021-2026, which may be the period the rules were fitted to."
+  },
+  {
     "title": "Revisiting Trend-Following and Mean-Reversion Strategies in Bitcoin",
     "authors": "Matúš Padyšák and Radovan Vojtko",
     "publication_year": null,
