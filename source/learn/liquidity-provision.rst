@@ -162,3 +162,16 @@ Mentioned by `filo <https://x.com/petitfilo>`__ in `this discussion <https://x.c
 By `filo (petitfilo) <https://x.com/petitfilo>`__, Quote.
 
 `Read the article <https://x.com/petitfilo/status/2128888128282796293>`__
+
+Testing a BTC Market-Making Ladder on Lighter
+---------------------------------------------
+
+Bannedsleeping describes testing a BTC quoting bot on Lighter, modelled on the behaviour of account 744430, which the author identifies as a large market maker on the venue. A short video shows the bot's quotes around the price on Lighter.
+
+The bot uses a ladder of 15 price levels spaced 0.5 :term:`bps <Basis point>` apart. The author says it backs away by 2 bps when the price moves on Binance. This makes the external price move part of the bot's quote adjustment.
+
+The test ran for about two minutes before the author exhausted the quota. The bot used more than 1,000 quota units per minute and earned back about one unit per $2 traded. At those rates it would take roughly $2,000 or more in executed volume per minute just to replenish the quota as quickly as the bot consumed it. The post describes a constraint on testing the quoting logic.
+
+By Bannedsleeping (@bannedsleepingX), December 6, 2026.
+
+`Read the post <https://x.com/bannedsleepingX/status/2129655365780541708>`__.
