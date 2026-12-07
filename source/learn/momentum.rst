@@ -698,3 +698,16 @@ Key metrics: all returns are mean daily excess returns. Full sample, value-weigh
 By Adam Zaremba (Montpellier Business School and Poznań University of Economics and Business), Mehmet Huseyin Bilgin (Istanbul Medeniyet University), Huaigang Long (Zhejiang University of Finance and Economics), Aleksander Mercik (Wroclaw University of Economics and Business) and Jan J. Szczygielski (Kozminski University and University of Pretoria).
 
 `Read the paper <https://doi.org/10.1016/j.irfa.2021.101908>`__
+
+Reconstructing the Goon Edging Crypto Momentum Strategy
+-------------------------------------------------------
+
+Astraeus shares a rule designed to approximate the `Goon Edging vault on Hyperliquid <https://tradingstrategy.ai/vaults/goon-edging>`__. It divides a cross-sectional trend rank and each coin's own trend signal by that coin's volatility raised to the power 1.5, then blends the two in equal proportions. The trend signals use 12- and 120-bar exponential moving averages, about two and twenty days on four-hour bars. A slower 24- and 240-bar basket trend sets the overall direction, with a small standing long bias.
+
+The rule favours lower-volatility coins using inverse-variance weights and applies a 15/N sizing multiplier, where N is the number of coins held. The tilt toward BTC, ETH and HYPE accounts for about 20% of the book before July 2026 and about 35% from then on. Astraeus attributes the small short positions in illiquid altcoins to this tilt. The replica targets 55% annualised portfolio volatility using the book's trailing 60-day realised volatility, with gross leverage capped at 3×.
+
+Astraeus reports a Sharpe ratio of 1.54 for the replica. The attached chart uses Hyperliquid four-hour prices and a 12:00 UTC rebalance. It shows weekly P&L correlations of 0.75 with the vault's flow-adjusted reported P&L and 0.76 with the vault's own positions replayed on Hyperliquid prices. The post leaves trading costs and out-of-sample validation unspecified.
+
+By Astraeus (@AstraeusCap), December 7, 2026.
+
+`Read the post <https://x.com/AstraeusCap/status/2130044169229869403>`__.

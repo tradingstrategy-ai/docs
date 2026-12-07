@@ -6888,6 +6888,18 @@
     "short_description": null
   },
   {
+    "title": "Reconstructing the Goon Edging Crypto Momentum Strategy",
+    "authors": "Astraeus (@AstraeusCap)",
+    "publication_year": 2026,
+    "download_page": "https://x.com/AstraeusCap/status/2130044169229869403",
+    "source_file": "momentum.rst",
+    "included_in_index_at": "2026-12-07",
+    "filename": "reconstructing-the-goon-edging-crypto-momentum-strategy.pdf",
+    "downloaded_at": "2026-12-07",
+    "download_failure_reason": null,
+    "short_description": "Astraeus reconstructs the Hyperliquid Goon Edging vault with a rule that blends cross-sectional and time-series momentum, favours lower-volatility coins and scales to a portfolio volatility target. The author reports a Sharpe ratio of 1.54 for the replica and a weekly P&L correlation of 0.75 with the vault's flow-adjusted reported P&L."
+  },
+  {
     "title": "Research #20 - Kristjan Kullamägi, an 8-Figure Swing Trader",
     "authors": "Pedma",
     "publication_year": 2023,
