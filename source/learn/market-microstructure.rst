@@ -702,3 +702,16 @@ Mentioned by Ivan Blanco in `this LinkedIn post <https://www.linkedin.com/posts/
 By Carter Davis, Mahyar Kargar and Jiacui Li.
 
 `Read the paper <https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7721058>`__
+
+Market Impact in Market-on-Close Auctions
+-----------------------------------------
+
+Lihong argues that institutional traders can incur :term:`market impact <Price impact>` in a market-on-close auction even when they avoid crossing the displayed bid–ask spread. A concentrated closing imbalance can move the auction's clearing price and make execution more expensive for orders on the crowded side.
+
+The post cites the square-root impact model, in which estimated impact scales with volatility times the square root of the parent order's size divided by average daily volume. Lihong uses the model's lack of an execution-time input to argue that costs should be similar across execution schedules in equilibrium. The argument relies on liquidity providers being able to trade during the session and unwind at the close. Testing it would require comparing actual execution schedules and the liquidity available at the auction.
+
+The attached chart credits @NiklasWebb and shows a hypothetical 2024 strategy using hedged SPX swaps against the final closing imbalance. The plotted value rises from about $10,000 to about $12,500. The post leaves the strategy's sizing, execution assumptions and trading costs unspecified.
+
+By Lihong | Freeport (@Lihong062), December 6, 2026.
+
+`Read the post <https://x.com/Lihong062/status/2129702020613656671>`__.

@@ -5556,6 +5556,18 @@
     "short_description": "Part 4 of a series testing Bonart's diffusive market-impact theory on Hyperliquid, where every trade carries a public wallet address. Wallet informedness rankings persist at 10 seconds (rank correlation 0.43-0.47) but not at one hour; only the top quintile carries an impact floor, and makers earn about 1 bp against the bottom quintiles and lose about 1 bp against the top ones. Prices move faster after informed wallets trade, though this is not yet separable from information, and the series closes with a cost model of half-spread + 0.8 x sigma x sqrt(Q / (HL + Binance volume))."
   },
   {
+    "title": "Market Impact in Market-on-Close Auctions",
+    "authors": "Lihong | Freeport",
+    "publication_year": 2026,
+    "download_page": "https://x.com/Lihong062/status/2129702020613656671",
+    "source_file": "market-microstructure.rst",
+    "included_in_index_at": "2026-12-07",
+    "filename": "market-impact-in-market-on-close-auctions.pdf",
+    "downloaded_at": "2026-12-07",
+    "download_failure_reason": null,
+    "short_description": "Lihong argues that a market-on-close order can incur market impact through the auction clearing price even when it avoids crossing the displayed spread. The post links the idea to the square-root impact model and shares a hypothetical 2024 equity curve for trading against the final closing imbalance with hedged SPX swaps."
+  },
+  {
     "title": "Market Liquidity",
     "authors": "Simone Menaldo",
     "publication_year": null,
