@@ -12852,6 +12852,18 @@
     "short_description": null
   },
   {
+    "title": "Algorithmic Market Making Can Lead to Rough Volatility Through the Order Book",
+    "authors": "Sai Niranjan Ramachandran",
+    "publication_year": 2026,
+    "download_page": "https://arxiv.org/abs/2611.24028",
+    "source_file": "volatility.rst",
+    "included_in_index_at": "2026-12-08",
+    "filename": "algorithmic-market-making-can-lead-to-rough-volatility-through-the-order-book.pdf",
+    "downloaded_at": "2026-12-08",
+    "download_failure_reason": null,
+    "short_description": "Models market-making desks as stochastic gradient descent on quote distances, giving Dean-Kawasaki order book dynamics and self-exciting order flow with power-law memory from distinct lookback horizons, which leads to rough volatility. On six months of Binance BTC, ETH and SOL spot and perp data (about 790 million orders), activity and realised variance are rough with Hurst parameter 0.07-0.09."
+  },
+  {
     "title": "Assessing the Risk of Bitcoin Futures Market: New Evidence",
     "authors": null,
     "publication_year": null,

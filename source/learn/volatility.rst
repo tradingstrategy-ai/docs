@@ -769,3 +769,27 @@ Key metrics: In Table 1, the mean-reverting DCC has the smallest mean absolute c
 By Robert Engle. Department of Finance, New York University Leonard N. Stern School of Business, and Department of Economics, University of California, San Diego.
 
 `Read the paper <https://doi.org/10.1198/073500102288618487>`__
+
+Algorithmic Market Making Can Lead to Rough Volatility Through the Order Book
+-----------------------------------------------------------------------------
+
+Sai Niranjan Ramachandran (Technical University of Munich) proposes a mechanism by which algorithmic :term:`market making` produces rough volatility, meaning volatility paths rougher than Brownian motion (Hurst parameter H < 1/2). Earlier explanations rely on traders splitting large orders or on no-arbitrage arguments. Here each market-making desk moves its quotes towards target distances from the mid price with a first-order gradient rule, and acts whenever new information arrives over its own lookback horizon. Across desks this is stochastic gradient descent with information-driven noise. In the continuum limit, the volume of the :term:`order book` follows a conservative stochastic partial differential equation (the Dean-Kawasaki equation). The distinct horizons of the desks give order flow a memory that decays as a power law, and near instability this produces rough volatility. The predictions are confirmed on simulated desks and on six months of Binance data with about 790 million orders.
+
+Our summary: the chain of reasoning has four steps. Desks only move volume around, so total book volume is conserved. Every desk update is new information for other desks, so order flow is self-exciting (Hawkes-like), with strength set by the shape of the book. Each desk forgets exponentially, but mixing many horizons gives a power-law memory kernel. Standard scaling arguments then give rough activity and rough squared volatility with H = α − 1/2, where α is the tail exponent of the kernel. Simulations show roughness appears only when desks sample information over distinct horizons; a single horizon is not enough. On Binance, the paper tests six predictions on BTC, ETH and SOL spot and USDT perpetuals. Taker-trade activity is rough with H of 0.07-0.09 in every 30-day block, and the norm of the fitted kernel is at least 0.94, so order flow sits close to criticality. Realised variance has almost the same H as activity. In the perpetual order books between 1% and 5% from mid, makers move orders back to their distances within 12 to 21 seconds after a mid-price move, and neighbouring depth levels change in opposite directions, as moved orders should. For practitioners the paper is mainly theoretical, but it gives a microstructure reason why volatility of crypto perps is rough and why activity and volatility share the same scaling. That supports rough-volatility models (such as rough Bergomi) and log-volatility forecasts driven by trade counts. Caveats: the data contain only taker orders, not maker actions, so maker behaviour is inferred from 30-second book snapshots. The limit theorem does not cover the fitted tails (α between 0.39 and 0.50), so the link to data is via finite-distance simulations. For BTC and ETH, the Hurst parameter of book changes is 0.03-0.04 below that of activity, and book changes track activity less closely than in the model (correlation 0.45-0.56 against 0.98-0.99).
+
+Data and code: Binance public data (data.binance.vision) for BTC, ETH and SOL spot and USDT perpetual futures, 10 April to 6 October 2026 (180 days). Aggregated trades are counted per second and in 5-minute bins, with daily and weekly seasonality removed by a Fourier and weekday fit. Book snapshots of the perpetuals come about every 30 seconds with cumulative depth within 0.2% and 1% to 5% of mid, analysed for 7 September to 6 October 2026. Realised variance uses one-minute log returns, with sampling noise corrected using odd and even minutes. Code and processed data are on `GitHub <https://github.com/rsn870/SGD_lob_rough_vol>`__.
+
+Key metrics:
+
+- Hurst parameter of trade activity (after removing seasonality): BTC spot 0.083, BTC perp 0.085, ETH spot 0.084, ETH perp 0.085, SOL spot 0.080, SOL perp 0.071. Without removing seasonality it is 0.10-0.14.
+- Kernel tail exponent α of 0.39-0.50. The 95% lower bound of the kernel norm is 0.945-0.998.
+- Simulated desks with memory of 10⁵-10⁶ seconds match the data's H within 0.016 and 0.009 on average.
+- Realised variance H is within 0.018 of activity H at 15, 30 and 60 minute bins. Log activity and log realised variance correlate at 0.83-0.95.
+- Perpetual books: slope ς of 0.37-0.53 (1 would mean orders keep their price), re-centring time of 12-21 seconds, neighbouring-level correlation of −0.16 to −0.30.
+- No trading strategy returns are reported.
+
+Mentioned by `Aperiodic <https://blog.aperiodic.io/>`__ (Daniel Szemerey and Mark Aron Szulyovszky) in `Quant reads weekly #1 <https://blog.aperiodic.io/p/quant-reads-weekly-1-llm-trading-costs>`__, 27 November 2026. Their reading: market makers updating quotes over different lookback horizons give order flow power-law memory, and rough volatility follows, with the Hurst parameter of order activity far below 1/2 in every 30-day block.
+
+By Sai Niranjan Ramachandran.
+
+`Read the paper <https://arxiv.org/abs/2611.24028>`__
