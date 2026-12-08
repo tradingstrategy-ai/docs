@@ -8448,6 +8448,18 @@
     "short_description": null
   },
   {
+    "title": "Reinforcement Learning of Active Weights for Portfolio Optimization",
+    "authors": "Joshua Rosaler, Keiko Kimura, Hanyi Chen, Guanchao Feng, Dan Mbanga",
+    "publication_year": 2026,
+    "download_page": "https://arxiv.org/abs/2612.04137",
+    "source_file": "reinforcement-learning.rst",
+    "included_in_index_at": "2026-12-08",
+    "filename": "reinforcement-learning-of-active-weights-for-portfolio-optimization.pdf",
+    "downloaded_at": "2026-12-08",
+    "download_failure_reason": null,
+    "short_description": "A PPO agent outputs only active-weight tilts relative to a benchmark and is rewarded with a new differential information ratio, an extension of Moody and Saffell's differential Sharpe ratio. On 11 S&P 500 sector ETFs with monthly rebalancing and a 5% turnover cap, 2018-2026 out-of-sample, it earns an information ratio of about 0.6-0.7 (about 2% annual active return) against SPY and equal-weight benchmarks, beating active mean-variance optimisation."
+  },
+  {
     "title": "Reinforcement Learning with Dynamic Convex Risk Measures",
     "authors": "Anthony Coache, Sebastian Jaimungal",
     "publication_year": 2024,
