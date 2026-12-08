@@ -3240,6 +3240,18 @@
     "short_description": null
   },
   {
+    "title": "Path-Independent Deleveraging Rules",
+    "authors": "Christoph Schlegel, Akaki Mamageishvili",
+    "publication_year": 2026,
+    "download_page": "https://arxiv.org/abs/2611.26623",
+    "source_file": "cryptocurrency.rst",
+    "included_in_index_at": "2026-12-08",
+    "filename": "path-independent-deleveraging-rules.pdf",
+    "downloaded_at": "2026-12-08",
+    "download_failure_reason": null,
+    "short_description": "Axiomatic characterisation of auto-deleveraging (ADL) rules for perpetual futures: path independence yields an extended log-exponential family, and homogeneity narrows it to a one-parameter family between proportional division (fairest) and water-filling (lowest risk). A counterfactual replay of Hyperliquid's 10 October 2025 ADL across 18 markets shows intermediate parameters beat the observed allocation on both burden dispersion and subsequent margin-breach risk."
+  },
+  {
     "title": "Perpetual Contracts Without Spot Markets: A Hidden Delisting Risk",
     "authors": "Margin Syndicate",
     "publication_year": null,
