@@ -5676,6 +5676,18 @@
     "short_description": "Shows with US mutual fund and 13F holdings that institutions adjust positions by similar percentages regardless of size, which mean-variance portfolio choice cannot explain, and adds a relative-entropy adjustment cost so the marginal cost depends on the percentage change. Through market clearing, this implies that buying 1% of shares outstanding moves prices similarly across firm sizes (flow-induced trading estimates of 2.7%-4.5% per quarter) while a fixed dollar order moves small stocks far more. The model fits price responses much better than mean-variance demand, but demand estimated from holdings disagrees with demand estimated from prices."
   },
   {
+    "title": "Settlement Manipulation in Prediction Markets",
+    "authors": "David Dai, Ruizhe Jia, Shihao Yu",
+    "publication_year": 2026,
+    "download_page": "https://arxiv.org/abs/2606.31675",
+    "source_file": "market-microstructure.rst",
+    "included_in_index_at": "2026-12-08",
+    "filename": "settlement-manipulation-in-prediction-markets.pdf",
+    "downloaded_at": "2026-12-08",
+    "download_failure_reason": null,
+    "short_description": "Game-theoretic model and empirical study of Polymarket's five-minute Bitcoin contract: settlement-time Binance spot order flow jumps about 50% after launch and reverts, and 821 manipulator wallets earned $8.2 million mostly from retail. Manipulation is absent in fifteen-minute contracts and disappeared after settlement switched to a 60-second average price."
+  },
+  {
     "title": "Side, Not Price: How On-Chain Market Makers Manage Inventory, and What It Does to Prices",
     "authors": "Kethan S E",
     "publication_year": 2026,

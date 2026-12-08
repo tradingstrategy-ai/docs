@@ -715,3 +715,27 @@ The attached chart credits @NiklasWebb and shows a hypothetical 2024 strategy us
 By Lihong | Freeport (@Lihong062), December 6, 2026.
 
 `Read the post <https://x.com/Lihong062/status/2129702020613656671>`__.
+
+Settlement Manipulation in Prediction Markets
+---------------------------------------------
+
+David Dai, Ruizhe Jia and Shihao Yu study prediction-market contracts that settle on an asset price, which a holder can move by trading the underlying. Their game-theoretic model shows these contracts transfer wealth from prediction-market liquidity traders to manipulators and to the prediction-market maker. They also make the price of the underlying less informative, even as it becomes more liquid. After Polymarket launched its five-minute Bitcoin up/down contract, Binance spot order flow spiked in the seconds before settlement, followed by large price reversals. Manipulators captured a large profit, mostly from retail. Manipulation is largely absent in the fifteen-minute contract, and it disappeared from the five-minute contract once Polymarket began settling on a 60-second average price.
+
+Our summary: this is the classic cash-settlement manipulation of Kumar and Seppi (1992), now on a five-minute clock in a retail product. In the model, a manipulator buys the binary contract and then pushes the spot price just before settlement. The spot :term:`market maker <market making>` cannot tell her late order from an informed one, so it discounts all late buys. This lowers adverse selection, so the spot market gets more liquid, but the settlement price reveals less information. Surprisingly, the prediction-market maker does not need a wider spread. It gains from odds tilted in its favour, and the ordinary contract buyer pays by receiving less than fair value on average. The empirical tests use the launch of the five-minute contract on 12 February 2026 as a natural experiment. Polymarket resolves against a Chainlink :term:`oracle`, and Binance's mid finishes on the same side of the strike as the resolution about 85% of the time. Net Binance order flow in the final ten seconds jumps about 50% after launch. The jump is 3.9 times larger in the roughly 6% of cycles priced near even, where a push is most likely to decide the outcome, and the price then reverts, which information would not do. The authors flag the top decile of cycles by final-ten-second flow, about 1,600 cycles, as manipulated. These cluster in thin overnight and weekend hours. In them, a side given a 90-100% chance just before the close loses 34% of the time when a push runs against it, against 1% normally. The authors rule out hedging by the prediction-market maker: nearly decided contracts have almost no delta to hedge, and a hedge would be built gradually, not in one burst at the end. Two design levers fix the problem: longer horizons and averaged settlement prices. Both are confirmed in the data. For traders, the lessons are that very short-dated binaries on manipulable prices are a negative-expectation retail product, and that settlement-time flow and reversals on the underlying are a measurable footprint. Wallet-level identification of manipulators is based on realised profits, not observed intent.
+
+Data and code: Polymarket's BTC five-minute, fifteen-minute and four-hour up/down contracts, with every trade and wallet traceable on-chain, and Binance BTC spot trades and order books. Three periods are compared: before the fifteen-minute and four-hour contracts launched, with only those two trading, and after the five-minute contract went live on 12 February 2026. The main sample of the five-minute contract covers about two months. The averaged-settlement test compares 79 days before and after Polymarket's switch to a 60-second time-weighted average (announced 30 July, effective 14 August 2026). The paper is 152 pages including appendices. No code repository is mentioned.
+
+Key metrics:
+
+- Median five-minute cycle: about 105,000 one-dollar contracts traded on Polymarket, against $3.15 million of spot volume on Binance.
+- Final-ten-second net order flow on Binance rises about 50% after launch, compared with about 7% at the fifteen-minute contract's closes.
+- Reversal within ten seconds: about a quarter of the move in near-even cycles, a tenth in others.
+- Near-even manipulated cycles: the underdog wins 65% of the time when pushed, against 41% in normal cycles.
+- 821 wallets (about 1 in 300 of roughly 243,000) earned $8.2 million in manipulated cycles and broke even elsewhere. Retail lost $7.6 million in those cycles. Market makers earned $3.1 million in normal cycles and lost $0.6 million in manipulated ones.
+- After the switch to averaged settlement, a ten-second push moves the settlement price only a sixth as much. The 921 wallets that made $7.4 million in the 79 days before the switch made $8,000 in the 79 days after.
+
+Mentioned by `Aperiodic <https://blog.aperiodic.io/>`__ (Daniel Szemerey and Mark Aron Szulyovszky) in `Quant reads weekly #1 <https://blog.aperiodic.io/p/quant-reads-weekly-1-llm-trading-costs>`__, 27 November 2026. Their framing: "the old FX fixing problem, on a five-minute clock."
+
+By David Dai, Ruizhe Jia and Shihao Yu.
+
+`Read the paper <https://arxiv.org/abs/2606.31675>`__
