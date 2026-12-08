@@ -8148,6 +8148,18 @@
     "short_description": "This paper implements and compares three deep RL algorithms (DDPG, PPO, and Policy Gradient) for portfolio management on the China Stock Market, finding Policy Gradient more desirable than DDPG and PPO. The authors propose an Adversarial Training method that significantly improves training efficiency and promotes average daily return and Sharpe ratio, with their PG-based agent outperforming the UCRP benchmark."
   },
   {
+    "title": "AllocFlow: End-to-End Portfolio Trading Action Generation from Raw Market Data",
+    "authors": "Annan Wang, Yuchen Xie, Yu Cen, Leon Liangyu Chen, Qianyu Julie Zhu, Xin Li, Tianyi Wei, Weisi Lin",
+    "publication_year": 2026,
+    "download_page": "https://arxiv.org/abs/2611.19937",
+    "source_file": "reinforcement-learning.rst",
+    "included_in_index_at": "2026-12-08",
+    "filename": "allocflow-end-to-end-portfolio-trading-action-generation-from-raw-market-data.pdf",
+    "downloaded_at": "2026-12-08",
+    "download_failure_reason": null,
+    "short_description": "A frozen Kronos encoder feeds a cross-asset flow-matching Transformer that generates dollar-neutral signed weights for 20 Binance perpetuals every hour, trained by imitation of an alpha-mining teacher and then refined with group-relative RL (Flow-GRPO) on a 24-hour Sharpe reward. Out-of-sample after 5 bps fees, RL lifts Calmar from 0.955 to 4.043 (51.4% return, 12.8% drawdown, Sharpe 2.19) and reaches Calmar 4.90 on a 2026 holdout."
+  },
+  {
     "title": "An Application of Deep Reinforcement Learning to Algorithmic Trading",
     "authors": "Thibaut Theate and Damien Ernst",
     "publication_year": 2021,
