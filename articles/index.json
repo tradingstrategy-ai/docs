@@ -2544,6 +2544,18 @@
     "short_description": "Tests a cross-sectional funding carry trade on Binance perpetuals from 2023 to 2025: long coins with relatively cheap recent funding, short those with expensive funding. Funding is sticky and the cheap-minus-expensive spread earned +19.4 bps over 3 days before costs, but price moves gave back about half the funding advantage, the spread turned negative in 2025, and a simple daily Top 50 long/short book went from a 0.55 gross to a -0.47 net Sharpe ratio on 177.9x turnover. Discussed by @quant_arb, who notes funding follows an autoregressive process that a recursive AR(X) model or a ridge regression on basis, open interest and funding decay forecasts better than a trailing average — the kind of forecast that lets a carry or funding-arbitrage book trade less and size on expected lifetime funding."
   },
   {
+    "title": "Trading Crypto Funding Rates — Part 2: Can We Keep the Returns After Trading Costs?",
+    "authors": "dima (@dima_quant)",
+    "publication_year": 2026,
+    "download_page": "https://dimaquant.substack.com/p/can-we-trade-funding-information",
+    "source_file": "carry-trade.rst",
+    "included_in_index_at": "2026-12-08",
+    "filename": "trading-crypto-funding-rates-part-2-can-we-keep-the-returns-after-trading-costs.pdf",
+    "downloaded_at": "2026-12-08",
+    "download_failure_reason": null,
+    "short_description": "Follow-up to Part 1 that tries to rescue a cross-sectional funding carry book on Binance perpetuals (2023-2025) from its 177.9x annual turnover. Weekly reviews and a 6-day funding average lifted the simple Top 50 long/short book's median net Sharpe from -0.47 to about 0.5, but results swung widely with the starting day and drawdowns reached 33-40%. Rank-weighted sizing, no-trade buffers, signal smoothing and blending 6/12/24-day signals cut trading without improving net results, everything failed at 20 bps costs or a one-day delay, and a long-only cheap-funding book beat its matched benchmark by too little to rule out zero. The author's conclusion: carry is best used as one input alongside other signals, not as a strategy on its own."
+  },
+  {
     "title": "Why Is the WTIOIL Contract on Hyperliquid Paying -400% Funding?",
     "authors": "Pedma",
     "publication_year": 2026,

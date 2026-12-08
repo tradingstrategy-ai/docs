@@ -246,7 +246,7 @@ Our summary: funding is sticky. Higher funding tends to stay higher, most strong
 - The spread was positive in 2023 and 2024 but negative in 2025.
 - The short-expensive leg dragged on the long-cheap leg.
 
-The deliberately simple Top 50 daily long/short book had a gross Sharpe ratio of 0.55 but -0.47 net of 10 bps costs, on 177.9× annual turnover; the trading bill ate the return. A Part 2, not yet published at the time of writing, promises to test trading less and different position sizes.
+The deliberately simple Top 50 daily long/short book had a gross Sharpe ratio of 0.55 but -0.47 net of 10 bps costs, on 177.9× annual turnover; the trading bill ate the return. :ref:`Part 2 <example-trading-crypto-funding-rates-part-2-trading-costs>` tests trading less and different position sizes.
 
 Entry discussion, why forecasting funding matters: the study implicitly uses a trailing average of past funding as its forecast of future funding, and that is where the discussion picks up. A funding position earns the funding paid over its holding period, not the rate on the screen at entry. Stat Arb (@quant_arb) made this point in `an earlier thread on funding arbitrage <https://x.com/quant_arb/status/1936332646029619454>`__. Picking the highest current rate is a mistake, because a 10,000% APR that reverts ten seconds later is worth roughly nothing and loses money after fees. The job is to predict the lifetime value of the trade. The persistence dima measured is exactly the autocorrelation that makes this possible. @quant_arb's reply to the thread is that funding follows an autoregressive process: a recursive AR(X) model (autoregressive with exogenous inputs, refitted as new data arrives) beats an exponentially weighted moving average (EWMA) of funding for little effort. His follow-up goes further. For a serious attempt, build features and fit a ridge regression, checking that it holds out of sample. The features he names are the basis, open interest, the historical decay of past funding and the AR(X) forecast itself. His reason is that funding has strong regimes. He is candid about the payoff: it will not drive much PnL for most books, but for anyone running a large funding book it is worth what is realistically under a week of work. Another reply suggested a hidden Markov model for the regimes. @quant_arb has `argued before <https://x.com/quant_arb/status/1855256677630579160>`__ that a quantile threshold on a regime feature such as average funding gets most of the way there without one. The same idea appears in the academic literature on this page as :ref:`double-autoregressive forecasts of funding <funding-rate-predictability-oos>`. :ref:`Z-scoring funding within each token's history and cross-checking it against open interest <denoising-funding-rate-signals>` tackles the same regime and baseline problem from the feature side.
 
@@ -437,3 +437,25 @@ Mentioned by `Boywus <https://x.com/Boywus>`__ in `this discussion <https://x.co
 By Boywus.
 
 `Read the post <https://x.com/Boywus/status/2130204035580100796>`__.
+
+.. _example-trading-crypto-funding-rates-part-2-trading-costs:
+
+Trading Crypto Funding Rates — Part 2: Can We Keep the Returns After Trading Costs?
+-----------------------------------------------------------------------------------
+
+The follow-up to :ref:`Part 1 <example-trading-crypto-funding-rates-part-1-do-cheaper-funding-coins>`, where a daily Top 50 :term:`funding-rate carry` book on Binance :term:`perpetual futures <perpetual future>` turned $10,000 into $12,740 before costs and $7,470 after them, on 177.9× annual :term:`turnover`. Part 2 asks whether the book can keep more of the return by trading less. The data is the same 2023–2025 Binance sample with funding payments included and 10 bps one-way :term:`transaction costs <transaction cost>`. The author tries five levers: slower :term:`rebalances <rebalance>`, a longer funding average, rank-based sizing, a no-trade buffer and slower or blended signals. Each change is run from every possible starting day, so that one lucky calendar cannot decide the result.
+
+Our summary of the main results:
+
+- **Review less often.** Weekly reviews lifted the simple equal-weight long/short book's median net :term:`Sharpe` from -0.47 to 0.43, with turnover near 57×. The seven weekly starting days ranged from 0.08 to 0.97, median :term:`maximum drawdown` was about 33%, and the long and short sides drifted up to 49% of the account apart between reviews.
+- **Average funding over 6 days instead of 3.** This cut turnover and improved the median net result at every review frequency (weekly median 0.51). Drawdowns grew, and the starting day still mattered a lot.
+- **Size by rank.** A :term:`dollar-neutral <dollar-neutral portfolio>`, inverse-volatility, rank-weighted book with a 2.5% per-coin cap sits mostly in cash, at about 10% gross exposure. Its 3-day version lost money after costs in every universe, and its 6-day version reached a net Sharpe of only 0.32 in the Top 50. Weekly reviews mostly hurt this version.
+- **Go long only.** Buying just the cheapest-funding fifth looked better (Top 20 net Sharpe 0.61), but it beat an equal-weight holding of the same universe by only 0.19–0.58 bps a day. The uncertainty included zero. The result leaned on SOL, lost money in 2025 and lost 45.6 bps on Bitcoin's worst days.
+- **Buffers, smoothing and blends.** A 20% no-trade buffer cut turnover from 12.0× to 9.3× with no real gain in net Sharpe. Extra smoothing of the score, EMA versus SMA, and an equal blend of the 6, 12 and 24-day signals all traded less without improving net results.
+- **Stress tests.** Every 6-day buffer variant turned negative at 20 bps costs, and delaying the trade by one day made the net Sharpe negative.
+
+In the broad archive the long/short book collected $560 of funding but lost $235 on price and $526 on fees. The author concludes that cheap funding is a payment advantage, not a guarantee of profit. A good long leg does not make a good long/short trade, and trading less helps only if enough of the return survives the slower response. Carry is better used as one input alongside other signals than as a complete strategy. A planned follow-up tests adding carry to a momentum portfolio.
+
+By dima (@dima_quant).
+
+`Read the blog post <https://dimaquant.substack.com/p/can-we-trade-funding-information>`__.
