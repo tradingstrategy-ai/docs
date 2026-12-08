@@ -2472,6 +2472,18 @@
     "short_description": null
   },
   {
+    "title": "Stopping Out of an OKX Brent Crude Perpetual Funding Arbitrage After the Index Roll Was Fixed",
+    "authors": "Boywus",
+    "publication_year": 2026,
+    "download_page": "https://x.com/Boywus/status/2130204035580100796",
+    "source_file": "carry-trade.rst",
+    "included_in_index_at": "2026-12-08",
+    "filename": null,
+    "downloaded_at": null,
+    "download_failure_reason": "requires_browser",
+    "short_description": "Post-mortem of a long OKX / short trade.xyz funding arbitrage in Brent crude perpetuals, which profited from OKX staff rolling the ICE-based index late and so causing extremely negative funding. After OKX switched to an internal EMA during market closures and a single ice_rolled index in December 2026, the edge vanished and the author, holding about 24% of open interest, was stopped out with all prior profit given back."
+  },
+  {
     "title": "The Crypto Carry Trade",
     "authors": null,
     "publication_year": null,

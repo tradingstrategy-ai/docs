@@ -424,3 +424,16 @@ The article walks through contango and backwardation and the deployer's document
 By Pedma.
 
 `Read the blog post <https://www.tradingresearchub.com/p/why-is-the-wtioil-contract-on-hyperliquid>`__.
+
+Stopping Out of an OKX Brent Crude Perpetual Funding Arbitrage After the Index Roll Was Fixed
+---------------------------------------------------------------------------------------------
+
+A short post-mortem, in Chinese, from the crypto trader Boywus on a cross-venue :term:`funding rate` arbitrage in Brent crude oil :term:`perpetual futures <perpetual future>`. The trade was long the Brent perpetual on OKX and short the equivalent contract on trade.xyz (Hyperliquid). The edge came from an operational flaw. During the last few monthly rolls, OKX staff did not switch the contract's index to the next ICE Brent future on time. During daylight saving time, the switch should happen at 06:00-08:00 using the ICE index, but several times it happened around 16:00. The index therefore stayed stuck on the value from before the roll, while the order book followed the prices on Binance and trade.xyz. The gap between the two produced extremely negative funding on OKX, which longs collected with a hedged position. The author says that for months this was money for nothing, with no clever trading needed.
+
+In December OKX quietly changed two things. From 3 December, the index during ICE market closures is 100% an internal EMA. The index no longer blends two ICE futures with manually adjusted weights. It uses a single rolled index, ice_rolled, so the late-roll problem should not come back. The author's side held about 24% of the contract's :term:`open interest` and had expected about 0.6% profit before leverage from this roll. Instead they hit their :term:`stop loss` and gave back all earlier profit, plus a small loss. The author blames themselves: they were away from home and not working normally, yet had opened a large position, and were lulled by paper profits over the weekend. For a systematic trader the lessons are general. Funding edges that come from an exchange's manual index operations can vanish without notice when the venue fixes them, so check index-methodology changes and announcements before each roll. Size positions for the case where the edge is gone, especially when you hold a large share of open interest in a thin contract. See also `Why Is the WTIOIL Contract on Hyperliquid Paying -400% Funding?`_ on how commodity perpetual rolls drive funding.
+
+Mentioned by `Boywus <https://x.com/Boywus>`__ in `this discussion <https://x.com/Boywus/status/2130204035580100796>`__, 8 December 2026. The original post is in Chinese; the summary above is our translation.
+
+By Boywus.
+
+`Read the post <https://x.com/Boywus/status/2130204035580100796>`__.
