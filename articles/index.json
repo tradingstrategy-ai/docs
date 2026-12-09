@@ -12708,6 +12708,18 @@
     "download_failure_reason": null
   },
   {
+    "title": "Trading Rob Carver's EWMAC in Crypto",
+    "authors": "dima (@dima_quant)",
+    "publication_year": 2026,
+    "download_page": "https://dimaquant.substack.com/p/trading-rob-carvers-ewmac-in-crypto",
+    "source_file": "trend-following.rst",
+    "included_in_index_at": "2026-12-09",
+    "filename": "trading-rob-carvers-ewmac-in-crypto.pdf",
+    "downloaded_at": "2026-12-09",
+    "download_failure_reason": null,
+    "short_description": "Tests Carver's EWMAC trend rule on 14 years of Bitcoin spot and 909 Binance perpetuals with delisted coins, real funding and an untouched 2026 holdout. On Bitcoin spot, medium-speed EWMAC reaches a Sharpe of 1.32 and halves drawdowns, while volatility targeting alone adds nothing. On altcoin perps the textbook speeds fail at both ends, and a promising dollar-neutral version turns out to be mostly short-squeeze funding and a few coins. EWMAC is almost the same trade as Carver's breakout rule."
+  },
+  {
     "title": "Trend Following in Strategic Asset Allocation: A Long-Horizon Analysis",
     "authors": null,
     "publication_year": null,
