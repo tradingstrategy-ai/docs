@@ -12276,6 +12276,18 @@
     "short_description": null
   },
   {
+    "title": "Backtesting the VWAP \"Holy Grail\" Day-Trading Strategy on Nasdaq Futures After Costs",
+    "authors": "Ggwp (@rackscrypto_)",
+    "publication_year": 2026,
+    "download_page": "https://x.com/rackscrypto_/status/2130357102254358584",
+    "source_file": "trend-following.rst",
+    "included_in_index_at": "2026-12-09",
+    "filename": null,
+    "downloaded_at": null,
+    "download_failure_reason": "requires_browser",
+    "short_description": "X thread retesting Zarattini and Aziz's intraday VWAP flip rule (long above session VWAP, short below, flat at the close) on CME Nasdaq-100 futures 1-minute bars for 2019-2026. Before costs it returns about +28% a year with a -14% drawdown. A 0.68 bp average trade against 0.55 bp of costs over 32,951 trades leaves about +5% a year with a -34% drawdown, and since the paper's 2023 publication it has lost about 5% a year after costs."
+  },
+  {
     "title": "Basic Trend Following",
     "authors": "Prometheus Macro (@aahan_prometheus)",
     "publication_year": null,

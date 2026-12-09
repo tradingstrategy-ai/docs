@@ -671,3 +671,14 @@ The author announced the post in `this X thread <https://x.com/dima_quant/status
 By dima (@dima_quant).
 
 `Read the blog post <https://dimaquant.substack.com/p/trading-rob-carvers-ewmac-in-crypto>`__.
+
+Backtesting the VWAP "Holy Grail" Day-Trading Strategy on Nasdaq Futures After Costs
+------------------------------------------------------------------------------------
+
+An X thread by Ggwp (@rackscrypto_) that retests the intraday VWAP rule from Carlo Zarattini and Andrew Aziz's SSRN paper `Volume Weighted Average Price (VWAP) The Holy Grail for Day Trading Systems <https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4631351>`__ (2023). The rules are simple. On 1-minute bars from 09:30 to 16:00 New York time, anchor VWAP at the open. Go long when a bar closes above VWAP and short when it closes below, flipping on every cross. Close everything at 16:00, with no stop and no target. The author paid $10 for eight years of CME Nasdaq-100 futures (NQ) 1-minute data and backtested the rule from 2019 to 2026. The conclusion: "before costs it's great. then I added the spread".
+
+Our summary: before costs, the rule returns about +28% a year (+224% cumulative, 1x leverage, not compounded) with a -14% :term:`maximum drawdown <Maximum Drawdown>`, close to the paper's picture. It trades about 16 times a day with a median hold of 3 minutes. The average trade earns only 0.68 basis points before costs. Costs of 0.75 index points per round trip (about 0.55 basis points a trade) take almost all of that. Over 32,951 trades they add up to 181% of capital, leaving +42% cumulative (about +5% a year) with a -34% drawdown. The win rate is low (17.5% before costs, 16.6% after) and the average win is 5.3 times the average loss, as usual for a trend-following flip rule that pays for many small whipsaws. The edge also faded after the paper came out in late 2023: after costs it made about +12% a year before publication and -5% a year after. By year, after costs: 2019 -28%, 2020 +35%, 2021 +21%, 2022 +30%, 2023 -11%, 2024 +5%, 2025 +1%, 2026 -11%. Longs made +49% after costs and shorts -6%, so the net result is mostly a long bias in a rising Nasdaq. For an intraday trader, the lessons are the usual ones for high-turnover rules. Compare the average gross edge per trade with the round-trip cost before anything else; at 0.68 against 0.55 basis points, there is almost no margin for slippage. Published intraday anomalies tend to decay after publication. Caveats: the thread does not say how futures are rolled or how VWAP is built from futures volume. Costs are one flat figure with no extra slippage, and returns are simple sums at 1x notional. The data vendor and code are not given.
+
+By Ggwp (`@rackscrypto_ <https://x.com/rackscrypto_>`__).
+
+`Read the thread <https://x.com/rackscrypto_/status/2130357102254358584>`__.
