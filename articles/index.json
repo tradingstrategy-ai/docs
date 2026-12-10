@@ -4992,6 +4992,18 @@
     "short_description": "ICML 2019 AI for Finance workshop talk from J.P. Morgan AI Research and Georgia Tech. A neural network and a logistic regression predict each stock's direction at the close from minute returns up to 15:30, and a long-short strategy earns steady returns in 2003 to mid-2008 that vanish afterwards, which the speakers link to rising high-frequency trading volume."
   },
   {
+    "title": "Intraday Characteristics and the Cross-Section of Intraday Stock Returns",
+    "authors": "Fred Liu, Lars Stentoft",
+    "publication_year": 2026,
+    "download_page": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7758639",
+    "source_file": "machine-learning.rst",
+    "included_in_index_at": "2026-12-10",
+    "filename": "intraday-characteristics-cross-section-intraday-stock-returns.pdf",
+    "downloaded_at": "2026-12-10",
+    "download_failure_reason": null,
+    "short_description": "Builds 187 intraday signals (174 microstructure characteristics such as order flow, depth imbalance, spreads and realized risk, plus 13 calendar variables) from TAQ data and predicts five-minute US stock returns for 2005-2025 with sixteen machine learning models estimated strictly out of sample. Nonlinear models dominate (gradient-boosted trees R2 1.12%), and a sign strategy that trades only when forecasts exceed the effective spread earns net Sharpe ratios up to 7.14 for a five-layer network. Profits track liquidity-provision compensation rather than informed trading and concentrate in small, illiquid stocks, while price impact and capacity are not modelled."
+  },
+  {
     "title": "Machine Learning vs. Economic Restrictions: Evidence from Stock Return Predictability",
     "authors": "Doron Avramov, Si Cheng, Lior Metzker",
     "publication_year": 2023,
