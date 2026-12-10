@@ -778,3 +778,54 @@ Key metrics: annualised test results for 2011 to April 2020. Without volatility 
 By Zihao Zhang, Stefan Zohren and Stephen Roberts, Oxford-Man Institute of Quantitative Finance, University of Oxford.
 
 `Read the paper <https://doi.org/10.3905/jfds.2020.1.042>`__
+
+What a 3 Sharpe Crypto Book Looks Like: Combining Strategies From a 200-Strategy Research List
+----------------------------------------------------------------------------------------------
+
+MAXPAIN (@Mangyek0), a discretionary-turned-systematic crypto trader, shares a backtest of a combined strategy book that he says reaches a :term:`Sharpe` ratio of about 3. He took his live "Book A", itself a blend of four crypto strategies, added the live strategy #52 BTC Monday, and then picked four more strategies from a master list of 33 candidates. The equity chart runs from 2022 to 5 July 2026 on a log scale. $100 in the combined book grows to $1,180.3, against $570.2 for Book A alone. That is roughly 73% and 47% a year respectively (our arithmetic from the chart labels). The drawdown panel shows daily and 15-minute intraday drawdowns. The deepest dips reach roughly −12% (read from the chart), compared with Book A's own −16.3% maximum drawdown and −32.4% intraday drawdown in the master list. The chart legend labels the combined line "20-Strat", which does not match the 4 + 1 + 4 count in the tweet. Neither post explains the difference.
+
+The master list comes from a quoted post on his research process. Since late 2025 he has researched over 200 strategies. In his "pre-Carver era" he judged strategies by Monte Carlo percentiles, :term:`Calmar ratio`, t-statistics of the edge, :term:`in-sample <In-sample testing>` and :term:`out-of-sample <Out-of-sample testing>` splits and :term:`walk-forward analysis`, following Kevin Davey's Strategy Factory. He dropped them because they depend heavily on the number of trades, and low-frequency strategies such as calendar effects never produced stable numbers. After reading Robert Carver's *Advanced Futures Trading Strategies* he simplified the process to three checks: the equity curve, Sharpe ratio and drawdown including mark-to-market intraday drawdown; performance by season and :term:`market regime`; and :term:`turnover`. Development data ran from 2020 to 2025, with the first half of 2026 held out. Many strategies looked excellent in development and failed out of sample. He traced this to the unusually strong 2020-2021 bull market and moved the development window to 2022-2025. Every strategy also gets a parameter plateau test before it is marked pass, shelved, parked or rejected. In the replies he confirms that backtests and live trading run on the same engine and code. He says strategy names are internal labels that do not describe the logic.
+
+The master list covers 2020-01-01 to 2026-06-30 and reports Sharpe, CAGR, maximum drawdown, intraday drawdown and Sharpe before costs for each strategy. The tweets do not explain the strategies, so the one-line descriptions below are our guesses from the names and the reported numbers, not the author's specifications.
+
+- **Book A_Crypto4** (live funds, Sharpe 1.91): the author's existing live portfolio of four crypto strategies, shown as one blended book.
+- **#52 BTC Monday** (live funds, Sharpe 1.18): a calendar trade that holds Bitcoin over Mondays, probably to capture the day-of-week effect around the reopening of traditional markets after the weekend.
+- **#91 v2 Velbot** (live prop, Sharpe 1.47): probably a short-horizon velocity bot that trades the speed or acceleration of price moves, now on its second version and running on prop-firm capital.
+- **#80 Drop 8** (unused, Sharpe 2.29): probably a dip-buying :term:`mean reversion` trade that enters after an 8% drop, or a drop over 8 bars, and expects a rebound.
+- **Hare** (unused, Sharpe 1.37): probably the fast half of a fast/slow pair, a short-lookback :term:`trend-following` or :term:`momentum` system.
+- **Tortoise** (unused, Sharpe 1.11): probably the slow counterpart to Hare, a long-lookback trend follower, which fits its deeper −34.7% maximum drawdown.
+- **#105 L/S Model C** (unused, Sharpe 0.57): probably the third variant of a long/short :term:`cross-sectional <Cross-sectional analysis>` model that goes long the highest-ranked coins and short the lowest-ranked.
+- **#32 Weekend AB Fade** (unused, Sharpe 0.88): probably fades the price move between two weekend reference points (A and B), betting that thin-liquidity weekend moves reverse.
+- **#71 4D Barbell** (unused, Sharpe 0.80): unclear from the name; possibly a four-day holding period with a barbell allocation that combines a defensive leg and an aggressive leg.
+- **#33 Weekend PS v2** (unused, Sharpe 1.01): another weekend-effect strategy, version 2; the name does not reveal what "PS" stands for.
+- **#93 Ladder σ-flush add-on** (unused, Sharpe 1.32): probably scales into a position through a ladder of orders after a "flush" of several standard deviations, and is built as an add-on to another strategy rather than a standalone one.
+- **#74 BTC BPR inverse FVG** (unused, Sharpe 1.02): a Bitcoin price-action trade using a balanced price range (BPR) and an inverse fair value gap, entering when price breaks through a gap that then flips from support to resistance or the reverse.
+- **#73 Pump fade, short** (unused, Sharpe 0.91): shorts coins after a sharp pump, betting that the spike reverses.
+- **#76 CBP drift** (unused, Sharpe 0.97): probably trades the drift that follows the Coinbase premium, the price gap between Coinbase's USD Bitcoin market and offshore exchanges, read as a measure of US spot demand.
+- **#47 Intraday EWMAC L+S** (unused, Sharpe 0.85): Carver's exponentially weighted :term:`moving average` crossover trend signal, run on intraday bars, long and short.
+- **#119 Swing Rider, ranked** (unused, Sharpe 0.54): probably a :term:`swing trading` trend system holding for days, applied only to the coins ranked highest on some score.
+- **#92 SIGNET** (unused, Sharpe 0.83): the author says the name refers to sigma, volatility and normalised price values, so probably a volatility-normalised price signal; its −66.2% intraday drawdown is the second worst in the list.
+- **#87 RSI momentum 24 h** (unused, Sharpe 1.14): uses the :term:`Relative strength index (RSI)` on a 24-hour lookback as a momentum signal, buying strength rather than fading it.
+- **#94 Relapse** (unused, Sharpe 0.68): unclear from the name; possibly trades a failed recovery, re-entering when price falls back after a bounce.
+- **#67 RVOL box** (unused, Sharpe 0.11): probably a :term:`breakout <Breakout trading>` from a price range (box) confirmed by high relative volume (RVOL); it has the weakest Sharpe and a −60.8% maximum drawdown.
+- **#119 Swing Rider, unranked** (unused, Sharpe 0.53): the same swing system applied without the ranking filter.
+- **#109 Digestion_HL** (unused, Sharpe 0.64): probably waits for a consolidation ("digestion") after a large move and enters for continuation when price makes a higher low (HL).
+- **#69 Structure trend** (unused, Sharpe 0.76): probably trend following based on market structure, such as higher highs and higher lows, instead of moving averages.
+- **#70 Carver Nine, BTC** (unused, Sharpe 0.75): probably a Carver-style ensemble of nine trend signals or speeds, applied to Bitcoin only.
+- **#68 Swing midpoint** (unused, Sharpe 0.72): probably enters on a pullback to the midpoint (50% retracement) of the previous swing.
+- **#78 OD/ID daily, with trend** (unused, Sharpe 0.05): probably trades outside-day and inside-day candle patterns on daily bars, only in the direction of the :term:`trend`; it barely breaks even.
+- **#62 Weekly VWAP SFP** (unused, Sharpe 0.54): probably trades a swing failure pattern, where price wicks beyond a prior high or low and closes back inside, at the weekly volume-weighted average price.
+- **#70 Carver Nine, top 10** (unused, Sharpe 0.80): the same Carver ensemble applied to the ten largest coins.
+- **#104 Riptide_M v2** (unused, Sharpe 0.64): unclear from the name; possibly a counter-trend trade on sharp reversals ("rip tides"), version 2, with the "M" perhaps marking a timeframe or variant.
+- **#41 Scalp V2** (unused, Sharpe 0.76): a short-horizon scalping strategy, version 2; the drop from 1.14 Sharpe before costs to 0.76 after is consistent with high turnover.
+- **#77 Coinbase close fade** (rejected, Sharpe 0.57): probably fades the move into a Coinbase-linked daily reference time, such as the close used by US spot Bitcoin ETF benchmarks; rejected after a −96% drawdown.
+- **#64 Gold range breakout** (rejected, Sharpe 0.45): probably a session or opening-range breakout on gold, the only non-crypto market visible in the list; rejected after a −96.8% drawdown.
+- **#102 Slingshot long** (rejected, Sharpe 0.99): probably a long-only entry when price snaps back after a pullback; rejected because its intraday drawdown went beyond −100%, which implies leverage.
+
+Our analysis: the result is a combination picked after looking at over 200 backtests, which is exactly the setting where :term:`overfitting` and selection bias inflate a portfolio Sharpe ratio. The :term:`probability of backtest overfitting` and the :term:`deflated Sharpe ratio` are the standard tools for judging how much of a 3 Sharpe survives that search. A reply makes the same point. The author answers that every strategy had a cutoff at the end of the first half of 2026, that the months since are the real test, and that he expects a Sharpe of 1 to 1.5 going forward. Another reply recommends setting negative correlations to zero when sizing the blend, so that the optimiser does not lean on hedges that may not persist. The gap between the "Sharpe pre-cost" and "Sharpe" columns is also informative. Costs take 0.2 to 0.5 Sharpe off the faster strategies, such as #76 CBP drift, #87 RSI momentum and #104 Riptide_M, and the author's own replies say the most obvious crypto edges are decaying fast. Diversification still does most of the work here. Many individual strategies with a Sharpe near 0.6 to 1.0 can blend into a much smoother book when their returns are close to uncorrelated, which is the core argument of Carver's books. The author says he has also published daily, weekly and monthly correlation tables for the strategies.
+
+By MAXPAIN (@Mangyek0), published 9 December 2026. The heading above is an editorial English title for the untitled post.
+
+Mentioned by MAXPAIN in `this discussion <https://x.com/Mangyek0/status/2131034016291987846>`__, which shares the combined equity curve and asks for feedback. It quotes `the earlier post on his research process <https://x.com/Mangyek0/status/2130559540450250966>`__, which carries the master list of strategies.
+
+`Read the post <https://x.com/Mangyek0/status/2131034016291987846>`__.
