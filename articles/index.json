@@ -7668,6 +7668,18 @@
     "short_description": null
   },
   {
+    "title": "Building a Levered Small-Cap Long/Short Book With AI Factor Models and a Russell 2000 Futures Hedge",
+    "authors": "Andreas Himmelreich",
+    "publication_year": 2026,
+    "download_page": "https://x.com/GfI_Himmelreich/status/2130782117424710082",
+    "source_file": "portfolio-construction.rst",
+    "included_in_index_at": "2026-12-10",
+    "filename": "building-a-levered-small-cap-long-short-book-with-ai-factor-models.pdf",
+    "downloaded_at": "2026-12-10",
+    "download_failure_reason": null,
+    "short_description": "Andreas Himmelreich describes a family-office small-cap book with a 100% long leg of nine Portfolio123 rank-normalised AI Factor models and a 30% Russell 2000 short, simulated via the RWM inverse ETF and implemented live with RTY/M2K futures. The backtest from December 2021 to December 2026 shows 37.15% a year, a -9.03% maximum drawdown, a Sharpe ratio of 2.78 and 0.61 correlation with the S&P 500; the long book's holdout beta is about 0.92, so the book stays roughly 60-70% net long, and much of the backtest falls inside the models' validation holdout."
+  },
+  {
     "title": "Building a Multi-Asset Trading Model from Scratch",
     "authors": "Pedma",
     "publication_year": null,
