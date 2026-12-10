@@ -8097,7 +8097,7 @@
     "filename": "what-a-3-sharpe-crypto-book-looks-like.pdf",
     "downloaded_at": "2026-12-10",
     "download_failure_reason": null,
-    "short_description": "A crypto trader combines his live four-strategy book, a live BTC Monday calendar strategy and four more strategies from a master list of 33 candidates, reporting a backtested Sharpe ratio of about 3 from 2022 to July 2026 ($100 to $1,180 versus $570 for the original book). The quoted post explains his simplified Carver-inspired evaluation process (equity curve, Sharpe, mark-to-market drawdown, regime performance and turnover, with a 2022-2025 development window, a 2026H1 holdout and parameter plateau tests); the result is subject to heavy selection bias, and the author expects a Sharpe of 1 to 1.5 live."
+    "short_description": "A crypto trader combines his live four-strategy book, a live BTC Monday calendar strategy and four more strategies from his research list, reporting a backtested Sharpe ratio of about 3 from 2022 to July 2026 ($100 to $1,180 versus $570 for the original book). The quoted posts explain his simplified Carver-inspired evaluation process and share a 71-strategy master list with universes, fee and funding Sharpe drag and statuses; the entry gives a one-line guess for each strategy. The result is subject to heavy selection bias, and the author expects a Sharpe of 1 to 1.5 live."
   },
   {
     "title": "When Simplicity Beats Optimization: Evidence from Factor Timing, Volatility Management, and the 1/N Benchmark",
