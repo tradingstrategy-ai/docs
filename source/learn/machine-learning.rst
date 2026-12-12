@@ -1961,3 +1961,20 @@ By Fred Liu (Department of Economics and Finance, Lang School of Business and Ec
 Mentioned by Fred Liu in `this discussion <https://www.linkedin.com/posts/fred-liu-15b962b2_midfrequencytrading-algorithmictrading-ai-share-7536622085868019713-khIK/>`__, who presents the paper as showing what public trade and quote data and standard machine learning deliver at five minutes, the fast end of the minutes-to-days horizon that proprietary trading firms have moved into beyond high-frequency market making. He highlights the 1.12% R² for gradient-boosted trees, net Sharpe ratios rising with network depth to 7.14, and profits concentrated in small, illiquid, volatile stocks. He describes the paper as nine years of work, drawing on SoFiE summer schools in machine learning and market microstructure.
 
 `Read the paper <https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7758639>`__
+
+Hierarchical Machine Learning for Global Macro Trading Strategies
+-----------------------------------------------------------------
+
+A Macrosynergy research post that estimates how macro trading factors relate to future returns at three levels: individual countries, groups of similar countries, and a global panel. Cross-validation decides how much weight each level gets. According to the post, this weighting acts as a form of :term:`regularization`, balancing the bias of one common global model against the variance of separate country models.
+
+Our summary, based on Ralph Sueppel's announcement and the open-source implementation, because the post itself was not available to us: the method is the ``HierarchicalRegression`` class in the Macrosynergy Python package. It is a linear panel model whose loss adds up each country's mean squared error. Three penalties are added: one pulls each country's coefficients towards its group's, one pulls each group's towards the global coefficients, and a ridge-style penalty shrinks the global slopes towards zero. The three penalty strengths are hyperparameters chosen by cross-validation. Large values collapse the model to a pooled global regression (high bias, low variance), and small values approach separate country-by-country regressions (low bias, high variance). Groups can be set by hand, for example developed and emerging markets. They can also be formed at fit time by hierarchical clustering of the countries' return correlations, a feature added to the package in December 2026. The model extends Macrosynergy's earlier two-level "global-local" method (``GlobalLocalRegression``) by adding the group level. For macro traders, the practical point is that country panels are often too short for separate models, while one pooled model ignores real differences between countries. Learned partial pooling is a principled way to fit country-specific factor loadings without :term:`overfitting`. We could not check the post's data, markets, sample period or backtest results, so none are summarised here.
+
+Data and code: the implementation is open source in the `macrosynergy package <https://github.com/macrosynergy/macrosynergy/blob/develop/macrosynergy/learning/forecasting/linear_model/hierarchical.py>`__ (``macrosynergy.learning``), with unit tests. Macrosynergy's research typically uses its JPMaQS macro-quantamental indicators, which need a data licence. The datasets used in this post are not known to us.
+
+Key metrics: not available, because the post could not be retrieved.
+
+Mentioned by `Ralph Sueppel (Macrosynergy) <https://x.com/macro_synergy>`__ in `this discussion <https://x.com/macro_synergy/status/2131664854385627361>`__: "Hierarchical learning estimates the relationship between macro trading factors and future returns at three levels: individual countries, groups of similar countries, and a global panel. Cross-validation determines how much weight to give each level."
+
+By Macrosynergy.
+
+`Read the article <https://macrosynergy.com/research/hierarchical-machine-learning-for-global-macro-trading-strategies/>`__
