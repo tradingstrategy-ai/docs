@@ -13224,6 +13224,18 @@
     "short_description": "ICML 2025 talk on a hypernetwork that builds an arbitrage-free implied volatility surface from nine liquid option quotes in about 2 ms, with a 337-parameter surface network, compared with SSVI, a VAE and a graph neural operator on six equity and volatility indices at one-minute and daily frequency."
   },
   {
+    "title": "Improving an SPX Asymmetric Iron Condor with a Volatility Risk Premium Filter",
+    "authors": "DearValue (@KY88nasdaq)",
+    "publication_year": 2026,
+    "download_page": "https://x.com/KY88nasdaq/status/2132085632013128155",
+    "source_file": "volatility.rst",
+    "included_in_index_at": "2026-12-13",
+    "filename": null,
+    "downloaded_at": null,
+    "download_failure_reason": "requires_browser",
+    "short_description": "Chinese-language X thread revising a 21-DTE SPX asymmetric iron condor (short -0.25 delta put, +0.10 delta call, 100/25-point wings) with a VIX above 20-day realised volatility entry filter, a 50% profit target, a 7-DTE exit and one condor at a time. Backtested 2017-2025: 231 trades, 81% win rate, $26,625 net profit, average win $629 against average loss $2,069, and a $14,323 maximum drawdown."
+  },
+  {
     "title": "Interactive Brokers IV Downloader",
     "authors": "Peter",
     "publication_year": 2024,
