@@ -4452,6 +4452,18 @@
     "short_description": "This paper studies the determinants of liquidity on decentralized exchanges using Uniswap data, introducing the v2 counterfactual spread metric to decompose market depth into total value locked (TVL) and concentration channels. Key findings include that gas prices, returns, and trading volume share affect liquidity through concentration, private market maker internalization affects TVL but not overall depth, and volatility and fee revenue affect both channels."
   },
   {
+    "title": "Why Market Makers Pay to Get Flat (Even When Inventory Risk Doesn't Exist)",
+    "authors": "Rexy (@TrexOpAf)",
+    "publication_year": 2026,
+    "download_page": "https://x.com/TrexOpAf/status/2132103114883052009",
+    "source_file": "liquidity-provision.rst",
+    "included_in_index_at": "2026-12-13",
+    "filename": null,
+    "downloaded_at": null,
+    "download_failure_reason": "requires_browser",
+    "short_description": "X Article showing with an absorbing random walk that a risk-neutral market maker with position limit N and half-spread E should still pay to reduce inventory, because hitting the limit switches off one side of quoting. The expected orders before the limit are N^2 - P^2, giving an indifference edge of (2P - 1) x E / (2N + 1) per unit shed, so urgency grows linearly with inventory. It closes with adjustments for adverse selection."
+  },
+  {
     "title": "A CNN-LSTM Stock Prediction Algorithm",
     "authors": null,
     "publication_year": null,
