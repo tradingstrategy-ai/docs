@@ -5880,6 +5880,18 @@
     "short_description": null
   },
   {
+    "title": "Which Crypto Price Feed Is Fastest for Polymarket's NEX Cancel Race? Binance, Deribit and Four Other Venues Measured",
+    "authors": "tickzero (@0xvacola)",
+    "publication_year": 2026,
+    "download_page": "https://x.com/0xvacola/status/2131761498565337336",
+    "source_file": "market-microstructure.rst",
+    "included_in_index_at": "2026-12-13",
+    "filename": null,
+    "downloaded_at": null,
+    "download_failure_reason": "requires_browser",
+    "short_description": "X thread measuring BTC feed arrival lag from AWS eu-west-1 across six venues (1.13M ticks over 15 minutes) ahead of Polymarket's NEX taker-hold cut from 150 ms to 50 ms. Binance leads at the matching engine by about 70 ms, but network distance from Tokyo means Deribit trades.raw (18 ms median, against 101 ms for Binance aggTrade) arrives first in Europe on most moves. Deribit plus Kraken gives a cancel alarm with no false alarms, while batched book and ticker channels lose."
+  },
+  {
     "title": "Why Cumulative Volume Delta Fails Traders",
     "authors": "Sierra Trading",
     "publication_year": null,
