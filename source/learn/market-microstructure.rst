@@ -752,3 +752,25 @@ Mentioned by tickzero (`@0xvacola <https://x.com/0xvacola>`__) in `this follow-u
 By tickzero (`@0xvacola <https://x.com/0xvacola>`__).
 
 `Read the thread <https://x.com/0xvacola/status/2131761498565337336>`__.
+
+Who Loses and Why? Market Microstructure of Perpetual Futures
+-------------------------------------------------------------
+
+Ruizhe Jia, Xinmeng Zeng, Ciamac C. Moallemi and Shouqiao Wang ask who loses money trading :term:`perpetual futures <perpetual future>`, and why. Most perp volume trades on offshore venues outside reporting infrastructure, so they use :term:`Hyperliquid`, a :term:`decentralised exchange` whose :term:`order book` and matching engine run on-chain and leave a complete record of every order, cancellation, trade and :term:`liquidation`. They classify wallets by trading behaviour into algorithmic market makers, algorithmic takers and front-end traders, who click market orders through the venue's web interface and whom the authors take to be mostly retail. Over fifteen months, front-end traders lose $1.11 billion. Fees account for $725 million of that, net forced exits $226 million and voluntary trading $154 million. The fees go to the venue, not to the traders on the other side.
+
+Our summary: the striking result is that retail's loss on this venue is mostly not about being outsmarted. Each trade is marked against the midprice two hours later and fees are subtracted separately. On this measure market makers gain $208 million and algorithmic takers roughly break even, so the gap between retail's $1.11 billion loss and everyone else's gains is mostly the fee bill. The loss splits cleanly into three channels. First, voluntary trading: front-end traders demand immediacy with large aggressive orders that barely scale with displayed depth, so their :term:`slippage` is the worst of the three groups. Favourable post-trade drift and some maker income recover part of this. Second, forced exits: :term:`leverage` turns adverse moves into liquidations that fill at prices far worse than any voluntary trade, and auto-deleveraging hands back only a third of the loss. Third, fees: retail crosses the spread on 85% of its volume and sits in the base fee tier, while market makers mostly post :term:`maker orders <maker order>` in discounted tiers. Splitting taker trades by purpose shows where the groups differ. Loss-realising closes chase recent returns and then revert for every group, and gain-realising closes are contrarian for every group. Only openings differ: retail opens in the direction of recent returns while market makers and algorithmic takers open against them. The authors describe a loss-realising close as the voluntary version of a liquidation, since both pay heavily for immediacy. Funding payments are left out, as they are negligible over a two-hour window. For a trader the lessons are concrete: post rather than take, size orders to visible depth, climb the fee tiers, and keep leverage low enough to avoid forced exits. For a :term:`market making` or liquidity-taking strategy, retail front-end flow is the measurable source of edge on the venue.
+
+Data and code: the complete on-chain order and trade record of Hyperliquid's ten highest-volume perpetual contracts from 27 March 2025 to 30 June 2026, with order and fill data from Allium and top-of-book snapshots from Tardis. 729,540 active wallets are classified at the coin-day level; an ambiguous group of 1.7% of volume is excluded. Front-end traders are identified mainly by Hyperliquid's ``FrontendMarket`` order type. The full paper is 56 pages, but SSRN's PDF download was failing when this entry was written, so the summary is based on the authors' three-page `AFT 2026 extended abstract <https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.AFT.2026.36>`__. No code repository is mentioned.
+
+Key metrics:
+
+- Net P&L at the 120-minute mark, after fees: front-end traders −$1.11 billion, market makers +$208 million, algorithmic takers about break-even.
+- Voluntary trading channel (−$154 million for front-end traders): $501 million execution cost, $299 million recovered through favourable post-trade price movement and $48 million earned as makers.
+- Execution cost per dollar of taker volume: 2.43 bps for front-end traders, 0.70 bps for market makers and 1.70 bps for algorithmic takers.
+- Forced-exit channel (−$226 million): $344 million liquidation loss, offset by $118 million returned through auto-deleveraging. Front-end traders make up 96.0% of liquidation volume across the three groups (97.6% excluding 10 October 2025). Liquidation trades pay roughly twenty times the voluntary half-spread.
+- Fee channel: front-end traders pay $725 million (2.99 bps of volume), market makers $50 million (0.16 bps) and algorithmic takers $55 million (2.17 bps).
+- Share of volume taken as taker: 85% for front-end traders, 69% for algorithmic takers and 20% for market makers.
+
+By Ruizhe Jia, Xinmeng Zeng, Ciamac C. Moallemi and Shouqiao Wang.
+
+`Read the paper <https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7270041>`__

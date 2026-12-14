@@ -5904,6 +5904,18 @@
     "short_description": "X thread measuring BTC feed arrival lag from AWS eu-west-1 across six venues (1.13M ticks over 15 minutes) ahead of Polymarket's NEX taker-hold cut from 150 ms to 50 ms. Binance leads at the matching engine by about 70 ms, but network distance from Tokyo means Deribit trades.raw (18 ms median, against 101 ms for Binance aggTrade) arrives first in Europe on most moves. Deribit plus Kraken gives a cancel alarm with no false alarms, while batched book and ticker channels lose."
   },
   {
+    "title": "Who Loses and Why? Market Microstructure of Perpetual Futures",
+    "authors": "Ruizhe Jia, Xinmeng Zeng, Ciamac C. Moallemi, Shouqiao Wang",
+    "publication_year": 2026,
+    "download_page": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7270041",
+    "source_file": "market-microstructure.rst",
+    "included_in_index_at": "2026-12-14",
+    "filename": "who-loses-and-why-market-microstructure-of-perpetual-futures-extended-abstract.pdf",
+    "downloaded_at": "2026-12-14",
+    "download_failure_reason": null,
+    "short_description": "Classifies 729,540 Hyperliquid wallets into market makers, algorithmic takers and front-end (mostly retail) traders using the complete on-chain record of the ten largest perpetual contracts from March 2025 to June 2026, and measures trade-by-trade P&L against the midprice two hours later. Front-end traders lose $1.11 billion: $725 million in fees, $226 million in net forced exits and $154 million in voluntary trading, while market makers gain $208 million and algorithmic takers break even. The saved PDF is the AFT 2026 extended abstract, because the full SSRN PDF download was failing."
+  },
+  {
     "title": "Why Cumulative Volume Delta Fails Traders",
     "authors": "Sierra Trading",
     "publication_year": null,
