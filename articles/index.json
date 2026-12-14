@@ -4380,6 +4380,18 @@
     "short_description": "First post in an 11-part X series on building a delta-neutral, reference-price market maker for crypto perpetuals: Binance market data serves as the fair-price reference and quotes are posted on another venue (Bullet), with a self-reported, unaudited $6K PnL in 30 days on $10K over $158M of volume. It frames market making as sub-basis-point edge per fill that lives or dies on latency and adverse selection, and sets tick-to-order targets of under 10 ms (stretch under 1 ms) with low jitter. It also lays out an agenda from a simple Rust bot through telemetry, AWS colocation, websockets, rate limits, Linux tuning and hot-path profiling, plus an architecture diagram of the tick-to-trade loop."
   },
   {
+    "title": "Market Making and Informed Trading: Leakage of Information and Adverse Selection",
+    "authors": "Álvaro Cartea, Adrien Mathieu, Leandro Sánchez-Betancourt",
+    "publication_year": 2026,
+    "download_page": "https://arxiv.org/abs/2612.18365",
+    "source_file": "liquidity-provision.rst",
+    "included_in_index_at": "2026-12-14",
+    "filename": "market-making-and-informed-trading-leakage-of-information-and-adverse-selection.pdf",
+    "downloaded_at": "2026-12-14",
+    "download_failure_reason": null,
+    "short_description": "Continuous-time Stackelberg equilibrium between a monopolist market maker and an informed trader who knows the asset's drift, solved numerically with neural-network FBSDE methods. Inventory skew partly substitutes for buying the signal, because informed trades move the market maker's inventory and thus her quotes. Quoting on the signal leaks it to a noisily informed trader, so its value can fall to zero."
+  },
+  {
     "title": "Opportunity Costs and Profitability: Insights into LP Behavior",
     "authors": null,
     "publication_year": null,
