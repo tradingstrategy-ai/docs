@@ -587,3 +587,30 @@ Mentioned by `Ralph Sueppel (Macrosynergy) <https://x.com/macro_synergy>`__ in `
 By Joshua Rosaler, Keiko Kimura, Hanyi Chen, Guanchao Feng and Dan Mbanga (BlackRock, Inc.).
 
 `Read the paper <https://arxiv.org/abs/2612.04137>`__
+
+Language Models Trained to Forecast Can Generate Alpha
+------------------------------------------------------
+
+Jeffrey Liu, Samantha Marks, Michael Boyko and colleagues at Fundamental Research Labs test whether a large language model (LLM) that forecasts company events better also earns more :term:`alpha`. They backtest LLMs inside a multi-agent investment system that turns forecasts of catalysts, such as earnings results and guidance changes, into factor-neutral US stock portfolios. More accurate forecasters tended to earn higher excess returns. The authors then train an open-weight model, GLM 5.3 Flash (320 billion parameters), on catalyst forecasting with reinforcement learning. Its net excess return over 13-week periods rose from about zero to about 1%, comparable to frontier models such as Claude Opus 5.5. Almost all of the gain came from contrarian positions, where its forecasts departed from the frontier models' consensus.
+
+Our summary: the system has four stages, and only the second changes between tests. A Claude Sonnet 5.5 agent picks 4-5 upcoming catalysts per stock. The model under test forecasts each one, as probabilities for discrete outcomes or 10th, 50th and 90th percentiles for numbers. Sonnet 5.5 then estimates each stock's 91-day return relative to its sector, allowing for what is already priced in. Finally, a fixed rule builds a portfolio that is :term:`dollar-neutral <Dollar-neutral portfolio>` within each of eight sectors, neutral to 20 risk factors on the first day, and capped at 10% of a sector's allocation per stock. Positions are held for 13 weeks without rebalancing. The training reward is forecast accuracy under proper scoring rules, not trading returns, which the authors consider too noisy. Training used a GRPO-style algorithm with DAPO clipping for about 80 updates. The authors also ran 330 simulated forecasters with varying amounts of hindsight. Returns follow an S-curve: negative at no skill, roughly linear at low skill, and up to about 600 basis points per 13 weeks for perfect forecasts. For practitioners, two ideas carry over. Train on a clean intermediate target, such as event outcomes, rather than on noisy returns. Then measure where a model disagrees with the consensus, because agreement earned nothing here. Passing the written rationale along with the numbers also mattered: removing it cut returns by about 80 basis points on average.
+
+Caveats: all results are backtests over about five months. The two 13-week windows overlap by four weeks, so they are not independent. As described, the confidence intervals resample the six repeated runs per window, so in our reading they capture run-to-run variation of the models, not the uncertainty from having only two market periods. Factor neutrality holds only on the first day and can drift. The simulated curve relies on the same Sonnet 5.5 return-estimation step as the real tests. The authors are a company publishing results on its own model, and the paper is self-published, not peer reviewed.
+
+Data and code: 320 US stocks, the 40 largest in each of machinery, aerospace and defense, hospitality, banks, insurance, REITs, energy utilities and specialty chemicals. The trading windows are 6 July to 2 October and 8 September to 4 December 2026, with 1,585 and 1,584 catalysts. Training used 965 catalysts resolving between January and June 2026 on about 600 tickers, and forecast accuracy was tested on 282 held-out catalysts. To limit :term:`look-ahead bias`, the windows start after every model's stated or estimated knowledge cutoff, and research goes through a point-in-time search proxy (Exa Snapshot and time-gated SEC EDGAR). Costs assume a $100M portfolio: 2.5 basis points one-way half-spread and commission, square-root market impact, and borrow fees of 50-200 basis points a year. The authors say they share all 38,400 forecast rationales on their website. The paper links no training code or model weights.
+
+Key metrics (average of the two 13-week windows, net of costs, not annualised unless stated):
+
+- Net excess return: base GLM 5.3 Flash -1 basis point, trained model +108, Claude Fable 5.2 +168 (the highest).
+- Annualised information ratio: base 0.09, trained 1.59, Opus 5.5 1.74, GPT-6.3 Astra 1.80, Gemini 4 Neon 1.91, Fable 5.2 2.38.
+- Without the 10 largest winners and 10 largest losers, the trained model's information ratio falls to 0.80, against -0.86 for the base model and 1.31 for Fable 5.2.
+- Trained model's return by position type: contrarian +116 basis points, consensus -8.
+- Held-out forecast score (0% is a naive forecast, 100% is perfect): base 27.3%, trained 36.6%. Giving the base model more reasoning effort reached only 31.7%.
+- Market background: an equal-weighted basket of the 320 stocks fell 9.5% in the first window and 1.8% in the second.
+- Maximum drawdown and win rate are not reported in the text.
+
+Mentioned by co-author `Misha Boyko <https://x.com/mishhman>`__ in `this discussion <https://x.com/mishhman/status/2132545966528180647>`__: "frontier models, while extremely powerful, will gravitate towards consensus. This is because it's hard to be contrarian when you're trained to please everyone." They were quoting `co-author Robert Yang's announcement <https://x.com/GuangyuRobert/status/2132532609381175735>`__.
+
+By Jeffrey Liu, Samantha Marks, Michael Boyko, Kanak Garg, Alexander Lebedev, Richard Pham, Antony Ramirez, Brett Caughran, Tianhang Zhu and Robert Yang (Fundamental Research Labs).
+
+`Read the paper <https://fundamentalresearchlabs.com/research/catalyst-forecast-training>`__
