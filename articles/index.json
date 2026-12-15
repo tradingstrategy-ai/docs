@@ -5400,6 +5400,18 @@
     "short_description": "ICML 2026 workshop talk slides from XTX Markets' research director on applying large-scale deep learning to fully automated trading: price forecasting framed as multivariate time-series prediction on order book data, a bet on shared cross-stock structure learned by a single foundation model, and private GPU and custom-silicon infrastructure. It lists the obstacles (noise, non-stationarity, no way to curate data) and argues that generic or LLM-derived time-series foundation models miss microstructure dynamics, short evaluations are unreliable, and continual learning is a necessity because the firm's own trading shifts the data distribution."
   },
   {
+    "title": "A Hyperliquid Wallet Trading the Binance Lead with IOC Orders and Priority Fees",
+    "authors": "VietnamPenguin (@VietnamPenguin)",
+    "publication_year": 2026,
+    "download_page": "https://x.com/VietnamPenguin/status/2132878978113581467",
+    "source_file": "market-microstructure.rst",
+    "included_in_index_at": "2026-12-15",
+    "filename": null,
+    "downloaded_at": null,
+    "download_failure_reason": "requires_browser",
+    "short_description": "X post on a Hyperliquid wallet that appears to trade Binance price moves with IOC orders and exits about 3 seconds later, with a reported Sharpe above 20 and an 80% win rate. About $7,400 of its $9,300 gross profit in the first half of December 2026 went on priority fees, showing how competition for queue position absorbs a latency edge."
+  },
+  {
     "title": "A Parametric Contextual Online Learning Theory of Brokerage",
     "authors": "François Bachoc, Tom Cesari, Roberto Colomboni",
     "publication_year": 2025,

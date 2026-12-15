@@ -774,3 +774,16 @@ Key metrics:
 By Ruizhe Jia, Xinmeng Zeng, Ciamac C. Moallemi and Shouqiao Wang.
 
 `Read the paper <https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7270041>`__
+
+A Hyperliquid Wallet Trading the Binance Lead with IOC Orders and Priority Fees
+-------------------------------------------------------------------------------
+
+An X post by VietnamPenguin (@VietnamPenguin) about a :term:`Hyperliquid` wallet with one of the best :term:`Sharpe` ratios on the exchange. The author infers a simple latency strategy from its trades. It waits for a token to start pumping or dumping on Binance, hits the Hyperliquid :term:`order book` with an immediate-or-cancel (IOC) order a fraction of a second later, and closes the position about 3 seconds after that. The author reports a Sharpe above 20, a profit factor of 10 and an 80% win rate. The attached screenshot shows $30,526 of all-time perpetuals profit on $99.1 million of volume, earned since about August 2026 with few visible setbacks.
+
+The main lesson is who keeps the edge. According to the post, the wallet made $9,300 gross in the first half of December 2026 but only $1,900 net, because about $7,400 (roughly 80%) went on priority fees to get ahead in the execution queue. When several traders react to the same public signal, they bid the profit away to whoever sells the queue position. A backtest of this kind of strategy that leaves out priority fees would therefore overstate profit several times over. The strategy is also small: all-time profit is about 3 basis points of volume. A Sharpe ratio above 20 says little about how much money such a strategy can absorb. See `Why Hyperliquid Lags Binance: Perp DEX Lead-Lag Analysis`_ for measurements of the underlying lag.
+
+Our check: we queried the wallet on Hyperliquid's public API on 15 December 2026. The latest 2,000 fills, covering about 40 hours, are 97% :term:`taker <Taker order>` fills. They contain 392 complete round trips with a median holding time of 3.2 seconds, a median size of about $300 and an 81% win rate after exchange fees, in line with the post. Over the last 25.6 hours, the fills show a profit of $1,076 after exchange fees, but the exchange's own profit figure for the account is $368. The gap of about $708 (66%) is consistent with large priority fees, although the fill data does not itemise them. The account's perpetuals profit for 1-15 December was about $2,200, close to the claimed net figure. We did not verify the Sharpe ratio, the profit factor after priority fees, or that Binance prices trigger the trades. That last point is the author's interpretation.
+
+By VietnamPenguin (`@VietnamPenguin <https://x.com/VietnamPenguin>`__).
+
+`Read the post <https://x.com/VietnamPenguin/status/2132878978113581467>`__.
