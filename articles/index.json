@@ -12852,6 +12852,18 @@
     "short_description": "Tests Carver's EWMAC trend rule on 14 years of Bitcoin spot and 909 Binance perpetuals with delisted coins, real funding and an untouched 2026 holdout. On Bitcoin spot, medium-speed EWMAC reaches a Sharpe of 1.32 and halves drawdowns, while volatility targeting alone adds nothing. On altcoin perps the textbook speeds fail at both ends, and a promising dollar-neutral version turns out to be mostly short-squeeze funding and a few coins. EWMAC is almost the same trade as Carver's breakout rule."
   },
   {
+    "title": "Trading Room Intraday Breakout: An Open ± ATR Volatility Breakout Strategy",
+    "authors": "Petr Podhajský (Finančník.cz)",
+    "publication_year": 2024,
+    "download_page": "https://www.financnik.cz/clanky/zakulisni-orientace/intradenni-breakout/",
+    "source_file": "trend-following.rst",
+    "included_in_index_at": "2026-12-18",
+    "filename": "trading-room-intraday-breakout.pdf",
+    "downloaded_at": "2026-12-18",
+    "download_failure_reason": null,
+    "short_description": "Czech article on an intraday volatility breakout: set bands at the open plus and minus ATR, trade the first break on days a trend filter allows, and exit at a small stop or the close. Developed with Trading Room members in 2024 and automated for TradeStation, Darwinex Zero, Interactive Brokers and 0DTE options. The author reports live results of a 1.43 Sharpe, about 39% annual return and a -12% drawdown over 584 trades; the full rules are for subscribers only."
+  },
+  {
     "title": "Trend Following in Strategic Asset Allocation: A Long-Horizon Analysis",
     "authors": null,
     "publication_year": null,
