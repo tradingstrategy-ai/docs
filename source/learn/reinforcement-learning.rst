@@ -614,3 +614,36 @@ Mentioned by co-author `Misha Boyko <https://x.com/mishhman>`__ in `this discuss
 By Jeffrey Liu, Samantha Marks, Michael Boyko, Kanak Garg, Alexander Lebedev, Richard Pham, Antony Ramirez, Brett Caughran, Tianhang Zhu and Robert Yang (Fundamental Research Labs).
 
 `Read the paper <https://fundamentalresearchlabs.com/research/catalyst-forecast-training>`__
+
+Residual RL Market-Making Loop on Top of Avellaneda-Stoikov
+-----------------------------------------------------------
+
+An X post by Bullmart (@BullmartX) proposing a design for :term:`market making` on :term:`perpetual futures <perpetual future>` with reinforcement learning (RL). The author argues that most public RL trading setups fail live because they train one agent on one :term:`order book` with a static historical replay. Real markets change regime, order flow turns toxic, and risk sits at the portfolio level and not inside one contract. The proposal is residual RL: each book starts from the analytical Avellaneda-Stoikov quote, and the learned policy only outputs bounded adjustments to spread and skew, inside a hard risk wrapper. Because every agent can already quote sensibly at step zero, the author says a reward shared across the whole desk is much easier to stabilise than in multi-agent RL trained from scratch. The post's wider claim is that nobody trusts backtests any more, so credibility will come from a live vault with real capital and verifiable profit. The post has no title; the heading is the title of its diagram.
+
+The diagram shows the loop. Its components are:
+
+- **Order book** (mid, spread, depth). The market state of one contract. It feeds the analytical model directly and, with the risk state, the RL policy.
+- **Avellaneda-Stoikov, "step 0"** (analytical base, base bid and ask). The classic closed-form market-making model. It shifts the quote centre away from the :term:`mid price` against current inventory and sets the spread width from volatility, risk aversion and order arrival intensity. This gives a working quote before any learning.
+- **Book + desk risk** (local inventory plus desk-wide risk). The second input to the policy: the inventory in this book and the aggregate exposure across all books.
+- **Residual RL** (plus or minus spread and skew, bounded, desk reward). The learned part. It does not choose prices. It adds a limited correction to the base spread and skew, and is trained on a reward that includes desk-wide profit and not only its own book's.
+- **Sum node**. Final quote = analytical base + learned residual.
+- **Hard risk wrapper, "overrides RL"** (post-only, inventory caps, kill-switch). Rules outside the learned policy that it cannot change. Orders can only be posted as :term:`maker orders <maker order>`, position size is capped, and trading stops on a loss or fault condition.
+- **Live MM vault, "not backtest"** (real capital, verifiable PnL). Execution with real money in a :term:`vault` whose results outsiders can check.
+- **Feedback, dashed line** (fills, toxic flow, desk-wide PnL). Live outcomes flow back into the risk state, and so into the policy's input and reward.
+
+In a reply, the author reports one emergent behaviour with a high shared-reward weight (tau = 0.9) and no hard-coded :term:`covariance matrix`: when the BTC book takes a toxic fill, the ETH and SOL books skew their quotes to offload the desk's :term:`beta` where liquidity is cheaper.
+
+Our reading for high-frequency market making:
+
+- The design limits what learning can break. The usual failure of RL quoting is a policy that does something absurd in a state it never saw in training. Here the worst case is the analytical quote plus a bounded error, inside fixed inventory caps. Exploration is also cheaper, because the agent earns roughly the baseline's results from the first step.
+- The residual is aimed at what Avellaneda-Stoikov leaves out. The model assumes symmetric, uninformed order arrivals and constant volatility. It has no notion of adverse selection, queue position, regime change or correlated inventory in other books. Those are the things a learned correction can add: widen when flow looks toxic, and skew for desk exposure and not only local inventory.
+- The cross-book behaviour is the practical gain. A desk that quotes correlated contracts holds one net exposure. Shedding BTC inventory by skewing quotes in ETH and SOL is a passive hedge that earns the spread instead of paying it. It carries basis risk if the correlation breaks, and it is slower than a taker hedge.
+- The bound cuts both ways. A residual that can only nudge spread and skew cannot fix a badly calibrated base model, and it cannot pull quotes faster than the surrounding system allows. The diagram says nothing about latency, queue priority or fill simulation, which decide most high-frequency results. The loop is better read as a quoting-logic layer than a complete high-frequency system.
+- Post-only orders remove taker fees and accidental spread crossing, but they also mean the strategy cannot hedge aggressively when inventory runs away. The inventory caps and kill-switch then carry all the tail risk.
+- Learning from live fills means the data depends on the policy's own quotes, and a desk-wide reward makes it hard to tell which book earned what. The post does not say how training is kept stable or how much it relies on simulation first.
+
+The post gives no code, no performance figures and no vault address, and the emergent hedging claim is unverified. It is a design sketch.
+
+By Bullmart (`@BullmartX <https://x.com/BullmartX>`__), published December 21, 2026.
+
+`Read the post <https://x.com/BullmartX/status/2134913062368862277>`__.

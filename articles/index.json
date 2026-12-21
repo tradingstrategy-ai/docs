@@ -8640,6 +8640,18 @@
     "short_description": "This paper proposes SARL, a State-Augmented RL framework for portfolio management that addresses data heterogeneity and environment uncertainty by augmenting financial time series with asset movement predictions derived from alternative sources such as news articles. Tested on Bitcoin and HiTech stock datasets, SARL achieves 140.9% improvement over state-of-the-art RL methods on accumulated return on Bitcoin and outperforms all PM baselines in Sharpe ratio."
   },
   {
+    "title": "Residual RL Market-Making Loop on Top of Avellaneda-Stoikov",
+    "authors": "Bullmart (@BullmartX)",
+    "publication_year": 2026,
+    "download_page": "https://x.com/BullmartX/status/2134913062368862277",
+    "source_file": "reinforcement-learning.rst",
+    "included_in_index_at": "2026-12-21",
+    "filename": "residual-rl-market-making-loop-on-top-of-avellaneda-stoikov.pdf",
+    "downloaded_at": "2026-12-21",
+    "download_failure_reason": null,
+    "short_description": "Bullmart sketches a residual reinforcement learning design for perpetual futures market making: each book quotes from an Avellaneda-Stoikov baseline, a learned policy adds bounded spread and skew adjustments trained on a desk-wide reward, and a hard risk wrapper (post-only, inventory caps, kill-switch) overrides it. The entry explains each component of the diagram and what the design means for high-frequency market making; the post gives no code or performance figures."
+  },
+  {
     "title": "The Evolution of Reinforcement Learning in Quantitative Finance: A Survey",
     "authors": "Nikolaos Pippas, Elliot A. Ludvig, Cagatay Turkay",
     "publication_year": 2025,
