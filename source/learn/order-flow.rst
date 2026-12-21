@@ -315,3 +315,29 @@ By Bidao (@BidaoOfficial), published November 21, 2026. The heading is an Englis
 Mentioned by Bidao in `this discussion <https://x.com/BidaoOfficial/status/2124034438379995332>`__, which attributes the rebound to exhausted spot selling, short covering and thin liquidity, and warns about chasing the move near $58,000.
 
 `Read the post <https://x.com/BidaoOfficial/status/2124034438379995332>`__.
+
+Bitcoin's Reversal Just Failed - and Now the Real Downside Risk Begins
+----------------------------------------------------------------------
+
+An X post by 0xFadistan.eth (@0xFadistan) reading Bitcoin's derivatives positioning on December 21, 2026, after a bounce to $47,000-$48,000 was rejected back to about $45,000. The author makes three claims. First, options dealers are back in negative gamma, so their hedging now amplifies price moves instead of damping them. Second, cumulative volume delta (CVD, aggressive buying minus aggressive selling) split by order size shows small orders buying while large orders sell: +$2.5 billion for orders under $25,000, -$1.75 billion for $25,000-$100,000, -$11.84 billion for $100,000-$500,000 and -$31.67 billion above $500,000. Third, longs are underwater, with average long entries on :term:`Hyperliquid` at $50,350-$50,800. The base case is a range of $43,000-$46,000 with stop and :term:`liquidation` hunts on both sides. A decisive loss of $43,000 is said to open the $42,000-$40,000 liquidation pocket, with $30,000 possible if the structure breaks. The author flags December 25 as a likely window for high volatility.
+
+The post attaches three charts. Their elements are:
+
+- **Chart 1** (TradingView, BTC :term:`perpetual future` on Hyperliquid, 4-hour candles, Alphractal indicators). The top pane is the price over a liquidation-levels heatmap: brighter horizontal bands mark prices where more leveraged positions are estimated to be liquidated. The yellow box marks a dense stack of bands from about $44,000 down to $30,000. Four coloured lines running above the price are the average long entry prices of "smart" traders ($50,750), retail ($50,800), whales ($50,350) and all traders ($50,740). The histogram on the right is the liquidation-levels profile, the same estimate summed by price: red bars above the price are short liquidations and green bars below it are long liquidations, the second yellow box. The second pane is the cumulative liquidations delta across exchanges: $12.45 billion of longs liquidated against $5.14 billion of shorts, a net $7.31 billion. The third pane is the CVD by order size quoted above, with a total of -$42.76 billion. The bottom pane is the Hyperliquid :term:`funding rate`, mostly positive and 0.000727% at the last reading.
+- **Chart 2** (CryptoQuant, December 4-21). The price line with each interval labelled by the dominant derivatives flow: blue triangles for new longs, red triangles for new shorts, white diamonds for long liquidations and purple squares for short covering. The yellow box marks December 20-21, where longs opened near $47,000 are followed by a run of long liquidations as the price falls to $45,000.
+- **Chart 3**. A longer liquidation heatmap covering the rise to about $125,000 and the fall back to $45,150. The arrow points at the brightest remaining band, at roughly $32,000-$34,000. This is the basis of the $30,000 scenario.
+
+No chart in the post shows the dealer gamma claim.
+
+Our reading for high-frequency :term:`market making`: these charts describe the regime a quoting strategy operates in, not a signal at its own time scale. The numbers are cumulative over weeks, while a market maker holds inventory for seconds to minutes. Four points follow.
+
+- Liquidation clusters are where one-sided, price-insensitive :term:`taker <taker order>` flow will appear. A forced seller pays far more than the normal half-spread, so filling it is profitable on average. The risk is a cascade: each liquidation pushes the price into the next band, and a maker with resting bids buys all the way down. Near a dense band, such as $43,000 and below here, the sensible response is wider and smaller bids, tighter inventory limits and a faster hedge on another venue. The bands are model estimates built from assumed :term:`leverage`, not orders in the :term:`order book`.
+- The CVD split is a measure of adverse selection by order size. If large takers have been net sellers, a large fill on the bid carries more information than a small one. A maker can skew quotes downward and treat size as a toxicity feature in its fill model. Two cautions apply. Every aggressive sell was bought by someone, mostly makers who then hedged, so the figure does not prove that whales are "distributing". Large sell flow can also be hedging of spot or options positions.
+- Negative dealer gamma, if true, means hedgers trade in the direction of the move. Short-horizon returns then trend more and revert less, which is the bad case for a market maker whose profit depends on prices coming back after a fill. Expect higher realised volatility, wider optimal spreads and more one-sided inventory. Positive gamma gives the opposite, friendlier conditions.
+- Positive funding and longs sitting about 10% underwater point the same way. Carrying long inventory costs funding and carrying short inventory earns it, although at this rate, about 6% annualised if paid hourly as on Hyperliquid, the effect is small against spread income. Trapped longs are likely sellers into bounces, as chart 2 shows for December 20-21.
+
+The post is a discretionary market view. Its figures come from the Alphractal and CryptoQuant charts and we have not checked them.
+
+By 0xFadistan.eth (`@0xFadistan <https://x.com/0xFadistan>`__), published December 21, 2026.
+
+`Read the post <https://x.com/0xFadistan/status/2134987498631618671>`__.

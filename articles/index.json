@@ -7356,6 +7356,18 @@
     "short_description": null
   },
   {
+    "title": "Bitcoin's Reversal Just Failed - and Now the Real Downside Risk Begins",
+    "authors": "0xFadistan.eth (@0xFadistan)",
+    "publication_year": 2026,
+    "download_page": "https://x.com/0xFadistan/status/2134987498631618671",
+    "source_file": "order-flow.rst",
+    "included_in_index_at": "2026-12-21",
+    "filename": "bitcoins-reversal-just-failed-and-now-the-real-downside-risk-begins.pdf",
+    "downloaded_at": "2026-12-21",
+    "download_failure_reason": null,
+    "short_description": "0xFadistan reads Bitcoin derivatives positioning after a failed bounce to $47-48K: negative dealer gamma, CVD by order size showing small orders buying while large orders sell, and longs underwater with liquidation clusters from $43K down to $30K. The entry describes the three attached Alphractal and CryptoQuant charts and what liquidation clusters, size-split CVD and gamma regime mean for high-frequency market making; the figures are not independently checked."
+  },
+  {
     "title": "Cross-Impact of Order Flow Imbalance in Equity Markets",
     "authors": "Rama Cont, Mihai Cucuringu, and Chao Zhang",
     "publication_year": null,
