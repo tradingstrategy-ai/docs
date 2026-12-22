@@ -12372,6 +12372,18 @@
     "short_description": null
   },
   {
+    "title": "Multi-Timescale Z-Loop: First Bitcoin Buy Signal Since July",
+    "authors": "Nordic Alpha Lab",
+    "publication_year": 2026,
+    "download_page": "https://x.com/NordicAlphaLab/status/2135422718543597607",
+    "source_file": "technical-indicators.rst",
+    "included_in_index_at": "2026-12-22",
+    "filename": "multi-timescale-z-loop-first-bitcoin-buy-signal-since-july.pdf",
+    "downloaded_at": "2026-12-22",
+    "download_failure_reason": null,
+    "short_description": "X post on the first Bitcoin buy signal since July from the open-source Multi-Timescale Z-Loop indicator, which compares a robust multi-lookback z-score of price with its own past 60 daily values. The author's trend strategies stay in cash because market breadth is under 5% and Bitcoin trades below its Realized Price; the second indicator on the chart has not turned bullish."
+  },
+  {
     "title": "SMA Crossovers in Crypto: Why Simpler Trend Signals Outperform Complex Models",
     "authors": "Pedma",
     "publication_year": null,

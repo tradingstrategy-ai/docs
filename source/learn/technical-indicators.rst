@@ -244,3 +244,31 @@ The author summarised the article in `this X thread <https://x.com/dima_quant/st
 By dima (@dima_quant).
 
 `Read the blog post <https://dimaquant.substack.com/p/do-crypto-calendar-effects-actually>`__.
+
+Multi-Timescale Z-Loop: First Bitcoin Buy Signal Since July
+-----------------------------------------------------------
+
+An X post by Nordic Alpha Lab from 22 December 2026, with a daily Bitcoin chart at about $45,400. The author's Multi-Timescale Z-Loop indicator has given its first buy signal since July, after a fall from above $80,000 in October. The post treats it as an early sign and not a reason to buy: the author's trend strategies stay fully in cash.
+
+Our summary: the signal says that Bitcoin's price is less depressed than it was during most of the past 60 days. It does not say that an uptrend has started. The indicator is built in four steps:
+
+1. **Robust z-score.** Measure how far the price is from its rolling :term:`median <Median>`, divided by the median absolute deviation (MAD) times 1.4826. This works like an ordinary z-score, but a few extreme days distort it less than they distort a mean and standard deviation.
+2. **Several lookbacks.** Do this over 25, 76 and 127 daily bars and take the median of the three scores.
+3. **The loop.** Compare today's score with each of the previous 60 daily scores. Add 1 for each one it beats and subtract 1 for each one it does not. The result runs from -60 to +60.
+4. **Thresholds.** Above +20 the state turns bullish, which means beating at least 41 of the 60 past scores. Below -35 it turns bearish, which means beating 12 or fewer. In between, the previous state is kept, so small moves do not flip the signal. State changes are confirmed only when the daily bar closes.
+
+How to read the chart:
+
+- **Top pane**: the Bitcoin price with the buy and sell markers of both indicators. The candle colours change together with the second indicator, Distributional Rank Momentum, and are still blue (bearish).
+- **Middle pane**: the Z-Loop at +40, so today's score beats 50 of the past 60. It climbed from about -55 in roughly a week. The green line is the +20 buy threshold and the blue line is the -35 sell threshold.
+- **Bottom pane**: Distributional Rank Momentum at 49.49. It measures the price against the 65th percentile of its recent closes, then ranks that gap from 0 to 100 against its own history. It turns bullish at 90 and bearish below 40, with a moving average of the rank (the grey line, 14.66) as confirmation. The move above 40 that the post mentions takes it out of the bearish zone, but it is **not a buy signal**. Only one of the two indicators on the chart has turned.
+
+The other evidence in the post is mixed. In favour, the author's Bitcoin Institutional Flow model, which smooths US spot Bitcoin ETF flows, is green, and the :term:`funding rate <Funding rate>` on :term:`perpetual futures <Perpetual future>` has cooled. Against, market breadth is back under 5%, and Bitcoin trades below its Realized Price, the average price at which all coins last moved on-chain. The author wants to see breadth expand and the Realized Price reclaimed. A Z-Loop reading back under +20 would mark the bounce as noise.
+
+Our caveats: because the loop compares the score only with its own recent past, it can turn bullish while the price is still below its medians, and after a long fall the bar is low. The score can also recover without a rally, because a crash widens the MAD and because the median falls as old high prices leave the window. The chart shows one earlier buy and sell pair for the Z-Loop, in July at about $63,000 and in October at about $84,000 (our reading of the chart). That is one good trade and not a test. Neither the post nor the indicator page gives a backtest, :term:`Sharpe` ratio, win rate or costs, and the post does not say how breadth is calculated.
+
+Code: `Multi-Timescale Z-Loop <https://www.tradingview.com/script/dy8s1Y2B-Multi-Timescale-Z-Loop-NAL/>`__ and `Distributional Rank Momentum <https://www.tradingview.com/script/d0CQSyoN-Distributional-Rank-Momentum-NAL/>`__ are free, open-source TradingView scripts. `Bitcoin Institutional Flow <https://www.tradingview.com/script/6V4kkke5-Bitcoin-Institutional-Flow-NAL/>`__ is closed and part of the author's paid subscription. The rules above come from the published script descriptions and assume the default settings, which match the thresholds on the chart.
+
+By Nordic Alpha Lab (`@NordicAlphaLab <https://x.com/NordicAlphaLab>`__).
+
+`Read the post <https://x.com/NordicAlphaLab/status/2135422718543597607>`__.
