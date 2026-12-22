@@ -778,6 +778,7 @@ Key metrics: annualised test results for 2011 to April 2020. Without volatility 
 By Zihao Zhang, Stefan Zohren and Stephen Roberts, Oxford-Man Institute of Quantitative Finance, University of Oxford.
 
 `Read the paper <https://doi.org/10.3905/jfds.2020.1.042>`__
+
 What a 3 Sharpe Crypto Book Looks Like: Combining Strategies From a 200-Strategy Research List
 ----------------------------------------------------------------------------------------------
 

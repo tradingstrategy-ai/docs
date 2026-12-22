@@ -4776,6 +4776,30 @@
     "short_description": "This paper benchmarks classical term-structure models (Dynamic Nelson-Siegel, PCA with AR/VAR factor dynamics) against neural network architectures for forecasting U.S. and European zero-coupon government bond yield curves, evaluating forecasts with both statistical accuracy (RMSE, MAE, directional accuracy) and an economic bond-trading strategy (Information Ratio, Omega ratio, Maximum Drawdown). Neural networks consistently outperform traditional models on both fronts; the best U.S. model is a direct-forecasting NN combining DNS factors with an autoencoder for macroeconomic features, while the best European model is a factor-based NN on PCA rate factors without macro inputs. All six selected NN models beat a five-year constant-duration benchmark with a positive Information Ratio, whereas classical models were filtered out for failing to produce actionable trading signals."
   },
   {
+    "title": "DeePM: Regime-Robust Deep Learning for Systematic Macro Portfolio Management",
+    "authors": "Kieran Wood, Stephen J. Roberts, Stefan Zohren",
+    "publication_year": 2026,
+    "download_page": "https://arxiv.org/abs/2601.05975",
+    "source_file": "machine-learning.rst",
+    "included_in_index_at": "2026-12-22",
+    "filename": "deepm-regime-robust-deep-learning-for-systematic-macro-portfolio-management.pdf",
+    "downloaded_at": "2026-12-22",
+    "download_failure_reason": null,
+    "short_description": "Trains a macro futures portfolio on net Sharpe with a penalty on the worst time windows and a macroeconomic graph prior. On 50 futures from 2010 to 2025 the net Sharpe is 0.93 with a 16.0% maximum drawdown, against 0.66 for the Momentum Transformer. The worst-window penalty is the largest contributor."
+  },
+  {
+    "title": "Deep Inception Networks: A General End-to-End Framework for Multi-asset Quantitative Strategies",
+    "authors": "Tom Liu, Stephen Roberts, Stefan Zohren",
+    "publication_year": 2023,
+    "download_page": "https://arxiv.org/abs/2307.05522",
+    "source_file": "machine-learning.rst",
+    "included_in_index_at": "2026-12-22",
+    "filename": "deep-inception-networks.pdf",
+    "downloaded_at": "2026-12-22",
+    "download_failure_reason": null,
+    "short_description": "Learns time-series and cross-sectional features from daily returns and outputs portfolio positions trained on the portfolio Sharpe ratio, with penalties on turnover and market correlation. On 50 futures from 2005 to 2022 the best model has a gross Sharpe of 2.95 and breaks even at 4.82 basis points of cost."
+  },
+  {
     "title": "Deep Learning Applying on Stock Trading",
     "authors": null,
     "publication_year": null,
@@ -4908,6 +4932,18 @@
     "short_description": "Compares linear, penalised, dimension-reduction, tree and neural network models for forecasting monthly US stock returns from 94 characteristics, 8 macro variables and industry dummies over 1957-2016. Trees and shallow neural networks win because they capture predictor interactions: NN3 reaches a 0.40% monthly out-of-sample R², and an NN4 value-weighted long-short decile portfolio earns an annualised Sharpe ratio of 1.35 before costs."
   },
   {
+    "title": "Enhancing Time Series Momentum Strategies Using Deep Neural Networks",
+    "authors": "Bryan Lim, Stefan Zohren, Stephen Roberts",
+    "publication_year": 2019,
+    "download_page": "https://arxiv.org/abs/1904.04912",
+    "source_file": "machine-learning.rst",
+    "included_in_index_at": "2026-12-22",
+    "filename": "enhancing-time-series-momentum-strategies-using-deep-neural-networks.pdf",
+    "downloaded_at": "2026-02-21",
+    "download_failure_reason": null,
+    "short_description": "Introduces Deep Momentum Networks, which learn trend and position size together by training on the Sharpe ratio. On 88 futures from 1995 to 2015 the LSTM version has a gross Sharpe of 2.91 against 1.39 for the best traditional rule, but keeps its lead only up to costs of 2-3 basis points."
+  },
+  {
     "title": "Ex Machina: Financial Stability in the Age of Artificial Intelligence",
     "authors": "Kartik Anand, Sophia Kazinnik, Agnese Leonello, and Ettore Panetti",
     "publication_year": 2025,
@@ -4930,6 +4966,18 @@
     "downloaded_at": "2026-11-19",
     "download_failure_reason": null,
     "short_description": "Dubstrata's self-published benchmark of its 5.69M-parameter, 16-channel Causal-FM v2.1 forecasting model (microstructure, prediction-market, knowledge-graph and macro inputs) against Chronos-Bolt, LightGBM, Ridge VAR, AutoETS and AutoTheta. It uses the AutoGluon FEV harness on 49 out-of-sample BTC, gold and FX tasks from 5 minutes to 24 hours. Chronos wins up to 1 hour, Causal-FM edges ahead by about one percentage point at 4–24 hours (24h SQL skill +66.22% vs +65.23%), and zero-shot on gold and FX it roughly matches Chronos-Small. A variance-floor fix contributed more than any input channel. The weights are on Hugging Face (Dubstrata/causal-fm-v2.1) under a non-commercial research licence that requires approval, the input pipelines are proprietary, and there is no trading backtest."
+  },
+  {
+    "title": "Few-Shot Learning Patterns in Financial Time-Series for Trend-Following Strategies",
+    "authors": "Kieran Wood, Samuel Kessler, Stephen J. Roberts, Stefan Zohren",
+    "publication_year": 2023,
+    "download_page": "https://arxiv.org/abs/2310.10500",
+    "source_file": "machine-learning.rst",
+    "included_in_index_at": "2026-12-22",
+    "filename": "few-shot-learning-patterns-in-financial-time-series-for-trend-following-strategies.pdf",
+    "downloaded_at": "2026-04-10",
+    "download_failure_reason": null,
+    "short_description": "Introduces X-Trend, which takes positions by attending over similar past market regimes segmented by changepoint detection. The best variant raises the Sharpe ratio by 18.9% over a neural baseline in 2018-2023, before transaction costs, and recovers faster from the COVID-19 drawdown."
   },
   {
     "title": "FinLLM-KG: Knowledge Graph-Enhanced LLMs for Financial Sentiment Analysis in Algorithmic Trading",
@@ -4990,6 +5038,18 @@
     "downloaded_at": null,
     "download_failure_reason": "requires_browser",
     "short_description": "Macrosynergy research post on hierarchical learning for macro trading factors: a linear panel model shrinks country coefficients towards group coefficients and those towards global coefficients, with cross-validated penalty strengths trading the bias of a pooled model against the variance of per-country models. Implemented as HierarchicalRegression in the open-source macrosynergy package. Empirical results were not retrieved."
+  },
+  {
+    "title": "How do standard time series forecasting benchmarks translate to finance? A broad study of risk adjusted performance",
+    "authors": "Adir Saly-Kaufmann, Kieran Wood, Jan-Peter Calliess, Stefan Zohren",
+    "publication_year": 2026,
+    "download_page": "https://arxiv.org/abs/2603.01820",
+    "source_file": "machine-learning.rst",
+    "included_in_index_at": "2026-12-22",
+    "filename": "deep-learning-for-financial-time-series-benchmark.pdf",
+    "downloaded_at": "2026-12-22",
+    "download_failure_reason": null,
+    "short_description": "Benchmarks 16 deep learning architectures on Sharpe-trained daily futures trading from 2010 to 2025. A variable selection network with an LSTM is best with a gross Sharpe of 2.40, while several generic transformers and state-space models do worse than a simple autoregressive model. First published as 'Deep Learning for Financial Time Series: A Large-Scale Benchmark of Risk-Adjusted Performance'."
   },
   {
     "title": "Information-Driven Bars for Financial Machine Learning: Imbalance Bars",
@@ -5256,6 +5316,18 @@
     "short_description": null
   },
   {
+    "title": "Slow Momentum with Fast Reversion: A Trading Strategy Using Deep Learning and Changepoint Detection",
+    "authors": "Kieran Wood, Stephen Roberts, Stefan Zohren",
+    "publication_year": 2021,
+    "download_page": "https://arxiv.org/abs/2105.13727",
+    "source_file": "machine-learning.rst",
+    "included_in_index_at": "2026-12-22",
+    "filename": "slow-momentum-with-fast-reversion.pdf",
+    "downloaded_at": "2026-12-22",
+    "download_failure_reason": null,
+    "short_description": "Adds an online changepoint detection module to a Sharpe-trained LSTM momentum network, so that it can switch between slow momentum and fast reversion. The gross Sharpe ratio rises by a third, from 1.62 to 2.16, on 50 futures over 1995-2020."
+  },
+  {
     "title": "Stock Price Prediction Using Triple-Barrier Labeling and Raw OHLCV Data",
     "authors": null,
     "publication_year": null,
@@ -5314,6 +5386,18 @@
     "downloaded_at": "2026-11-14",
     "download_failure_reason": null,
     "short_description": "ICML 2019 AI for Finance workshop overview by the head of J.P. Morgan AI Research: four research themes and projects including Mondrian (time series as images, 95% accuracy on historical S&P 500 data), a market-maker simulation, trader eye-gaze tracking and payments analytics."
+  },
+  {
+    "title": "Trading with the Momentum Transformer: An Intelligent and Interpretable Architecture",
+    "authors": "Kieran Wood, Sven Giegerich, Stephen Roberts, Stefan Zohren",
+    "publication_year": 2021,
+    "download_page": "https://arxiv.org/abs/2112.08534",
+    "source_file": "machine-learning.rst",
+    "included_in_index_at": "2026-12-22",
+    "filename": "trading-with-the-momentum-transformer-an-intelligent-and-interpretable-architecture.pdf",
+    "downloaded_at": "2026-04-10",
+    "download_failure_reason": null,
+    "short_description": "Adds attention to an LSTM-based momentum network trained on the Sharpe ratio. On 50 futures from 1995 to 2020 the gross Sharpe is 2.54 against 1.70 for the LSTM. In 2015-2020 the edge disappears at costs of about 3 basis points."
   },
   {
     "title": "Training a Transformer Model to Predict 1-Minute Stock Prices, Part 2",
