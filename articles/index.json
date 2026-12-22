@@ -13500,6 +13500,18 @@
     "short_description": null
   },
   {
+    "title": "The VIX-Derived Volatility Model: A VIX-first Joint SPX-VIX Framework",
+    "authors": "Nicola F. Zaugg and Lech A. Grzelak",
+    "publication_year": 2026,
+    "download_page": "https://arxiv.org/abs/2608.01479",
+    "source_file": "volatility.rst",
+    "included_in_index_at": "2026-12-22",
+    "filename": "the-vix-derived-volatility-model-a-vix-first-joint-spx-vix-framework.pdf",
+    "downloaded_at": "2026-12-22",
+    "download_failure_reason": null,
+    "short_description": "Proposes a joint SPX-VIX pricing model that models the VIX first, calibrates it to VIX futures and options alone, and maps it to SPX instantaneous variance through a coupling function that is an exact polynomial for polynomial VIX processes. The shifted Brennan-Schwartz VIX implementation prices 84% of VIX option quotes within the bid-ask spread on 27 April 2026 and fits the SPX skew to 0.87 volatility points with correlation as the only SPX-specific parameter. Tested on two days of market data."
+  },
+  {
     "title": "The Volatility Paradox: How Lower Risk Produces Superior Returns in Crypto",
     "authors": "Pedma",
     "publication_year": null,

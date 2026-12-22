@@ -808,3 +808,26 @@ The original strategy was posted in `this earlier thread <https://x.com/KY88nasd
 By DearValue (`@KY88nasdaq <https://x.com/KY88nasdaq>`__).
 
 `Read the thread <https://x.com/KY88nasdaq/status/2132085632013128155>`__.
+
+The VIX-Derived Volatility Model: A VIX-first Joint SPX-VIX Framework
+---------------------------------------------------------------------
+
+The paper proposes the VIX-derived volatility (VDV) model for pricing S&P 500 (SPX) options, VIX options and VIX futures in one consistent model. Most joint models start from the SPX and derive the VIX. This one models the VIX first and calibrates it to VIX futures and options alone. A coupling function, derived from the 30-day rolling-window definition of the VIX, then maps the VIX level to the instantaneous variance of the SPX. For polynomial VIX processes the coupling function is an exact polynomial. The authors introduce the shifted Brennan-Schwartz VIX (SBS-VIX) model as the main implementation. Calibrated to market data, it reproduces the VIX futures curve, prices most VIX :term: within the bid-ask spread and fits the SPX skew with correlation as the only SPX-specific parameter.
+
+Our summary: the joint SPX-VIX problem is hard because the two option markets constrain each other. The VIX is defined from SPX options, and SPX options depend on the :term: of volatility that VIX options price. Earlier approaches either stretch one stochastic volatility model across both markets or run a global optimisation over both. The VDV model is modular instead: every parameter is calibrated to at most one market, in sequence. The SBS-VIX process mean-reverts to a time-dependent level that matches the futures curve, and its volatility is proportional to the distance of the VIX from a lower bound L. The futures curve fixes the mean-reversion levels in closed form, VIX options fix one volatility parameter per expiry, the coupling function follows from linear differential equations, and a single correlation is then fitted to the SPX skew. The full calibration takes about 22 seconds on two CPU cores. The weak points are stated plainly. The coupling function can turn negative at low VIX levels and must be floored at zero, which breaks exact consistency there (the floor binds on 0.77% of simulated steps). The model skew is too flat for deep out-of-the-money puts at the first maturity, and it misses the upturn in out-of-the-money calls. The authors suggest a state-dependent correlation as the fix. The model also ignores jumps and the discrete strike strip of the published index. This is a derivatives pricing and hedging paper, with no trading strategy or backtest, and it is tested on only two days of market data.
+
+Data and code: end-of-day (4:30 PM ET) VIX and SPX option quotes from Theta Data and VIX futures settlement prices from CBOE, for 27 April 2026 and for 20 November 2026 as a stress test. Six monthly expiries are used, with 201 VIX quotes (strikes up to 60) and several hundred SPX quotes per expiry. The paper says Python code and data are available on GitHub. An independent replication, which reproduced the method but not all market-data numbers, is listed as `QuantCode Automata replication of the VIX-Derived Volatility Model <https://github.com/QuantCodeAutomata/the-vix-derived-volatility-model-a-vix-first-joint-spx-vix-framework-20261221-060733-600459>`__ in the code repositories section.
+
+Key metrics (model fit; no trading performance is reported):
+
+- VIX futures reproduced to within 0.03 VIX points, below the 0.05 tick size.
+- 84% of the 201 VIX option quotes priced within the bid-ask spread on 27 April 2026, from 62% for the first expiry to 97% for the third. The best lower bound is L = 13, with mean-reversion speed k = 16.
+- SPX fit with correlation -0.95: mean absolute deviation from market mid of 0.87 implied volatility points, between 0.73 and 1.00 per maturity.
+- Consistency check: the largest relative deviation is 4.2% at the first VIX maturity and at most 0.4% later.
+- Stress test on 20 November 2026 (spot VIX 35.89): the same k and correlation, L = 11, 64% of 212 VIX quotes within the bid-ask spread and an SPX mean absolute deviation of 0.94 volatility points.
+
+Mentioned by Nicholas Sambelashvili in `this discussion <https://www.linkedin.com/posts/nicholas-sambelashvili_%F0%9D%91%87%E2%84%8E%F0%9D%91%92-%F0%9D%91%89%F0%9D%90%BC%F0%9D%91%8B-%F0%9D%90%B7%F0%9D%91%92%F0%9D%91%9F%F0%9D%91%96%F0%9D%91%A3%F0%9D%91%92%F0%9D%91%91-%F0%9D%91%89%F0%9D%91%9C%F0%9D%91%99%F0%9D%91%8E%F0%9D%91%A1%F0%9D%91%96%F0%9D%91%99%F0%9D%91%96%F0%9D%91%A1%F0%9D%91%A6-share-7540812903193485312-BtcG/>`__, reporting a replication with the verdict "partially reproduced": with the paper's printed parameters the method matches to two or three digits, and every remaining gap traces to different market data, not to the method. They add that the paper tests only two days and that more historical snapshots would be interesting.
+
+By Nicola F. Zaugg and Lech A. Grzelak.
+
+`Read the paper <https://arxiv.org/abs/2608.01479>`__
