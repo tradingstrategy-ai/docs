@@ -8898,10 +8898,10 @@
     "download_page": "https://proceedings.neurips.cc/paper_files/paper/1998/hash/4e6cd95227cb0c280e99a195be5f6615-Abstract.html",
     "source_file": "reinforcement-learning.rst",
     "included_in_index_at": "2026-06-05",
-    "filename": "learning-to-rank-for-long-short-equity-portfolio-construction.pdf",
-    "downloaded_at": "2026-03-31",
+    "filename": "reinforcement-learning-for-trading.pdf",
+    "downloaded_at": "2026-12-22",
     "download_failure_reason": null,
-    "short_description": null
+    "short_description": "Trains trading systems with recurrent reinforcement learning on the differential Sharpe ratio and compares them with Q-learning. Allocating between the S&P 500 and Treasury bills over 1970-1994 with 0.5% transaction costs, the Sharpe ratio is 0.83, against 0.63 for Q-learning and 0.34 for buy and hold."
   },
   {
     "title": "Reinforcement Learning of Active Weights for Portfolio Optimization",
@@ -11523,13 +11523,13 @@
     "title": "Deep Learning Statistical Arbitrage",
     "authors": "Jorge Guijarro-Ordonez, Markus Pelger, and Greg Zanotti",
     "publication_year": 2025,
-    "download_page": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3862004",
+    "download_page": "https://arxiv.org/abs/2106.04028",
     "source_file": "statistical-arbitrage.rst",
     "included_in_index_at": "2026-06-05",
-    "filename": "on-statistical-arbitrage-under-a-conditional-factor-model-of-equity-returns.pdf",
-    "downloaded_at": "2026-06-05",
+    "filename": "deep-learning-statistical-arbitrage.pdf",
+    "downloaded_at": "2026-12-22",
     "download_failure_reason": null,
-    "short_description": "This paper applies a conditional factor model with a state space framework to a multivariate US equity portfolio for statistical arbitrage, using online filter-based estimates of time-varying risk premia to identify mean reversion trading candidates. Demonstrated over a 29-year empirical period with realistic transaction costs, the strategy remains competitive against cutting-edge approaches and continues to offer compelling economics in recent years."
+    "short_description": "Builds arbitrage portfolios of similar stocks as residuals from conditional latent factor models, extracts time-series signals from them with a convolutional transformer, and forms a trading policy that maximises risk-adjusted returns under constraints. Applied to daily returns of large US stocks."
   },
   {
     "title": "Deep Neural Networks, Gradient-Boosted Trees, Random Forests: Statistical Arbitrage on the S&P 500",
@@ -11678,14 +11678,14 @@
   {
     "title": "On Statistical Arbitrage Under a Conditional Factor Model of Equity Returns",
     "authors": "Trent Spears, Stefan Zohren, and Stephen Roberts",
-    "publication_year": null,
+    "publication_year": 2023,
     "download_page": "https://arxiv.org/abs/2309.02205",
     "source_file": "statistical-arbitrage.rst",
     "included_in_index_at": "2026-06-05",
-    "filename": "multifractal-model-asset-returns.pdf",
+    "filename": "on-statistical-arbitrage-under-a-conditional-factor-model-of-equity-returns.pdf",
     "downloaded_at": "2026-06-05",
     "download_failure_reason": null,
-    "short_description": "This paper tests for departures from NIID returns when the alternative hypothesis is self-affinity in financial asset returns, exploring both fractionally integrated long-range dependence and L-stable distribution alternatives. Using a simulation study to compare fluctuation analysis variants and applying the techniques to daily logarithmic returns across 11 stock market indices, the paper shows that a finite-sample fluctuation analysis method can identify both forms of self-affinity."
+    "short_description": "This paper applies a conditional factor model with a state space framework to a multivariate US equity portfolio for statistical arbitrage, using online filter-based estimates of time-varying risk premia to identify mean reversion trading candidates. Demonstrated over a 29-year empirical period with realistic transaction costs, the strategy remains competitive against cutting-edge approaches and continues to offer compelling economics in recent years."
   },
   {
     "title": "Optimal Entry and Exit with Signature in Statistical Arbitrage",
