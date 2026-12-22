@@ -6900,6 +6900,18 @@
     "short_description": null
   },
   {
+    "title": "Momentum Warns You Before It Crashes",
+    "authors": "Ivan Blanco, Noax Capital",
+    "publication_year": 2026,
+    "download_page": "https://www.noaxcapital.com/research/momentum-with-managed-risk",
+    "source_file": "momentum.rst",
+    "included_in_index_at": "2026-12-22",
+    "filename": "momentum-warns-you-before-it-crashes.pdf",
+    "downloaded_at": "2026-12-22",
+    "download_failure_reason": null,
+    "short_description": "Noax Research No. 5 replicates Barroso and Santa-Clara (2015) on the US momentum factor, 1927 to October 2026. Scaling momentum by its own six-month volatility raises the gross Sharpe ratio from 0.45 to 0.87 and cuts the worst month from -53% to -27%, and still helped after 2011. It works because momentum earns least when its risk is high, which is not true of the market or value; trading costs are not included."
+  },
+  {
     "title": "Momentum and trend following trading strategies for currencies and bitcoin",
     "authors": null,
     "publication_year": null,

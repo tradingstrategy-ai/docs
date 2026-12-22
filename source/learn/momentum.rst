@@ -711,3 +711,31 @@ Astraeus reports a Sharpe ratio of 1.54 for the replica. The attached chart uses
 By Astraeus (@AstraeusCap), December 7, 2026.
 
 `Read the post <https://x.com/AstraeusCap/status/2130044169229869403>`__.
+
+Momentum Warns You Before It Crashes
+------------------------------------
+
+Noax Research No. 5 by Ivan Blanco replicates Barroso and Santa-Clara (2015), "Momentum has its moments", on the US :term:`momentum` factor from 1927 to October 2026. The rule scales the momentum position each month by the inverse of the factor's own :term:`volatility` over the past six months. At the same overall risk the :term:`Sharpe` ratio rises from 0.45 to 0.87 and the worst month improves from -53% to -27%. The rule still helped in the fifteen years after the original paper's sample, and it does little for the market or the value factor.
+
+Our summary: the note asks why volatility scaling works so well for momentum when it is not specific to momentum. The answer is in how return varies with risk. Sorting all months into fifths by forecast volatility, the market and value earn about the same or more in turbulent months, so scaling down only cuts risk. Momentum earns least when its risk is high: 13.0% a year in its calmest fifth against -2.1% in its most turbulent. Scaling down then removes the months with poor returns as well as the risky ones. This fits Daniel and Moskowitz (2016): a :term:`momentum crash` comes after a bear market, when volatility is high and the losers that momentum is short rebound sharply. Six-month volatility detects that state before the rebound. In August 1932 and April 2009 the rule was already holding between a quarter and two fifths of the plain position. The out-of-sample result is weak statistically, as the author says, but it goes the same way. The market and value results agree with Cederburg, O'Doherty, Wang and Yan (2020), who find that volatility management does not improve most factors out of sample. See `Volatility-Managed Portfolios`_ for the Moreira and Muir (2017) paper that applies the idea across factors.
+
+Data and code: Kenneth French Data Library, monthly and daily, 1927 to October 2026. The momentum factor is built from six value-weighted portfolios sorted on size and on returns from 12 to 2 months before; the market excess return and value (HML) are used for comparison. The forecast is the volatility of the factor's daily returns over the previous 126 trading days, known at the end of the prior month. The managed factor is the plain factor multiplied by target over forecast, rebalanced monthly. Each factor's target is set so the managed version has the same full-sample volatility as the plain one, which changes the scale but not the Sharpe ratio. The fifths of months use the whole sample, so they describe the data and are not a tradable rule. The test covers US stocks only and no code is released.
+
+Key metrics, all gross of costs:
+
+- Full sample, both at 16.3% annual volatility: plain momentum 7.3% a year, Sharpe 0.45; managed momentum 14.2% a year, Sharpe 0.87.
+- Worst month -53% plain against -27% managed. Deepest :term:`drawdown` -78% against -40%.
+- August 1932: -53% plain, -21% managed. April 2009: -34% plain, -10% managed.
+- Original paper's sample (1927-2011): Sharpe 0.49 to 0.94 here, against 0.53 to 0.97 in the paper.
+- After the paper (2012 to October 2026): plain 2.3% a year, Sharpe 0.17, worst month -16%; managed 3.9% a year, Sharpe 0.37, worst month -9%. The t-stats are 0.6 and 1.4.
+- Momentum by volatility fifth: 13.0% a year and Sharpe 1.64 in the calmest fifth, -2.1% a year in the most turbulent. The market earned 6.5% in its calmest fifth and 10.4% in its most turbulent.
+- Same rule on other factors: market Sharpe 0.45 to 0.52, value 0.35 to 0.41, and both slightly worse after 2011.
+- Exposure ranged from 0.25 to 4.2 times the plain factor and was above twice in 19% of months. Capping it at twice keeps a Sharpe ratio of 0.83.
+
+Limitations stated by the author: no :term:`transaction costs <transaction cost>` are included, and momentum is expensive to trade. The size changes every month, and :term:`leverage` on a :term:`long-short` portfolio costs money to finance. How much of the gain survives real costs is left open.
+
+Mentioned by Ivan Blanco in `this discussion <https://x.com/iblanco_finance/status/2134952955044360514>`__: "It works for momentum because momentum earns least when its risk is high. The market does not."
+
+By Ivan Blanco, Noax Capital.
+
+`Read the article <https://www.noaxcapital.com/research/momentum-with-managed-risk>`__
