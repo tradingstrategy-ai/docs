@@ -388,3 +388,84 @@ Key metrics: at alpha = 5%, the one-factor GAS model has the lowest out-of-sampl
 By Andrew J. Patton (Duke University), Johanna F. Ziegel (University of Bern) and Rui Chen (Duke University).
 
 `Read the paper <https://public.econ.duke.edu/~ap172/Patton_Ziegel_Chen_ES_dec18.pdf>`__
+
+Optimization of Conditional Value-at-Risk
+-----------------------------------------
+
+The standard reference for optimising a portfolio on tail risk. Value at risk (VaR) is the loss that is exceeded only in, say, the worst 5% of cases. Conditional value at risk (CVaR), also called :term:`expected shortfall <Expected shortfall>`, is the average loss in those worst cases.
+
+Our summary: VaR says nothing about how bad the losses beyond it are, and it is hard to optimise because it can have many local minimums. The authors show that CVaR can be minimised with a simple convex function, without knowing the VaR first. When the future is represented by a list of scenarios, the problem becomes a linear program that ordinary solvers handle quickly, even with many instruments. The same formula is now used as a loss function for training neural networks, because it can be averaged over a batch of samples.
+
+Data and code: a three-asset example (S&P 500, long-term US government bonds and small-cap stocks) with normally distributed returns, and a portfolio of Japanese stocks and options for hedging. No code is provided, but the method is short enough to implement directly.
+
+Key metrics:
+
+- With normally distributed returns, minimising CVaR should give the same portfolio as minimising variance. With more than 10,000 quasi-random samples, the results agree to within 1%.
+- Hedging the Japanese portfolio with four instruments together cut the 95% CVaR to about 37,000, against about 364,000 for the best single-instrument hedge.
+
+The method is only as good as its scenarios. Few observations fall in the tail, so CVaR estimated from a short history is unreliable. The paper gives no trading returns.
+
+`The authors' manuscript is available here <https://sites.math.washington.edu/~rtr/papers/rtr179-CVaR1.pdf>`__.
+
+By R. Tyrrell Rockafellar and Stanislav Uryasev.
+
+`Read the paper <https://doi.org/10.21314/JOR.2000.038>`__
+
+Entropic Value-at-Risk: A New Coherent Risk Measure
+---------------------------------------------------
+
+The paper introduces entropic value at risk (EVaR), a stricter measure of tail risk than value at risk (VaR) or conditional value at risk (CVaR, or :term:`expected shortfall <Expected shortfall>`). It is the tightest upper limit on both that can be derived from the Chernoff inequality, a standard result that bounds the probability of extreme outcomes.
+
+Our summary: for the same confidence level, EVaR is never lower than CVaR, so it is the more cautious choice. It can also be read as the worst expected loss across all probability models that are close enough to the assumed one, where closeness is measured by relative entropy. That makes it a natural fit when you do not fully trust your return model. It is a smooth function of the losses, which helps when it is used as an optimisation target. The cost is that it reacts strongly to extreme losses, and it is infinite for return distributions with very heavy tails.
+
+Data and code: a theoretical paper. We did not find a code release from the author.
+
+Key metrics: the abstract reports no trading results. Its main practical claim is that EVaR can be calculated efficiently for some problems where CVaR cannot. We could not get the full text, so this entry is based on the abstract and the general properties of the measure.
+
+See also `Optimization of Conditional Value-at-Risk`_.
+
+By Amir Ahmadi-Javid.
+
+`Read the paper <https://doi.org/10.1007/s10957-011-9968-2>`__
+
+Sustainable Investing and the Cross-Section of Returns and Maximum Drawdown
+---------------------------------------------------------------------------
+
+The paper asks whether the :term:`maximum drawdown <Maximum Drawdown>` of a stock over the next year can be predicted from company characteristics, and whether environmental, social and governance (ESG) scores help. It compares nine models, from linear regression to neural networks.
+
+Our summary: drawdowns turn out to be much easier to rank than returns. The strongest predictors are past :term:`volatility <Volatility>`, stock-specific volatility and beta, so a large part of the result is the familiar low-volatility effect. The choice of model hardly matters, with linear regression nearly as good as the best machine learning model. ESG scores add little to the drawdown forecast.
+
+Data and code: monthly US stock data for 1970-2019, about 2,717 stocks a month and 119 characteristics, tested over 2001-2019. The data is commercial and we did not find a code release.
+
+Key metrics, 2001-2019, for equally weighted portfolios rebalanced once a year:
+
+- The rank correlation between predicted and actual drawdown is 47.7% for the best model (XGBoost) and 47.1% for linear regression. It fell to about 25% in the 2008 crisis but stayed positive.
+- The tenth of stocks with the lowest predicted drawdown: 11.2% annual return, 14.7% volatility, 11.8% average drawdown and a :term:`Sharpe` ratio of 0.68.
+- The tenth with the highest: 10.5%, 29.0%, 31.4% and 0.27.
+- The market: 11.0%, 20.2%, 18.4% and 0.49.
+
+The low-drawdown stocks earned about the same return as the market with much less risk. That makes the forecast useful for screening and position sizing more than for finding higher returns.
+
+By Lisa R. Goldberg and Saad Mouti.
+
+`Read the paper <https://arxiv.org/abs/1905.05237>`__
+
+Estimating the Universal Maximum Drawdown Function Using Deep Learning
+----------------------------------------------------------------------
+
+The paper trains a small neural network to estimate the :term:`maximum drawdown <Maximum Drawdown>` to expect from a return series, given its volatility, average return, time horizon and other statistics. Exact formulas exist only for simple random processes, and simulation needs a full model of how returns behave.
+
+Our summary: one network replaces both. Trained with a squared error loss it estimates the average drawdown, and with other losses it can estimate the median or the 10% and 90% levels, which is what you would want for setting a drawdown limit. It could help answer a common question: is a strategy's current drawdown normal for its volatility and return, or a sign that something has broken? :term:`Volatility`, average return and time horizon matter most, followed by mean reversion and other long-term patterns. Skewness and fat tails matter less.
+
+Data and code: simulated price paths and daily returns of Russell 3000 stocks. We did not find a code release.
+
+Key metrics:
+
+- Mean squared error on real stocks of 0.0018 in-sample and 0.0019 out-of-sample, which is a typical error of about 4 percentage points of drawdown (our conversion).
+- On simulated Brownian motion the network closely matches the known formula.
+
+The inputs describe the same period as the drawdown, so this is not a forecast. To use it ahead of time you must first predict volatility and return, which is the hard part. The paper also reports that the network reacts implausibly to some inputs and at extreme values. The author wrote it as a high school student, and it is a working paper on SSRN.
+
+By Julia Xu.
+
+`Read the paper <https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5659950>`__

@@ -647,3 +647,83 @@ The post gives no code, no performance figures and no vault address, and the eme
 By Bullmart (`@BullmartX <https://x.com/BullmartX>`__), published December 21, 2026.
 
 `Read the post <https://x.com/BullmartX/status/2134913062368862277>`__.
+
+Performance Functions and Reinforcement Learning for Trading Systems and Portfolios
+-----------------------------------------------------------------------------------
+
+An early paper on training a trading system directly on its trading performance instead of on forecast accuracy. It uses recurrent reinforcement learning, in which the current position is an input to the next decision, so the system can take transaction costs into account.
+
+Our summary: this is where the differential :term:`Sharpe` ratio comes from. The ordinary Sharpe ratio is calculated over a whole period, which makes it awkward as a step-by-step reward. The differential version measures how much each new return changes a running Sharpe ratio, so a model can learn from every trade as it happens. Many later papers that train on the Sharpe ratio build on this idea.
+
+Data and code: simulated markets, and monthly allocation between the S&P 500 and Treasury bills over a 1970-1994 test period. We did not find a code release.
+
+Key metrics: the abstract reports that training on the differential Sharpe ratio gives more consistent results than maximising profit, and that both beat a system trained to minimise squared forecast error. It gives no Sharpe or drawdown figures. We could not get the full text, so this entry is based on the abstract. The authors' open follow-up, `Reinforcement Learning for Trading <https://proceedings.neurips.cc/paper_files/paper/1998/file/4e6cd95227cb0c280e99a195be5f6615-Paper.pdf>`__, covers the same S&P 500 test, with results listed under `Learning to Trade via Direct Reinforcement`_.
+
+By John Moody, Lizhong Wu, Yuansong Liao, and Matthew Saffell.
+
+`Read the paper <https://doi.org/10.1002/(SICI)1099-131X(1998090)17:5/6%3C441::AID-FOR707%3E3.0.CO;2-%23>`__
+
+Learning to Trade via Direct Reinforcement
+------------------------------------------
+
+The best-known paper on recurrent reinforcement learning for trading. The model learns its positions directly by improving a risk-adjusted return after :term:`transaction costs <Transaction cost>`. It needs neither a price forecast nor an estimate of the value of each state, which is what Q-learning relies on.
+
+Our summary: the argument is that trading gives feedback straight away, so there is no need for methods built for games where the reward comes only at the end. Learning the position directly also gives a much smaller model: a single unit beat a Q-learning network with 30 hidden units, and trained about 150 times faster. The paper adds a second training target, the differential downside deviation ratio, which penalises only losses. That makes it an early example of training on something other than the Sharpe ratio.
+
+Data and code: artificial price series, half-hourly US dollar/British pound quotes for the first eight months of 1996, and monthly S&P 500 and Treasury bill data for 1950-1994 with 84 economic and financial inputs. We did not find a code release.
+
+Key metrics:
+
+- S&P 500 and Treasury bills, 1970-1994, with 0.5% transaction costs: :term:`Sharpe` ratio of 0.83 for the paper's method, 0.63 for Q-learning and 0.34 for buy and hold. Total profits were 5,860%, 3,359% and 1,348%.
+- Dollar/pound: 15% annualised return and a Sharpe ratio of 2.3 over about six months, paying the bid-ask spread, with one trade every five hours on average.
+
+The authors warn that the currency quotes were indicative, so the prices may not have been tradeable. The stock result rests largely on being short in a few periods such as 1974 and 1987.
+
+`An author-formatted copy is available here <https://people.idsia.ch/~juergen/rnnaissance2003talks/MoodySaffellTNN01.pdf>`__.
+
+By John Moody and Matthew Saffell.
+
+`Read the paper <https://doi.org/10.1109/72.935097>`__
+
+Deep Reinforcement Learning for Trading
+---------------------------------------
+
+The paper tests three deep reinforcement learning methods on 50 liquid :term:`futures <Futures>` across commodities, equity indices, fixed income and currencies: deep Q-learning (DQN), policy gradients (PG) and advantage actor-critic (A2C). The agents see past returns and momentum indicators and choose a position for each contract.
+
+Our summary: the useful idea is the reward. Each day's profit is scaled by recent :term:`volatility <Volatility>`, so positions shrink in turbulent markets and no single contract dominates training. Costs are part of the reward, and a higher cost setting teaches the agent to trade less. The agents maximise volatility-scaled profit, not the Sharpe ratio itself, which the authors leave for future work.
+
+Data and code: daily futures data from Pinnacle, tested from 2011 to 2019. The data is commercial and we did not find an official code release.
+
+Key metrics, after transaction costs and with portfolio volatility targeting, for all contracts together:
+
+- :term:`Sharpe` ratio of 1.29 for DQN, 1.05 for A2C and 0.75 for PG.
+- Benchmarks: 0.44 for a rule that follows the sign of the past year's return, 0.09 for a MACD signal and 0.06 for long only.
+- DQN and A2C stay profitable with costs up to 25 basis points.
+
+The advantage is not universal. On equity indices, long only had a Sharpe ratio of 0.69 against 0.65 for DQN, because those markets mostly rose during the test.
+
+By Zihao Zhang, Stefan Zohren, and Stephen Roberts.
+
+`Read the paper <https://arxiv.org/abs/1911.10107>`__
+
+Integrating Survival Into Reward Functions for Reinforcement Learning in Financial Trading
+------------------------------------------------------------------------------------------
+
+The paper argues that common performance measures each miss something: the :term:`Sortino` ratio can look excellent just before a crash, and the :term:`Calmar ratio` ignores day-to-day volatility. It proposes GRTSS, which is the Sortino ratio divided by one plus the :term:`maximum drawdown <Maximum Drawdown>`, and a second measure, MAIL, which combines win rate with the ratio of average win to average loss.
+
+Our summary: the practical part is Soft-GRTSS, a smooth version of the measure that a reinforcement learning agent can be trained on. The maximum drawdown depends only on the single worst point, which gives a model little to learn from. The smooth version spreads the signal over the whole drawdown path. It also adds a small constant so that the ratio does not blow up when there are almost no losses.
+
+Our analysis: the penalty is milder than the word "survival" suggests. Even a total loss only halves the score, so a high enough Sortino ratio can still outweigh a very deep drawdown. A hard drawdown limit is a safer choice if avoiding ruin is the real requirement.
+
+Data and code: Monte Carlo simulations, daily data for the S&P 500, gold, EUR/USD and Bitcoin for 2020-2024, and one synthetic price path for the training test. We did not find a code release.
+
+Key metrics:
+
+- Gold scores 0.90 on GRTSS against 0.73 for Bitcoin, although Bitcoin returned 51.4% against 13.1%. Bitcoin's maximum drawdown was 76.6%, gold's 20.9%.
+- An agent trained with proximal policy optimisation (PPO) ended a 2,000-step synthetic path with sudden falls of 15% and 25% at 1.83 times its starting equity.
+
+The training test is a proof of concept. It uses one synthetic path, leaves transaction costs to future work, and does not compare against agents trained on the Sharpe or Sortino ratio.
+
+By Reza Roshanpour, Mohammadreza Parsanejad, and Mir Saman Pishvaee.
+
+`Read the paper <https://link.springer.com/article/10.1007/s44163-026-01643-z>`__

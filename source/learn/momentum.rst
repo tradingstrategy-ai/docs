@@ -739,3 +739,24 @@ Mentioned by Ivan Blanco in `this discussion <https://x.com/iblanco_finance/stat
 By Ivan Blanco, Noax Capital.
 
 `Read the article <https://www.noaxcapital.com/research/momentum-with-managed-risk>`__
+
+Spatio-Temporal Momentum: Jointly Learning Time-Series and Cross-Sectional Strategies
+-------------------------------------------------------------------------------------
+
+The paper combines two kinds of momentum in one model. :term:`Time-series momentum` looks at each asset's own past returns, and :term:`cross-sectional momentum <Cross-sectional momentum>` compares assets with each other. One network sees the features of every asset and outputs all positions at once, trained directly on the portfolio :term:`Sharpe` ratio.
+
+Our summary: the simplest model wins. A single layer with a penalty that pushes unhelpful weights to zero beats deeper networks, including an LSTM. The authors' explanation is data scarcity: a model that handles all assets together gets one training example per day, while a model that treats each asset separately gets one per asset per day. The simple model is also easy to inspect, since each weight shows how one asset's feature affects another asset's position.
+
+Data and code: 46 US financial-sector stocks tested over 1995-2022, and 12 equity index futures tested over 2008-2020. We did not find an official code release.
+
+Key metrics, before costs and at 15% target volatility:
+
+- US stocks: Sharpe ratio of 2.61 with a 30.1% maximum drawdown for the single-layer model. A Deep Momentum Network, which treats each asset separately, does better at 2.92. Long only has 0.84.
+- Equity index futures: 2.07 with a 24.4% maximum drawdown, against 0.34 for the Deep Momentum Network and 0.46 for long only.
+- Costs on US stocks: the Sharpe ratio falls to 1.69 at 5 basis points and 0.76 at 10, which is below long only. Training with a turnover penalty raises these to 1.98 and 1.27.
+
+The futures result varies a lot between training runs, with a standard deviation of 0.50 in the Sharpe ratio.
+
+By Wee Ling Tan, Stephen Roberts, and Stefan Zohren.
+
+`Read the paper <https://arxiv.org/abs/2302.10175>`__

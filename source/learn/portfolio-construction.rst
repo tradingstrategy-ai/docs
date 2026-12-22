@@ -884,3 +884,212 @@ By Andreas Himmelreich (Systematic AI Investing Portfolios).
 Mentioned by Andreas Himmelreich in `this discussion <https://x.com/GfI_Himmelreich/status/2130782117424710082>`__, with `a follow-up reply on how the long and short betas are matched <https://x.com/GfI_Himmelreich/status/2130790891937808646>`__.
 
 `Read the post <https://x.com/GfI_Himmelreich/status/2130782117424710082>`__.
+
+A Universal End-to-End Approach to Portfolio Optimization via Deep Learning
+---------------------------------------------------------------------------
+
+The paper trains a neural network to output portfolio weights directly, skipping the usual step of forecasting returns first. The same framework accepts different objectives, such as the maximum :term:`Sharpe` ratio, minimum variance or mean-variance utility.
+
+Our summary: the main contribution is handling real portfolio rules inside the network. Special output layers enforce long-only weights, a maximum position size, a leverage level, or a fixed number of holdings, so the model never has to be corrected afterwards. The comparison with the two-step approach is also useful. With the same type of network, training on the portfolio objective beats forecasting returns and then optimising in every case.
+
+Data and code: 735 stocks from the Russell 3000, with yearly retraining and a 2001-2021 test period, plus synthetic data where the best weights are known. We did not find an official code release.
+
+Key metrics on US stocks:
+
+- Before costs, the LSTM has a Sharpe ratio of 2.60 and a 1.7% maximum drawdown, against 0.86 for the two-step LSTM and 0.40 for the S&P 500.
+- At 2 basis points, it falls to 1.69. The other three end-to-end networks turn negative.
+- A traditional maximum diversification portfolio has 1.57 at the same cost, so the lead over the best simple benchmark is small.
+
+The LSTM portfolio returns only 3.9% a year after costs at 2.3% volatility, so it needs :term:`leverage <Leverage>` to be useful. The five-times leveraged version returns 20.0% with a 16.9% maximum drawdown. Costs are not part of the training objective.
+
+By Chao Zhang, Zihao Zhang, Mihai Cucuringu, and Stefan Zohren.
+
+`Read the paper <https://arxiv.org/abs/2111.09170>`__
+
+Cryptocurrency Portfolio Optimization by Neural Networks
+--------------------------------------------------------
+
+The paper trains a network on the :term:`Sharpe` ratio to divide capital each hour between two Binance leveraged tokens, BTCUP and BTCDOWN. One gains when Bitcoin rises and the other when it falls, so a long-only portfolio can still profit from a falling market.
+
+Our summary: a network trained only on the Sharpe ratio tends to favour whichever asset did well in the training data. The authors add a penalty that applies when the portfolio drifts too far from a market-neutral mix. Inside an allowed band the penalty is zero and the model is free to take a view. The same idea could be used with other pairs of offsetting positions, such as long and short perpetual futures.
+
+Data and code: hourly Binance data for BTC, BTCUP and BTCDOWN over 19 months from May 2020, tested on three two-month periods in the second half of 2021. We did not find a code release.
+
+Key metrics, after a 0.075% trading fee and a 0.01% daily management fee. The Sharpe ratios are not annualised:
+
+- Average Sharpe ratio of 0.033 for the better penalised version, 0.030 for the plain Sharpe loss and 0.012 for holding Bitcoin.
+- In the last period, when Bitcoin lost about 25%, the penalised version lost 0.5% with a 21.4% drawdown. The plain version lost 15.2% with a 47.2% drawdown.
+
+The average improvement is smaller than the variation between training runs (0.003 to 0.007), so it is weak evidence. The better result in the falling period is more interesting, but it is one two-month window.
+
+By Quoc Minh Nguyen, Dat Thanh Tran, Juho Kanniainen, Alexandros Iosifidis, and Moncef Gabbouj.
+
+`Read the paper <https://arxiv.org/abs/2310.01148>`__
+
+Distributionally Robust End-to-End Portfolio Construction
+---------------------------------------------------------
+
+The paper joins a return forecast and a portfolio optimiser into one system that is trained on the :term:`Sharpe` ratio. The optimiser is "distributionally robust": it assumes that the forecast errors seen in the past may understate the real risk, and prepares for a worse version of them.
+
+Our summary: two settings that are normally chosen by hand, the risk aversion and the amount of robustness, are learned from data. The experiments switch the learned parts on one at a time, which makes it clear what helps. Adding robustness helps even when nothing is learned, raising the Sharpe ratio from 0.88 to 1.01. Learning the amount of robustness on its own does not help. Robustness matters most when the forecasting model is complex and starts from random weights.
+
+Data and code: weekly returns of 20 large US stocks with eight factor returns as inputs, trained on 2000-2013 and tested to 2021, plus synthetic data. The code is published by the `Iyengar Lab on GitHub <https://github.com/Iyengar-Lab>`__.
+
+Key metrics:
+
+- Sharpe ratio of 1.30 for the robust system, 1.24 for the same system without robustness, 1.05 for equal weights and 0.88 for forecasting then optimising.
+- The robust system returns 20.1% at 15.5% volatility. The version without robustness returns more, 23.4%, but at 18.8% volatility.
+- Synthetic data with a three-layer network: 2.11 with robustness and 0.08 without.
+
+The universe is only 20 well-known companies, so :term:`survivorship bias <Survivorship bias>` probably flatters every row, including equal weights.
+
+By Giorgio Costa and Garud N. Iyengar.
+
+`Read the paper <https://arxiv.org/abs/2206.05134>`__
+
+Decision by Supervised Learning with Deep Ensembles: A Practical Framework for Robust Portfolio Optimization
+------------------------------------------------------------------------------------------------------------
+
+The paper turns portfolio optimisation into ordinary supervised learning. For each month it works out, with hindsight, which portfolio would have had the best :term:`Sharpe` or :term:`Sortino` ratio, and trains a network to predict those weights with a cross-entropy loss. The final portfolio is the average of 100 separately trained models.
+
+Our summary: this is an alternative to training on the Sharpe ratio itself, which can be unstable. Portfolio weights that add up to one look like probabilities, so a standard classification loss fits well. Averaging many models is the other half of the method: returns improve and results become more consistent as the ensemble grows. Using the Sortino ratio as the target generally worked better than the Sharpe ratio.
+
+Data and code: daily US stock data from 2010 to May 2025, with the backtest starting in November 2019, a two-day trading lag and costs of 0.4% per trade. `Code and results are on GitHub <https://github.com/DSLwDE/DSLwDE>`__, but the price data is not included.
+
+Key metrics:
+
+- Fixed list of 30 S&P stocks: best Sharpe ratio of 1.15, against 0.91 for a value-weighted portfolio.
+- S&P 500 with monthly membership updates: best Sharpe ratio of 0.47, against 0.45 for value weighting and 0.52 for mSSRM, a sparse Sharpe optimiser.
+- NASDAQ 100 with monthly membership updates: best Sharpe ratio of 0.49, against 0.58 for value weighting and 0.82 for mSSRM.
+
+The strongest results come from fixed stock lists, which the authors say may carry :term:`survivorship bias <Survivorship bias>`. With realistic membership, the method leads the other learned approaches on the S&P 500 but not on the NASDAQ 100, and mSSRM beats it on both. The figures above are also the best of six variants.
+
+By Juhyeong Kim, Sungyoon Choi, Youngbin Lee, Yejin Kim, Yongmin Choi, and Yongjae Lee.
+
+`Read the paper <https://arxiv.org/abs/2503.13544>`__
+
+Smart Predict-then-Optimize Paradigm for Portfolio Optimization in Real Markets
+-------------------------------------------------------------------------------
+
+The paper tests the SPO+ loss from `Smart "Predict, then Optimize"`_ on real market data. A linear model predicts ETF returns, but it is trained on how good the resulting portfolio is, not on forecast error. The authors add versions that include trading fees, a turnover penalty, or protection against forecast errors.
+
+Our summary: this is a clear test of whether training on the decision helps in practice, because the forecasting model is the same simple one in both cases. It does help here, but the best version depends on the market. The fee-aware and robust versions protected capital in 2020, then lagged in the strong market of 2024. Networks that output weights directly, trained on return or on the Sharpe ratio, did worst of all.
+
+Data and code: daily US ETF data from 2015 to the start of 2025, with technical indicators as inputs, monthly rebalancing, retraining each month on the past year and a 0.5% proportional fee. We did not find a code release.
+
+Key metrics, 2016-2024:
+
+- Plain SPO+: 14.1% annual return, :term:`Sharpe` ratio of 0.79 and a 28.7% maximum drawdown.
+- Fee-aware SPO+: 10.5%, 0.72 and 28.5%.
+- Forecasting then optimising: 9.0%, 0.66 and 30.2%.
+- A network trained on the Sharpe ratio: 1.3%, 0.17 and 38.4%.
+- In 2020, the fee-aware version had a Sharpe ratio of 2.17 and a 9.6% drawdown, against 0.80 and 30.2% for forecasting then optimising.
+
+The gap over the full period is modest and the paper compares nine strategies on one history, so the ranking may not hold elsewhere.
+
+By Yi Wang and Takashi Hasuike.
+
+`Read the paper <https://arxiv.org/abs/2601.04062>`__
+
+Decision-focused Sparse Tangent Portfolio Optimization
+------------------------------------------------------
+
+The paper looks for the portfolio with the highest :term:`Sharpe` ratio that holds only a limited number of stocks. Choosing which stocks to hold is a yes-or-no decision that a neural network cannot normally learn through. The authors replace it with a smooth approximation, so the return forecast can be trained on the final portfolio.
+
+Our summary: holding fewer stocks lowers trading costs and makes a portfolio easier to run, so this is a practical problem. The benefit grows with the number of stocks to choose from. It is clear in Korea and Japan, while in the smaller European indices a standard forecast followed by an existing optimiser is often as good or better.
+
+Data and code: daily returns from January 2016 to December 2025 for members of the EuroStoxx 50, FTSE 100, KOSPI 200 and Nikkei 225. Stocks that joined or left the index are excluded. The paper says the code is public.
+
+Key metrics, out-of-sample Sharpe ratio when holding 20% of the stocks, against the best forecast-then-optimise method:
+
+- KOSPI 200: 2.10 against 1.79.
+- Nikkei 225: 0.95 against 0.89.
+- FTSE 100: 1.07 against 1.14.
+- EuroStoxx 50: 0.98 against 1.12.
+
+The drawdowns are the important warning. In Korea the average :term:`maximum drawdown <Maximum Drawdown>` is between 92% and 95%, and in the UK between 60% and 71%, higher than for the comparison methods. The portfolios can sell short with no limit on leverage or turnover, so a high Sharpe ratio here does not mean a usable strategy. Leaving out stocks that changed index membership also adds :term:`survivorship bias <Survivorship bias>`.
+
+By Haeun Jeon, Seunghoon Choi, Hyunglip Bae, Yongjae Lee, and Woo Chang Kim.
+
+`Read the paper <https://arxiv.org/abs/2607.00581>`__
+
+Financially Guided Deep Portfolio Optimization
+----------------------------------------------
+
+The paper trains networks to output portfolio weights using losses that combine several goals: the :term:`Sharpe` ratio or the Omega ratio (total gains divided by total losses), plus conditional value at risk (:term:`expected shortfall <Expected shortfall>`) and risk parity, which spreads risk evenly across holdings.
+
+Our summary: the care taken in the testing is the best part. Each model is trained with 30 random seeds, costs use actual bid-ask spreads, and models are chosen on both the Sharpe ratio and tail risk using earlier data. The winner is a fairly simple LSTM with attention, trained on the Omega, tail risk and risk parity combination. Several newer architectures did worse than the index with the same kind of loss, so the loss alone does not rescue a poor model.
+
+Data and code: 50 S&P 500 stocks from 2007 to 2023, long only and rebalanced quarterly. The `code is on GitHub <https://github.com/rahulkfernandes/Financially-Guided-Deep-Portfolio-Optimization>`__. The price data comes from CRSP, which needs a licence.
+
+Key metrics for the 2022-2023 test, after costs and averaged over 30 seeds:
+
+- Best model: 7.9% total return, Sharpe ratio of 0.29 and a 20.2% maximum drawdown.
+- S&P 500: -4.5%, -0.02 and 25.4%.
+- Best traditional method, nested clustered optimisation: -0.6%, 0.05 and 17.2%.
+- :term:`Hierarchical Risk Parity`: -7.9%, -0.18 and 19.8%.
+
+The reported significance is across random seeds, not across market periods. It shows that the model trains reliably, not that it would win in other years. The authors note that there is only one test period, and that the 50 stocks were all active throughout, which may introduce :term:`survivorship bias <Survivorship bias>`.
+
+By Rahul Fernandes and Travis Desell.
+
+`Read the paper <https://arxiv.org/abs/2605.28853>`__
+
+Discrete-Time Portfolio Optimization under Maximum Drawdown Constraint with Partial Information and Deep Learning Resolution
+----------------------------------------------------------------------------------------------------------------------------
+
+The paper solves a portfolio problem with a hard limit: wealth must never fall below a set fraction of its past peak. The investor does not know the expected returns of the assets and updates their estimate as new returns arrive. The problem is written as dynamic programming and solved with neural networks.
+
+Our summary: most papers in this area add drawdown to the training loss, which discourages large losses but does not rule them out. Here the limit is built into the set of allowed positions, so it always holds in the model. The paper also separates the value of learning from the value of the constraint, by comparing an investor who updates their beliefs with one who sticks to the initial estimate. The first one waits before investing, then sizes up as evidence arrives.
+
+Data and code: simulated data only, with three risky assets and cash, a one-year horizon and 24 rebalancing dates. We did not find a code release.
+
+Key metrics over 1,000 simulated paths with a 30% :term:`maximum drawdown <Maximum Drawdown>` limit:
+
+- With learning: 9.3% average return, :term:`Sharpe` ratio of 0.79, 1.5% average drawdown and 11.7% worst drawdown.
+- Without learning: 6.4%, 0.38, 6.5% and 27.2%.
+- Constrained equal weights: 3.9%, 0.28, 4.7% and 21.8%.
+
+When the initial estimate is already precise, learning earns slightly less. There are no transaction costs or real market data in the results, and the simulated market matches the model's own assumptions, so these figures are close to a best case.
+
+By Carmine de Franco, Johann Nicolle, and Huyên Pham.
+
+`Read the paper <https://arxiv.org/abs/2010.15779>`__
+
+Smart "Predict, then Optimize"
+------------------------------
+
+A widely cited paper on training forecasts for the decisions they feed. The usual approach fits a model to minimise forecast error and then passes the forecast to an optimiser. The authors propose the SPO loss, which measures how much worse the resulting decision is than the best possible one.
+
+Our summary: a forecast error matters only if it changes the decision. Overestimating the return of a stock you would buy anyway costs nothing, while a small error that swaps the ranking of two stocks can be expensive. The SPO loss captures this but is hard to train on, so the paper derives SPO+, a convex substitute, and proves that under certain conditions it leads to the same best forecast. It works for problems with a linear objective, including ones with whole-number constraints. For portfolios, that means maximising expected return under a risk limit, not maximising the :term:`Sharpe` ratio directly.
+
+Data and code: synthetic data only. The portfolio test has 50 assets, five input features, a variance limit and no short selling, repeated 50 times for each setting.
+
+Key metrics: the results are given as charts of decision loss, with no return, Sharpe or drawdown figures. SPO+ is close to the best method or ahead of it in all settings. Its advantage appears when the true relationship is far from the linear model being fitted, and it grows with more data. When the linear model is nearly right, ordinary least squares does just as well. In the portfolio test, stronger non-linearity was needed before SPO+ pulled ahead.
+
+For a test on real ETF data, see `Smart Predict-then-Optimize Paradigm for Portfolio Optimization in Real Markets`_. The paper was later published in Management Science.
+
+By Adam N. Elmachtoub and Paul Grigas.
+
+`Read the paper <https://arxiv.org/abs/1710.08005>`__
+
+Drawdown Measure in Portfolio Optimization
+------------------------------------------
+
+The paper introduces conditional drawdown (CDD), also known as conditional drawdown at risk. It is the average of the worst :term:`drawdowns <Drawdown>` over a period, for example the worst 20%. One setting moves it between the average drawdown at one end and the :term:`maximum drawdown <Maximum Drawdown>` at the other.
+
+Our summary: this is a standard reference for optimising a portfolio on drawdown. The maximum drawdown depends on a single event, so a portfolio built to minimise it is fitted to one piece of history. Averaging over the worst 20% uses more information, and the authors find it gives more stable weights. The measure has the same structure as :term:`expected shortfall <Expected shortfall>`, so the portfolio can be found with linear programming, building on `Optimization of Conditional Value-at-Risk <https://sites.math.washington.edu/~rtr/papers/rtr179-CVaR1.pdf>`__.
+
+Data and code: daily returns of a long-term :term:`trend-following <Trend-following>` system on 32 futures and currency markets, from June 1995 to December 1999. The authors create 100 and 300 alternative histories by reshuffling 100-day blocks. No code is provided.
+
+Key metrics:
+
+- With the maximum drawdown measure and 100 resampled paths, the best ratio of return to drawdown is 2.78, at a 41.7% return and a 15% drawdown.
+- The best risk-adjusted returns on resampled paths are on average 20-30% lower than those from the single historical path.
+- Going from 100 to 300 paths makes almost no difference.
+
+The second result is the practical lesson: optimising on one backtest gives results that are too good. The returns above are optimised and in-sample, not a forecast. A `2003 draft of a related paper <https://www.cis.upenn.edu/~mkearns/finread/drawdown.pdf>`__ by the same authors is also available.
+
+By Alexei Chekhlov, Stanislav Uryasev, and Michael Zabarankin.
+
+`Read the paper <https://papers.ssrn.com/sol3/papers.cfm?abstract_id=544742>`__

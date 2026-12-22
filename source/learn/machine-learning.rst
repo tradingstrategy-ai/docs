@@ -2025,3 +2025,45 @@ Mentioned by `Ralph Sueppel (Macrosynergy) <https://x.com/macro_synergy>`__ in `
 By Macrosynergy.
 
 `Read the article <https://macrosynergy.com/research/hierarchical-machine-learning-for-global-macro-trading-strategies/>`__
+
+Large and Deep Factor Models
+----------------------------
+
+The paper explains what a deep neural network does when it is trained to maximise the :term:`Sharpe` ratio of a stock portfolio. The authors show that such a network is equivalent to a very large factor model, with one factor for each network parameter. They call the link between the two the Portfolio Tangent Kernel.
+
+Our summary: the paper separates two jobs that a network does at once. The first is finding useful combinations of stock characteristics, and the second is deciding how much weight to give each one. Trained networks are good at the first and less good at the second. Taking the features the network has learned and calculating the weights with a direct formula works better than using the network's own output. That is a cheap step to try on any model trained on the Sharpe ratio. Depth matters too: networks with one hidden layer did poorly.
+
+Data and code: monthly US stock returns and 132 characteristics for 1963-2024 from the open `JKP dataset <https://jkpfactors.com/>`__, with a rolling 60-month training window. We did not find a code release for this paper.
+
+Key metrics, out-of-sample Sharpe ratios:
+
+- All stocks: 3.8 for a network with two hidden layers and about 100,000 parameters, against 3.7 for a benchmark built from 25,000 random features.
+- Largest ("mega") stocks: 1.6 with the learned features and direct weights, against 1.3 for the benchmark.
+- Large stocks: 1.9 against 1.6.
+
+The paper does not discuss trading costs. The much higher figure for all stocks includes small and micro-cap companies, which are expensive to trade, so the results for the largest stocks are the more realistic guide. These figures come from the June 2026 version, which differs substantially from the 2024 original.
+
+By Bryan Kelly, Boris Kuznetsov, Semyon Malamud, and Yuan Zhang.
+
+`Read the paper <https://arxiv.org/abs/2402.06635>`__
+
+Finance-Grounded Optimization For Algorithmic Trading
+-----------------------------------------------------
+
+The paper compares many training losses for trading models on the same data: squared error, profit, the :term:`Sharpe` ratio, several forms of :term:`maximum drawdown <Maximum Drawdown>`, and combinations with a turnover penalty.
+
+Our summary: it is a useful catalogue for anyone choosing a loss function. Two ideas stand out. The Sharpe ratio does not change when all positions are doubled, so a model trained on it can drift to extreme sizes. The authors multiply it by the forecast error to prevent that. They also suggest a turnover "band", which penalises trading only when it is above or below a target range.
+
+Data and code: daily data for 61 cryptocurrencies from Binance. The coins had to be listed by 2021 and still trading, which adds :term:`survivorship bias <Survivorship bias>`. The `dataset <https://www.kaggle.com/datasets/kkhubiev/cryptotrading>`__ and `loss functions <https://www.kaggle.com/code/kkhubiev/finance-grounded-loss-functions>`__ are on Kaggle.
+
+Key metrics, before trading costs:
+
+- Single strategies, mid-2024 to mid-2025: an LSTM trained on the logarithm of maximum drawdown has a Sharpe ratio of 1.76 and a 6.4% drawdown. The plain Sharpe loss gives 1.36 and squared error -0.46.
+- Linear regression had the highest Sharpe ratio in the main table, 2.10, but with very high turnover.
+- Combining 20 signals: 7.69 for the best loss, against 2.59 for equal weights.
+
+The authors say that Sharpe ratios above 7 come mostly from frequent trading without costs. The rankings are also unstable. Adding the turnover band to the logarithmic drawdown loss gives the best result when combining signals, but a Sharpe ratio of -0.45 as a single strategy. Treat the paper as a source of ideas to test, not as proof that one loss is best.
+
+By Kasymkhan Khubiyev, Mikhail Semenov, Irina Podlipnova, and Dinara Khubieva.
+
+`Read the paper <https://arxiv.org/abs/2509.04541>`__

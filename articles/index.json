@@ -4992,6 +4992,18 @@
     "short_description": "FinLLM-KG injects point-in-time SEC 10-K facts, as company profiles or top-k relevance-ranked triples, into a frozen causal LLM to score financial news sentiment without updating model weights. In a daily 35% long-short S&P 100 portfolio traded open-to-open over February 2015 to June 2021, top-k triples reach a Sharpe of 3.15 against 2.55 for the article-only FinDPO baseline. Results are reported at no transaction cost and with no out-of-sample split."
   },
   {
+    "title": "Finance-Grounded Optimization For Algorithmic Trading",
+    "authors": "Kasymkhan Khubiyev, Mikhail Semenov, Irina Podlipnova, Dinara Khubieva",
+    "publication_year": 2025,
+    "download_page": "https://arxiv.org/abs/2509.04541",
+    "source_file": "machine-learning.rst",
+    "included_in_index_at": "2026-12-22",
+    "filename": "finance-grounded-optimization-for-algorithmic-trading.pdf",
+    "downloaded_at": "2026-12-22",
+    "download_failure_reason": null,
+    "short_description": "Compares training losses based on the Sharpe ratio, profit, maximum drawdown and turnover on 61 cryptocurrencies. An LSTM trained on the logarithm of maximum drawdown has a Sharpe ratio of 1.76 against -0.46 for squared error, before trading costs."
+  },
+  {
     "title": "Financial Machine Learning Part 0: Bars",
     "authors": "Maks Ivanov",
     "publication_year": 2019,
@@ -5098,6 +5110,18 @@
     "downloaded_at": "2026-12-10",
     "download_failure_reason": null,
     "short_description": "Builds 187 intraday signals (174 microstructure characteristics such as order flow, depth imbalance, spreads and realized risk, plus 13 calendar variables) from TAQ data and predicts five-minute US stock returns for 2005-2025 with sixteen machine learning models estimated strictly out of sample. Nonlinear models dominate (gradient-boosted trees R2 1.12%), and a sign strategy that trades only when forecasts exceed the effective spread earns net Sharpe ratios up to 7.14 for a five-layer network. Profits track liquidity-provision compensation rather than informed trading and concentrate in small, illiquid stocks, while price impact and capacity are not modelled."
+  },
+  {
+    "title": "Large and Deep Factor Models",
+    "authors": "Bryan Kelly, Boris Kuznetsov, Semyon Malamud, Yuan Zhang",
+    "publication_year": 2024,
+    "download_page": "https://arxiv.org/abs/2402.06635",
+    "source_file": "machine-learning.rst",
+    "included_in_index_at": "2026-12-22",
+    "filename": "large-and-deep-factor-models.pdf",
+    "downloaded_at": "2026-12-22",
+    "download_failure_reason": null,
+    "short_description": "Shows that a deep network trained to maximise the Sharpe ratio is equivalent to a very large factor model. Reusing the network's learned features with directly calculated weights raises the out-of-sample Sharpe ratio to 1.6 on mega-cap and 1.9 on large US stocks, against 1.3 and 1.6 for a random-feature benchmark."
   },
   {
     "title": "Machine Learning vs. Economic Restrictions: Evidence from Stock Return Predictability",
@@ -7200,6 +7224,18 @@
     "short_description": null
   },
   {
+    "title": "Spatio-Temporal Momentum: Jointly Learning Time-Series and Cross-Sectional Strategies",
+    "authors": "Wee Ling Tan, Stephen Roberts, Stefan Zohren",
+    "publication_year": 2023,
+    "download_page": "https://arxiv.org/abs/2302.10175",
+    "source_file": "momentum.rst",
+    "included_in_index_at": "2026-12-22",
+    "filename": "spatio-temporal-momentum.pdf",
+    "downloaded_at": "2026-12-22",
+    "download_failure_reason": null,
+    "short_description": "Trains one network on the portfolio Sharpe ratio to combine time-series and cross-sectional momentum features of all assets. A single-layer model beats deeper ones, with a gross Sharpe of 2.61 on 46 US stocks and 2.07 on equity index futures, but it is sensitive to costs."
+  },
+  {
     "title": "Systematic Allocation in International Equity Regimes",
     "authors": "Cyril Dujava, Quantpedia",
     "publication_year": null,
@@ -7728,6 +7764,18 @@
     "short_description": "Extends Brandt-Santa-Clara-Valkanov parametric portfolios to a mean-variance investor with proportional transaction costs and uses a lasso screen plus bootstrap test on 51 US stock characteristics (1980-2014). Combining characteristics cancels rebalancing trades and cuts turnover by 72%, so transaction costs raise the number of jointly significant characteristics from about six to 15. Out of sample, a portfolio using all 51 characteristics roughly doubles the net Sharpe ratio of a size/value/momentum portfolio."
   },
   {
+    "title": "A Universal End-to-End Approach to Portfolio Optimization via Deep Learning",
+    "authors": "Chao Zhang, Zihao Zhang, Mihai Cucuringu, Stefan Zohren",
+    "publication_year": 2021,
+    "download_page": "https://arxiv.org/abs/2111.09170",
+    "source_file": "portfolio-construction.rst",
+    "included_in_index_at": "2026-12-22",
+    "filename": "a-universal-end-to-end-approach-to-portfolio-optimization-via-deep-learning.pdf",
+    "downloaded_at": "2026-12-22",
+    "download_failure_reason": null,
+    "short_description": "Trains networks to output portfolio weights directly for a chosen objective, with short selling, position limits, leverage and cardinality built into the output layers. On 735 US stocks over 2001-2021 the LSTM has a Sharpe ratio of 2.60 before costs and 1.69 at 2 basis points."
+  },
+  {
     "title": "Admissible Portfolio Optimization: Information Constraints, Conditional Efficient Frontiers and the Price of Causal Identification",
     "authors": "Alejandro Rodriguez Dominguez",
     "publication_year": 2026,
@@ -7896,6 +7944,42 @@
     "short_description": null
   },
   {
+    "title": "Cryptocurrency Portfolio Optimization by Neural Networks",
+    "authors": "Quoc Minh Nguyen, Dat Thanh Tran, Juho Kanniainen, Alexandros Iosifidis, Moncef Gabbouj",
+    "publication_year": 2023,
+    "download_page": "https://arxiv.org/abs/2310.01148",
+    "source_file": "portfolio-construction.rst",
+    "included_in_index_at": "2026-12-22",
+    "filename": "cryptocurrency-portfolio-optimization-by-neural-networks.pdf",
+    "downloaded_at": "2026-12-22",
+    "download_failure_reason": null,
+    "short_description": "Trains an LSTM on the Sharpe ratio to split capital between Binance's leveraged up and down Bitcoin tokens, with an extra loss term that keeps the portfolio near market neutral. After fees the improvement over the plain Sharpe loss is small and within the variation between runs."
+  },
+  {
+    "title": "Decision by Supervised Learning with Deep Ensembles: A Practical Framework for Robust Portfolio Optimization",
+    "authors": "Juhyeong Kim, Sungyoon Choi, Youngbin Lee, Yejin Kim, Yongmin Choi, Yongjae Lee",
+    "publication_year": 2025,
+    "download_page": "https://arxiv.org/abs/2503.13544",
+    "source_file": "portfolio-construction.rst",
+    "included_in_index_at": "2026-12-22",
+    "filename": "decision-by-supervised-learning-with-deep-ensembles.pdf",
+    "downloaded_at": "2026-12-22",
+    "download_failure_reason": null,
+    "short_description": "Calculates the best past portfolios with hindsight, trains networks to imitate them with a cross-entropy loss and averages 100 models. It does well on fixed stock lists after 0.4% trading costs, but trails a sparse Sharpe optimiser when index membership is updated monthly."
+  },
+  {
+    "title": "Decision-focused Sparse Tangent Portfolio Optimization",
+    "authors": "Haeun Jeon, Seunghoon Choi, Hyunglip Bae, Yongjae Lee, Woo Chang Kim",
+    "publication_year": 2026,
+    "download_page": "https://arxiv.org/abs/2607.00581",
+    "source_file": "portfolio-construction.rst",
+    "included_in_index_at": "2026-12-22",
+    "filename": "decision-focused-sparse-tangent-portfolio-optimization.pdf",
+    "downloaded_at": "2026-12-22",
+    "download_failure_reason": null,
+    "short_description": "Trains a return forecast through the choice of a limited number of stocks and their weights, so that the model learns to maximise the Sharpe ratio of a small portfolio. It leads clearly in Korea and Japan, but in Korea its maximum drawdown exceeds 92%."
+  },
+  {
     "title": "Deep Learning for Portfolio Optimization",
     "authors": "Zihao Zhang, Stefan Zohren, Stephen Roberts",
     "publication_year": 2020,
@@ -7906,6 +7990,42 @@
     "downloaded_at": "2026-12-05",
     "download_failure_reason": null,
     "short_description": "A single-layer LSTM maps the past 50 days of prices and returns for VTI, AGG, DBC and VIX to long-only softmax weights and is trained by gradient ascent directly on portfolio Sharpe ratio, with no return forecasts. Over 2011 to April 2020 with 10% volatility targeting it reports a Sharpe ratio of 1.96 at 1 bp costs against 1.58 for the best fixed mix, but the edge falls to 1.40 against 1.30 at 10 bp because the model rebalances daily."
+  },
+  {
+    "title": "Discrete-Time Portfolio Optimization under Maximum Drawdown Constraint with Partial Information and Deep Learning Resolution",
+    "authors": "Carmine de Franco, Johann Nicolle, Huyên Pham",
+    "publication_year": 2020,
+    "download_page": "https://arxiv.org/abs/2010.15779",
+    "source_file": "portfolio-construction.rst",
+    "included_in_index_at": "2026-12-22",
+    "filename": "discrete-time-portfolio-optimization-under-maximum-drawdown-constraint.pdf",
+    "downloaded_at": "2026-12-22",
+    "download_failure_reason": null,
+    "short_description": "Finds the best portfolio under a hard maximum drawdown limit when expected returns are unknown and must be learned along the way, solved with neural networks. In simulation, updating beliefs lifts the average return from 6.4% to 9.3% and cuts the average drawdown from 6.5% to 1.5%."
+  },
+  {
+    "title": "Distributionally Robust End-to-End Portfolio Construction",
+    "authors": "Giorgio Costa, Garud N. Iyengar",
+    "publication_year": 2022,
+    "download_page": "https://arxiv.org/abs/2206.05134",
+    "source_file": "portfolio-construction.rst",
+    "included_in_index_at": "2026-12-22",
+    "filename": "distributionally-robust-end-to-end-portfolio-construction.pdf",
+    "downloaded_at": "2026-12-22",
+    "download_failure_reason": null,
+    "short_description": "Combines a return forecast and a robust portfolio optimiser in one trainable system, which learns both risk aversion and how much to distrust its own forecast errors. On 20 US stocks it has an out-of-sample Sharpe ratio of 1.30, against 0.88 for forecasting then optimising and 1.05 for equal weights."
+  },
+  {
+    "title": "Drawdown Measure in Portfolio Optimization",
+    "authors": "Alexei Chekhlov, Stanislav Uryasev, Michael Zabarankin",
+    "publication_year": 2005,
+    "download_page": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=544742",
+    "source_file": "portfolio-construction.rst",
+    "included_in_index_at": "2026-12-22",
+    "filename": "drawdown-measure-in-portfolio-optimization.pdf",
+    "downloaded_at": "2026-12-22",
+    "download_failure_reason": null,
+    "short_description": "Defines conditional drawdown, the average of the worst share of drawdowns, with average and maximum drawdown as its two extremes, and shows how to optimise portfolios with it. In a 32-market futures example, using one historical path overstated the best risk-adjusted return, with resampled results 20-30% lower."
   },
   {
     "title": "Dynamic Black-Litterman",
@@ -7966,6 +8086,18 @@
     "downloaded_at": "2026-12-05",
     "download_failure_reason": null,
     "short_description": "A neural network learns per-asset risk budgets from recent returns and volatilities, and a differentiable convex risk-budgeting layer (CvxpyLayers) turns them into long-only weights trained to maximise the Sharpe ratio. On seven ETFs out of sample (2017 to mid-2021) it reaches a Sharpe ratio of 1.16 against 0.79 for nominal risk parity and 0.83 for equal weight, and 1.24 with stochastic gates that drop poorly performing assets. No transaction costs are modelled."
+  },
+  {
+    "title": "Financially Guided Deep Portfolio Optimization",
+    "authors": "Rahul Fernandes, Travis Desell",
+    "publication_year": 2026,
+    "download_page": "https://arxiv.org/abs/2605.28853",
+    "source_file": "portfolio-construction.rst",
+    "included_in_index_at": "2026-12-22",
+    "filename": "financially-guided-deep-portfolio-optimization.pdf",
+    "downloaded_at": "2026-12-22",
+    "download_failure_reason": null,
+    "short_description": "Trains portfolio networks on combinations of the Sharpe ratio, Omega ratio, conditional value at risk and risk parity, with bid-ask costs and quarterly rebalancing. On 50 US stocks in 2022-2023 the best model returns 7.9% with a Sharpe ratio of 0.29, against -4.5% and -0.02 for the S&P 500."
   },
   {
     "title": "Fixing Position Sizing by Accounting for Inter-Asset Correlations",
@@ -8182,6 +8314,30 @@
     "downloaded_at": "2026-11-05",
     "download_failure_reason": null,
     "short_description": "Backtests risk-based and Markowitz portfolios on 59 liquid US ETFs over 2005-2025 with monthly trading, a 5 basis point spread, no shorting or leverage and an 8% volatility target. Equal-weight SPY/AGG/GLD reaches a Sharpe ratio of 0.68, SPY/TLT/GLD/IBIT under maximum diversification 0.90 and a momentum Markowitz portfolio 0.78, against 0.52 for the 60/40. Assets are selected on the same window used for reporting, so these results are in-sample with respect to selection, while ridge return forecasts have negative out-of-sample R-squared at every regularization level."
+  },
+  {
+    "title": "Smart \"Predict, then Optimize\"",
+    "authors": "Adam N. Elmachtoub, Paul Grigas",
+    "publication_year": 2017,
+    "download_page": "https://arxiv.org/abs/1710.08005",
+    "source_file": "portfolio-construction.rst",
+    "included_in_index_at": "2026-12-22",
+    "filename": "smart-predict-then-optimize.pdf",
+    "downloaded_at": "2026-12-22",
+    "download_failure_reason": null,
+    "short_description": "Introduces the SPO loss, which scores a forecast by the cost of the decision it leads to, and SPO+, a convex version that can be trained in practice. In synthetic shortest path and portfolio tests SPO+ helps most when the forecasting model is misspecified."
+  },
+  {
+    "title": "Smart Predict-then-Optimize Paradigm for Portfolio Optimization in Real Markets",
+    "authors": "Yi Wang, Takashi Hasuike",
+    "publication_year": 2026,
+    "download_page": "https://arxiv.org/abs/2601.04062",
+    "source_file": "portfolio-construction.rst",
+    "included_in_index_at": "2026-12-22",
+    "filename": "smart-predict-then-optimize-paradigm-for-portfolio-optimization-in-real-markets.pdf",
+    "downloaded_at": "2026-12-22",
+    "download_failure_reason": null,
+    "short_description": "Applies the SPO+ decision loss to monthly rebalanced US ETF portfolios with a 0.5% trading fee. Over 2016-2024 the plain version has a Sharpe ratio of 0.79 against 0.66 for forecasting then optimising, while versions with fees or robustness did much better in 2020 and worse in the 2024 rally."
   },
   {
     "title": "Strategic Drag: Accepting Lower Returns for Better Risk-Adjusted Performance",
@@ -8472,6 +8628,18 @@
     "short_description": "Trains PPO, TD3 and SAC crypto trading agents on five-minute data for 10 coins, tunes hyperparameters with combinatorial cross-validation, and rejects agents whose estimated probability of backtest overfitting is 10% or more. Over a 58-day test period in May-June 2022 with two crashes, every agent loses money, but the selected PPO agent loses least (-34.96%) against -50.78% for the S&P Broad Digital Market Index and -47.78% for equal weight."
   },
   {
+    "title": "Deep Reinforcement Learning for Trading",
+    "authors": "Zihao Zhang, Stefan Zohren, Stephen Roberts",
+    "publication_year": 2019,
+    "download_page": "https://arxiv.org/abs/1911.10107",
+    "source_file": "reinforcement-learning.rst",
+    "included_in_index_at": "2026-12-22",
+    "filename": "deep-reinforcement-learning-for-trading.pdf",
+    "downloaded_at": "2026-12-22",
+    "download_failure_reason": null,
+    "short_description": "Applies deep Q-learning, policy gradients and actor-critic methods to 50 liquid futures with a volatility-scaled reward. Over 2011-2019 the Q-learning agent has a net Sharpe ratio of 1.29 on the full portfolio, against 0.44 for a simple 12-month trend rule."
+  },
+  {
     "title": "Deep Reinforcement Learning that Matters",
     "authors": "Peter Henderson, Riashat Islam, Philip Bachman, Joelle Pineau, Doina Precup, David Meger",
     "publication_year": 2018,
@@ -8580,6 +8748,18 @@
     "short_description": "Compares A2C, PPO, DDPG, TD3 and SAC agents trading five large Indian stocks from June 2023 to June 2024 with no sentiment, FinBERT sentiment in the state, and sentiment in both state and reward. DDPG with sentiment in state and reward reports the top annual return of 0.70 and Sharpe ratio of 2.75, against 0.31 and 2.09 without sentiment, while the added reward term has no position component and the A2C and PPO table values conflict with the paper's own figures."
   },
   {
+    "title": "Integrating Survival Into Reward Functions for Reinforcement Learning in Financial Trading",
+    "authors": "Reza Roshanpour, Mohammadreza Parsanejad, Mir Saman Pishvaee",
+    "publication_year": 2026,
+    "download_page": "https://link.springer.com/article/10.1007/s44163-026-01643-z",
+    "source_file": "reinforcement-learning.rst",
+    "included_in_index_at": "2026-12-22",
+    "filename": "integrating-survival-into-reward-functions-for-reinforcement-learning-in-financial-trading.pdf",
+    "downloaded_at": "2026-12-22",
+    "download_failure_reason": null,
+    "short_description": "Proposes GRTSS, a performance measure that divides the Sortino ratio by one plus maximum drawdown, and a smooth version usable as a reinforcement learning reward. A PPO agent trained on it gains 83% on a synthetic price path with crashes, but there is no comparison with agents trained on other rewards."
+  },
+  {
     "title": "Language Models Trained to Forecast Can Generate Alpha",
     "authors": "Jeffrey Liu, Samantha Marks, Michael Boyko, Kanak Garg, Alexander Lebedev, Richard Pham, Antony Ramirez, Brett Caughran, Tianhang Zhu, Robert Yang",
     "publication_year": 2026,
@@ -8590,6 +8770,18 @@
     "downloaded_at": "2026-12-15",
     "download_failure_reason": null,
     "short_description": "Trains the open-weight LLM GLM 5.3 Flash with reinforcement learning to forecast company catalysts, then backtests it in a multi-agent system building factor-neutral portfolios of 320 US stocks. Net excess return over two overlapping 13-week windows in 2026 rose from -1 to +108 basis points (annualised information ratio 0.09 to 1.59), with all of the profit coming from contrarian positions."
+  },
+  {
+    "title": "Learning to Trade via Direct Reinforcement",
+    "authors": "John Moody, Matthew Saffell",
+    "publication_year": 2001,
+    "download_page": "https://doi.org/10.1109/72.935097",
+    "source_file": "reinforcement-learning.rst",
+    "included_in_index_at": "2026-12-22",
+    "filename": "learning-to-trade-via-direct-reinforcement.pdf",
+    "downloaded_at": "2026-12-22",
+    "download_failure_reason": null,
+    "short_description": "Trains trading systems directly on risk-adjusted return after costs with recurrent reinforcement learning, without a forecasting model or value function. On S&P 500 and Treasury bill allocation over 1970-1994 it reaches a Sharpe ratio of 0.83, against 0.63 for Q-learning and 0.34 for buy and hold."
   },
   {
     "title": "Market Making via Reinforcement Learning",
@@ -8638,6 +8830,18 @@
     "downloaded_at": "2026-09-01",
     "download_failure_reason": null,
     "short_description": "ACM ICAIF 2025 paper using a hierarchical multi-agent RL framework (adversary, self-interested, zero-sum and hybrid market makers trained with PPO) to test whether competing RL market makers learn to collude. They find no collusion — herding ratio 0.000 across all heterogeneous pairings — attributing this to the exogenous price process, unlike retail-pricing settings where agents do form cartels. The zero-sum agent dominates by quoting tighter (83.6% market share) which narrows spreads but lowers combined PnL."
+  },
+  {
+    "title": "Performance Functions and Reinforcement Learning for Trading Systems and Portfolios",
+    "authors": "John Moody, Lizhong Wu, Yuansong Liao, Matthew Saffell",
+    "publication_year": 1998,
+    "download_page": "https://doi.org/10.1002/(SICI)1099-131X(1998090)17:5/6%3C441::AID-FOR707%3E3.0.CO;2-%23",
+    "source_file": "reinforcement-learning.rst",
+    "included_in_index_at": "2026-12-22",
+    "filename": null,
+    "downloaded_at": null,
+    "download_failure_reason": "publisher_paywall",
+    "short_description": "Early paper that trains trading systems directly on trading performance with recurrent reinforcement learning and introduces the differential Sharpe ratio for online learning. The authors report more consistent results than when maximising profit, and that both beat a system trained to minimise forecast error."
   },
   {
     "title": "Portfolio Choices with Orthogonal Bandit Learning",
@@ -8880,6 +9084,30 @@
     "short_description": "Uses the joint elicitability of VaR and ES to build GAS-style dynamic models for both, estimated by minimising the zero-homogeneous FZ0 loss, with asymptotic theory and simulations. On daily S&P 500, DJIA, NIKKEI and FTSE returns from 2000 to 2016, the one-factor GAS and hybrid models have the lowest out-of-sample loss at alpha = 5% and rolling windows are clearly worst. The best dynamic models are rarely significantly different, and FZ-estimated GARCH ranks best at alpha of 1% and 2.5%."
   },
   {
+    "title": "Entropic Value-at-Risk: A New Coherent Risk Measure",
+    "authors": "Amir Ahmadi-Javid",
+    "publication_year": 2012,
+    "download_page": "https://doi.org/10.1007/s10957-011-9968-2",
+    "source_file": "risk-management.rst",
+    "included_in_index_at": "2026-12-22",
+    "filename": null,
+    "downloaded_at": null,
+    "download_failure_reason": "publisher_paywall",
+    "short_description": "Introduces entropic value at risk (EVaR), the tightest upper bound on value at risk and conditional value at risk that follows from the Chernoff inequality. It can be computed efficiently in some cases where conditional value at risk cannot."
+  },
+  {
+    "title": "Estimating the Universal Maximum Drawdown Function Using Deep Learning",
+    "authors": "Julia Xu",
+    "publication_year": 2025,
+    "download_page": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5659950",
+    "source_file": "risk-management.rst",
+    "included_in_index_at": "2026-12-22",
+    "filename": "estimating-the-universal-maximum-drawdown-function-using-deep-learning.pdf",
+    "downloaded_at": "2026-12-22",
+    "download_failure_reason": null,
+    "short_description": "Trains a small neural network to estimate expected maximum drawdown from statistics such as volatility, drift and time horizon. It matches the known formula for Brownian motion and has a similar error on Russell 3000 stocks in and out of sample."
+  },
+  {
     "title": "Expected shortfall estimation and capital coverage under overlapping scenarios",
     "authors": "Martin Aichele, Igor Cialenco, Damian Jelito, Marcin Pitera",
     "publication_year": 2026,
@@ -8988,6 +9216,18 @@
     "short_description": "Derives the optimal Kelly bet fraction when the edge is estimated rather than known, by integrating over the posterior of the edge. The result is systematically smaller than naive Kelly — the less data, the more you shrink — turning ad-hoc fractional Kelly into principled posterior-driven sizing. The Bayesian-Kelly reference for position sizing under uncertainty."
   },
   {
+    "title": "Optimization of Conditional Value-at-Risk",
+    "authors": "R. Tyrrell Rockafellar, Stanislav Uryasev",
+    "publication_year": 2000,
+    "download_page": "https://doi.org/10.21314/JOR.2000.038",
+    "source_file": "risk-management.rst",
+    "included_in_index_at": "2026-12-22",
+    "filename": "optimization-of-conditional-value-at-risk.pdf",
+    "downloaded_at": "2026-12-22",
+    "download_failure_reason": null,
+    "short_description": "Shows that a portfolio can be optimised for conditional value at risk, the average loss in the worst cases, by minimising a simple convex function, which becomes a linear program when scenarios are used. Value at risk is obtained at the same time."
+  },
+  {
     "title": "Portfolio Choice and the Bayesian Kelly Criterion",
     "authors": null,
     "publication_year": null,
@@ -9022,6 +9262,18 @@
     "downloaded_at": null,
     "download_failure_reason": "ssrn_paywall",
     "short_description": null
+  },
+  {
+    "title": "Sustainable Investing and the Cross-Section of Returns and Maximum Drawdown",
+    "authors": "Lisa R. Goldberg, Saad Mouti",
+    "publication_year": 2019,
+    "download_page": "https://arxiv.org/abs/1905.05237",
+    "source_file": "risk-management.rst",
+    "included_in_index_at": "2026-12-22",
+    "filename": "sustainable-investing-and-the-cross-section-of-returns-and-maximum-drawdown.pdf",
+    "downloaded_at": "2026-12-22",
+    "download_failure_reason": null,
+    "short_description": "Predicts next-year returns and maximum drawdowns of US stocks from 119 company characteristics with nine models. Drawdown rankings are far more predictable than returns, and the tenth of stocks with the lowest predicted drawdown had a Sharpe ratio of 0.68 against 0.27 for the highest."
   },
   {
     "title": "The Excess Return Stayed at Home, the Defence Travelled Better",
