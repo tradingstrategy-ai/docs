@@ -697,3 +697,44 @@ Mentioned by `Petr Podhajský (@financnik) <https://x.com/financnik>`__ in `this
 By Petr Podhajský (Finančník.cz).
 
 `Read the article <https://www.financnik.cz/clanky/zakulisni-orientace/intradenni-breakout/>`__.
+
+Systematic Futures: 2026 Paper-Trading Run
+------------------------------------------
+
+Lucas Joly publishes the daily results of a diversified :term:`futures <Futures>` portfolio built for an MSc thesis at INSEEC. It is a paper portfolio, not real money: 63 markets, a $100 million starting balance, orders decided at the close and filled at the next open. The strategy code, every trade and the daily profit and loss are public, so the record can be checked line by line.
+
+Our summary: the value here is the public record after publication, more than the strategy itself. The portfolio splits its forecast equally between four signals with long histories in the literature:
+
+- **Trend**: half :term:`moving average` crossovers at three speeds (16/64, 32/128 and 64/256 days), half a ranking of markets by 256-day return.
+- **Carry**: the roll yield between the front and next contract.
+- **Skew**: favours markets whose past-year returns are negatively skewed, meaning prone to sudden falls.
+- **Volatility of volatility**: how unstable a market's volatility is, with the direction set by the 64-day price trend.
+
+Positions are sized to a 20% annual volatility target and cut when volatility or drawdown rises. In practice the portfolio runs at about half that risk.
+
+Key metrics:
+
+- **Backtest, 1990 to 2026**: :term:`Sharpe` ratio 0.97, or 0.78 after the author's correction for 118 tested variants. Annual return 15.5%, :term:`maximum drawdown <Maximum Drawdown>` 21.6%.
+- **2026 paper trading, to 21 December**: +22.3% including about 4 points of interest on cash, Sharpe ratio 1.78, maximum drawdown -5.6%. The S&P 500 returned +7.8% over the same period on the site's figures.
+- **Where the money came from**: oil and gas, and currencies, made about half of the gross profit. Agricultural markets lost the most.
+
+Does the edge fade once the rules are public? It is too early to say. The repository opened on 30 August 2026, so the results before that date were published after the fact. From the site's daily data, we calculate +8.7% from 2 January to 28 August and +12.5% from then to 21 December. The signal and portfolio code has not changed since the day the repository opened. That shows no decay so far, but 81 trading days prove little either way.
+
+Our caveats:
+
+- "Zero fitted parameters" is generous. The volatility-of-volatility direction rule was removed, then restored after tests showed how much it helped, and its 64-day window was the best of those tested.
+- The README reports a weaker result for January to May 2026, with a -4.3% drawdown over "145 trading days". The site shows 102 sessions and a -1.9% drawdown for the same dates. We found no explanation for the difference.
+- Trading costs are a fixed estimate per contract and ignore market impact.
+
+Code: the `GitHub repository <https://github.com/Lucas-Joly-GH/trends-research>`__ (Python and C++, MIT licence) has the strategy, 45 separately tested signals and the thesis in English. The price data is proprietary and not included, so the backtest cannot be rerun as is.
+
+Mentioned by `Pavel Kycek (@PKycek) <https://x.com/PKycek>`__ of Robuxio in `this discussion <https://x.com/PKycek/status/2135719068602708264>`__, who explains why some published strategies last longer than others. Pavel describes the portfolio as trend, carry and skew, leaving out the fourth signal, and separates two kinds of return:
+
+- **Risk premia**. Carry and skew pay for taking crash risk, and trend comes from people underreacting and then herding. These "survive longer, and they decline more slowly. But they still decline."
+- **Market inefficiencies**, such as :term:`statistical arbitrage <Statistical arbitrage>` and very short-term trading. Publishing hurts these much more, and they are often used up before they are shared.
+
+Pavel cites `McLean and Pontiff (2016) <https://doi.org/10.1111/jofi.12365>`__, who found that returns of published stock anomalies drop about 58% after publication, and guesses that AI will widen the gap: it finds inefficiencies faster, "but it can't make anyone want to hold crash risk." The post replies to `Peter of Cracking Markets (@SystematicPeter) <https://x.com/SystematicPeter/status/2135398466306367621>`__, who shared the results to see what happens to an equity curve once all the rules are on GitHub.
+
+By Lucas Joly.
+
+`Read more <https://lucas-joly-gh.github.io/trends-research/index.html>`__.

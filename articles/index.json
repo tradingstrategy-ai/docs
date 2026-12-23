@@ -13080,6 +13080,18 @@
     "short_description": null
   },
   {
+    "title": "Systematic Futures: 2026 Paper-Trading Run",
+    "authors": "Lucas Joly",
+    "publication_year": 2026,
+    "download_page": "https://lucas-joly-gh.github.io/trends-research/index.html",
+    "source_file": "trend-following.rst",
+    "included_in_index_at": "2026-12-23",
+    "filename": "systematic-futures-2026-paper-trading-run.pdf",
+    "downloaded_at": "2026-12-23",
+    "download_failure_reason": null,
+    "short_description": "Public paper-trading record of an MSc thesis futures portfolio across 63 markets, combining trend, carry, skew and volatility-of-volatility signals with equal weights. The backtest Sharpe ratio is 0.97 (0.78 after multiple-testing correction), and the 2026 run is up 22.3% to 21 December with a 5.6% maximum drawdown. The rules went public on 30 August 2026, which makes it a live test of whether a strategy built on known risk premia decays after publication."
+  },
+  {
     "title": "Systematic Trend-Following with Adaptive Portfolio Construction: Enhancing Risk-Adjusted Alpha in Cryptocurrency Markets",
     "authors": "Duc Bui, Thanh Nguyen",
     "publication_year": 2026,
