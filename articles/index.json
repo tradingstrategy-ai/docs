@@ -1788,6 +1788,18 @@
     "short_description": null
   },
   {
+    "title": "The Statistics of Sharpe Ratios",
+    "authors": "Andrew W. Lo",
+    "publication_year": 2002,
+    "download_page": "https://doi.org/10.2469/faj.v58.n4.2453",
+    "source_file": "backtesting.rst",
+    "included_in_index_at": "2026-12-24",
+    "filename": "the-statistics-of-sharpe-ratios.pdf",
+    "downloaded_at": "2026-12-24",
+    "download_failure_reason": null,
+    "short_description": "Derives standard errors for Sharpe ratio estimates under IID and more general returns, and the correct way to annualise monthly Sharpe ratios. Autocorrelated returns can overstate a hedge fund's annual Sharpe ratio by as much as 65%."
+  },
+  {
     "title": "Vs Random Benchmarking: Detecting Lucky Backtests",
     "authors": null,
     "publication_year": null,
@@ -3852,6 +3864,18 @@
     "short_description": null
   },
   {
+    "title": "Is There a Replication Crisis in Finance?",
+    "authors": "Theis Ingerslev Jensen, Bryan Kelly, Lasse Heje Pedersen",
+    "publication_year": 2023,
+    "download_page": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3774514",
+    "source_file": "equity-factors.rst",
+    "included_in_index_at": "2026-12-24",
+    "filename": "is-there-a-replication-crisis-in-finance.pdf",
+    "downloaded_at": "2026-12-24",
+    "download_failure_reason": null,
+    "short_description": "Uses a Bayesian model on 153 factors in 93 countries and finds that 82.4% replicate, against 35% in Hou, Xue and Zhang, mainly by testing CAPM alphas instead of raw returns. The factors group into 13 themes, and the data and code are public."
+  },
+  {
     "title": "Magnificent, but Not Extraordinary: Market Concentration in the US and Beyond",
     "authors": null,
     "publication_year": null,
@@ -3910,6 +3934,18 @@
     "downloaded_at": null,
     "download_failure_reason": "ssrn_paywall",
     "short_description": null
+  },
+  {
+    "title": "Replicating Anomalies",
+    "authors": "Kewei Hou, Chen Xue, Lu Zhang",
+    "publication_year": 2020,
+    "download_page": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2961979",
+    "source_file": "equity-factors.rst",
+    "included_in_index_at": "2026-12-24",
+    "filename": "replicating-anomalies.pdf",
+    "downloaded_at": "2026-12-24",
+    "download_failure_reason": null,
+    "short_description": "Rebuilds 447 published anomalies with NYSE breakpoints and value-weighted returns to limit the influence of microcaps, and finds 64% are not significant at the 5% level and 85% fail a t-statistic cutoff of 3. The saved PDF is the 2017 working paper."
   },
   {
     "title": "Shrinking the Cross-Section",
@@ -6972,6 +7008,18 @@
     "short_description": null
   },
   {
+    "title": "Hedging Demand and Market Intraday Momentum",
+    "authors": "Guido Baltussen, Zhi Da, Sten Lammers, Martin Martens",
+    "publication_year": 2021,
+    "download_page": "https://doi.org/10.1016/j.jfineco.2021.04.029",
+    "source_file": "momentum.rst",
+    "included_in_index_at": "2026-12-24",
+    "filename": "hedging-demand-and-market-intraday-momentum.pdf",
+    "downloaded_at": "2026-12-24",
+    "download_failure_reason": null,
+    "short_description": "Shows that the return from the previous close until 30 minutes before the close predicts the last half-hour return across more than 60 equity, bond, commodity and currency futures over 1974-2020, with strategy Sharpe ratios of 0.87-1.73 before costs. Links the effect to gamma hedging by option market makers and leveraged ETFs, supported by a reversal over the following days."
+  },
+  {
     "title": "Is Momentum Really Momentum?",
     "authors": null,
     "publication_year": null,
@@ -8220,6 +8268,18 @@
     "short_description": "Fits linear return-prediction coefficients to minimise the realised mean-variance cost of the resulting portfolios rather than forecast error, with closed-form solutions for unconstrained and equality-constrained cases and a differentiable-QP neural network for inequality constraints. On 24 commodity futures with trend and carry signals (2000-2020, gross of costs), the integrated approach roughly halves out-of-sample mean-variance cost and about doubles the Sharpe ratio versus OLS predict-then-optimise."
   },
   {
+    "title": "Leverage Aversion and Risk Parity",
+    "authors": "Clifford S. Asness, Andrea Frazzini, Lasse H. Pedersen",
+    "publication_year": 2012,
+    "download_page": "https://www.aqr.com/Insights/Research/Journal-Article/Leverage-Aversion-and-Risk-Parity",
+    "source_file": "portfolio-construction.rst",
+    "included_in_index_at": "2026-12-24",
+    "filename": "leverage-aversion-and-risk-parity.pdf",
+    "downloaded_at": "2026-12-24",
+    "download_failure_reason": null,
+    "short_description": "Argues that leverage-averse investors overpay for risky assets, so safer assets earn higher risk-adjusted returns and levered risk parity benefits. US stocks and bonds over 1926-2010 give risk parity a Sharpe ratio of 0.53 against 0.40 for 60/40 and 0.25 for the market portfolio, before financing costs."
+  },
+  {
     "title": "Machine Learning and the Implementable Efficient Frontier",
     "authors": "Theis Ingerslev Jensen, Bryan Kelly, Semyon Malamud, Lasse Heje Pedersen",
     "publication_year": 2026,
@@ -8302,6 +8362,18 @@
     "downloaded_at": "2026-02-19",
     "download_failure_reason": null,
     "short_description": null
+  },
+  {
+    "title": "Portfolio Constraints and the Fundamental Law of Active Management",
+    "authors": "Roger Clarke, Harindra de Silva, Steven Thorley",
+    "publication_year": 2002,
+    "download_page": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=290916",
+    "source_file": "portfolio-construction.rst",
+    "included_in_index_at": "2026-12-24",
+    "filename": "portfolio-constraints-and-the-fundamental-law-of-active-management.pdf",
+    "downloaded_at": "2026-12-24",
+    "download_failure_reason": null,
+    "short_description": "Extends Grinold's fundamental law with a transfer coefficient that measures how much of a forecast survives portfolio constraints, typically 0.3 to 0.8 in practice. In S&P 500 examples at 5% active risk, a long-only constraint cuts the information ratio from 1.47 to 0.87. The saved PDF is the 2001 pre-publication version."
   },
   {
     "title": "Portfolio Selection",
@@ -8470,6 +8542,18 @@
     "downloaded_at": "2026-12-02",
     "download_failure_reason": null,
     "short_description": "Summarises Giuseppe Paleologo's views on factor models, hedging, position sizing and scaling at multi-manager hedge funds, with lessons on separating alpha from factor exposure."
+  },
+  {
+    "title": "Toward Maximum Diversification",
+    "authors": "Yves Choueifaty, Yves Coignard",
+    "publication_year": 2008,
+    "download_page": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4063676",
+    "source_file": "portfolio-construction.rst",
+    "included_in_index_at": "2026-12-24",
+    "filename": "toward-maximum-diversification.pdf",
+    "downloaded_at": "2026-12-24",
+    "download_failure_reason": null,
+    "short_description": "Introduces the diversification ratio and the Most Diversified Portfolio that maximises it without return forecasts. Over 1992-2008 it had a Sharpe ratio of 0.96 in Eurozone equities against 0.37 for the index, and 0.66 against 0.39 in the US, though it lagged the S&P 500 in 1992-2000."
   },
   {
     "title": "Trading Volume Alpha",
@@ -13584,6 +13668,18 @@
     "short_description": null
   },
   {
+    "title": "Delta-Hedged Gains and the Negative Market Volatility Risk Premium",
+    "authors": "Gurdip Bakshi, Nikunj Kapadia",
+    "publication_year": 2003,
+    "download_page": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=267106",
+    "source_file": "volatility.rst",
+    "included_in_index_at": "2026-12-24",
+    "filename": "delta-hedged-gains-and-the-negative-market-volatility-risk-premium.pdf",
+    "downloaded_at": "2026-12-24",
+    "download_failure_reason": null,
+    "short_description": "Shows that the sign of average delta-hedged option gains reveals the sign of the volatility risk premium. Buying and delta-hedging S&P 500 options over 1988-1995 loses money, about 8% of option value for at-the-money calls, which supports a negative premium. The saved PDF is the 2001 working paper."
+  },
+  {
     "title": "Detecting Structural Evolution of Implied Volatility Surface Using Gradient-Based Features",
     "authors": "Shakhin Dzhafarov",
     "publication_year": 2025,
@@ -13642,6 +13738,18 @@
     "downloaded_at": null,
     "download_failure_reason": "paywall",
     "short_description": "Summarises an interview with options trader Euan Sinclair on volatility trading, applying traditional strategies to crypto, Kelly-based sizing and stress-focused risk management."
+  },
+  {
+    "title": "Expected Stock Returns and Variance Risk Premia",
+    "authors": "Tim Bollerslev, George Tauchen, Hao Zhou",
+    "publication_year": 2009,
+    "download_page": "https://doi.org/10.17016/feds.2007.11",
+    "source_file": "volatility.rst",
+    "included_in_index_at": "2026-12-24",
+    "filename": "expected-stock-returns-and-variance-risk-premia.pdf",
+    "downloaded_at": "2026-12-24",
+    "download_failure_reason": null,
+    "short_description": "Finds that the gap between model-free implied and realised variance explains more than 15% of quarterly US stock market returns in-sample over 1990-2005, and 26% when combined with the P/E ratio. The saved PDF is the 2007 Federal Reserve working paper by Bollerslev and Zhou."
   },
   {
     "title": "Faster Volatility Estimators and the Gross-versus-Net Trap",
@@ -13860,6 +13968,18 @@
     "short_description": "Barroso, Maio and Wang rebuild the nine volatility-managed equity factors of Moreira and Muir (2017) on a unified 1967-2024 sample with Bonferroni correction and a no-leverage constraint, and find only momentum, ROE and betting-against-beta retain robustly significant alphas. Every mean-variance-efficient factor portfolio still benefits, including the Fama-French five-factor MVE portfolio (1.23% annualized alpha, t = 3.49) whose constituents mostly do not. Replacing conditional factor correlations with zero or unconditional correlations collapses that alpha to 0.60% (t = 1.72), showing volatility management works on multi-factor books mainly by cutting exposure when factors become more correlated, not when they become more volatile."
   },
   {
+    "title": "On the Performance of Volatility-Managed Portfolios",
+    "authors": "Scott Cederburg, Michael S. O'Doherty, Feifei Wang, Xuemin (Sterling) Yan",
+    "publication_year": 2020,
+    "download_page": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3357038",
+    "source_file": "volatility.rst",
+    "included_in_index_at": "2026-12-24",
+    "filename": "on-the-performance-of-volatility-managed-portfolios.pdf",
+    "downloaded_at": "2026-12-24",
+    "download_failure_reason": null,
+    "short_description": "Tests volatility management on 103 equity strategies and finds it raises the Sharpe ratio in 53 and lowers it in 50. In-sample alphas do not carry over to real time, where combining managed and original versions gives a lower certainty equivalent return in 72 of 103 cases. The saved PDF is the 2019 working paper."
+  },
+  {
     "title": "On the Persistence of Market Sentiment: A Multifractal Fluctuation Analysis",
     "authors": "Schadner",
     "publication_year": 2021,
@@ -13930,6 +14050,18 @@
     "downloaded_at": "2026-04-14",
     "download_failure_reason": null,
     "short_description": null
+  },
+  {
+    "title": "The Impact of Volatility Targeting",
+    "authors": "Campbell R. Harvey, Edward Hoyle, Russell Korgaonkar, Sandy Rattray, Matthew Sargaison, Otto Van Hemert",
+    "publication_year": 2018,
+    "download_page": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3175538",
+    "source_file": "volatility.rst",
+    "included_in_index_at": "2026-12-24",
+    "filename": "the-impact-of-volatility-targeting.pdf",
+    "downloaded_at": "2026-12-24",
+    "download_failure_reason": null,
+    "short_description": "Tests volatility targeting on more than 60 assets with daily data from 1926. It improves Sharpe ratios only for equities and credit, from 0.40 to about 0.5 for US equities, but makes extreme returns less likely across all asset classes and lowers maximum drawdowns for equity, balanced and risk parity portfolios."
   },
   {
     "title": "The Price of Correlation Risk: Evidence from Equity Options",

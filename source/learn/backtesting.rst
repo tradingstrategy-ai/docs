@@ -445,3 +445,25 @@ Key metrics: factor discoveries rose from about one a year in 1980-1991 to about
 By Campbell R. Harvey (Duke University and NBER), Yan Liu (Texas A&M University) and Heqing Zhu (University of Oklahoma).
 
 `Read the paper <https://doi.org/10.1093/rfs/hhv059>`__
+
+The Statistics of Sharpe Ratios
+-------------------------------
+
+The standard reference on how accurately a :term:`Sharpe` ratio can be measured. Expected return and volatility are both estimated from data, so the Sharpe ratio carries estimation error too. Lo derives its standard error, first for independent and identically distributed (IID) returns and then for more general return series, and gives the correct way to convert a monthly Sharpe ratio to an annual one.
+
+Our summary: there are two practical lessons. First, a Sharpe ratio should be reported with a standard error, which for IID returns is approximately √((1 + ½SR²) ÷ T), where SR is the ratio per period and T is the number of periods. Second, multiplying a monthly Sharpe ratio by √12 is correct only under special conditions. If returns are positively autocorrelated, as with smoothed or illiquid holdings, the usual method overstates the annual figure. If they are negatively autocorrelated, it understates it.
+
+As our own illustration, not a figure from the paper: an annual Sharpe ratio of 1.91 measured over 90 months has a standard error of about 0.39 under the IID formula, so a 95% confidence interval is roughly 1.1 to 2.7.
+
+Data and code: monthly returns of 10 mutual funds and 12 hedge funds. The hedge funds come from the Altvest database, and each has at least five years of history. No code is provided, but the formulas are given in full.
+
+Key metrics:
+
+- Correcting for autocorrelation cuts the annual Sharpe ratio of a mortgage-backed securities hedge fund from 4.03 to 2.44, an overstatement of 65%.
+- A convertible and option arbitrage fund falls from 4.35 to 2.99, an overstatement of 45%.
+- The mutual funds show little autocorrelation, so their figures barely change.
+- With 60 observations, the standard error is 0.188 for a per-period Sharpe ratio of 1.5 and 0.303 for a ratio of 3.0.
+
+By Andrew W. Lo. Published in the *Financial Analysts Journal* 58(4), 2002.
+
+`Read the paper <https://doi.org/10.2469/faj.v58.n4.2453>`__

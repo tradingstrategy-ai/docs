@@ -782,3 +782,23 @@ Cited in `this YRT Capital note <https://yrtcapital.xyz/research/layered-book.ht
 By Lei Gao, Yufeng Han, Sophia Zhengzi Li and Guofu Zhou. Published in the *Journal of Financial Economics* 129(2), 2018.
 
 `Read the paper <https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2440866>`__
+
+Hedging Demand and Market Intraday Momentum
+-------------------------------------------
+
+A follow-up to `Market Intraday Momentum`_ that extends the effect to more than 60 futures markets and offers a mechanism for it. The return from the previous close until 30 minutes before the close predicts the return of the last 30 minutes in equity index, bond, commodity and currency futures. The authors link this to hedging: market makers who are short gamma must buy when prices rise and sell when they fall.
+
+Our summary: the paper changes both the signal and the explanation. Gao et al. use the first half-hour return, while this paper finds that the return over the whole rest of the day is the better predictor in every asset class except currencies. Three pieces of evidence point to hedging. For the S&P 500, the effect is most pronounced when option market makers are net short gamma. It is also linked to the rebalancing needs of leveraged ETFs, which must trade in the direction of the day's move near the close. Finally, the last half-hour's move reverses over the next three days, as expected from temporary price pressure but not from informed trading. The reversal is not significant in currencies.
+
+Data and code: intraday data for 17 equity index, 16 government bond, 21 commodity and 8 currency futures, December 1974 – May 2020. The authors thank SqueezeMetrics for providing data. No code is provided.
+
+Key metrics, for a strategy that trades the last half-hour in the direction of the rest-of-day return:
+
+- Equity index futures: 6.86% a year at 3.96% volatility, a :term:`Sharpe` ratio of 1.73. The first-half-hour signal gives 1.07 and buy-and-hold 0.51.
+- Government bonds: Sharpe 1.62. Commodities: 1.42. Currencies: 0.87.
+- Success rates are only 53-56%, so the edge comes from many small bets.
+- These figures are before trading costs, which matter for a strategy that trades every day. The authors report that the S&P 500 futures strategy keeps a positive net Sharpe ratio at a cost of one tick.
+
+By Guido Baltussen, Zhi Da, Sten Lammers and Martin Martens. Published in the *Journal of Financial Economics* 142(1), 2021.
+
+`Read the paper <https://doi.org/10.1016/j.jfineco.2021.04.029>`__

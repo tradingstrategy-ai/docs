@@ -854,7 +854,7 @@ The Price of Correlation Risk: Evidence from Equity Options
 
 The first paper to show that market-wide correlation risk carries a large premium. When stock correlations rise, :term:`diversification <Diversification>` benefits shrink and market volatility rises, so assets that pay off in high-correlation states should be expensive. Index options are such an asset. The authors test this with S&P 100 index options, options on every index component, and the underlying stocks.
 
-Our summary: the paper explains why index options carry a large negative variance risk premium while options on the individual stocks in the index carry none. Index variance changes when either individual variances or correlations change. Since individual variance risk is not priced, the index premium must come from correlation risk. Index options are expensive because they hedge against correlations rising and diversification failing. The paper supports this in three ways: the decomposition of index variance risk, a trading strategy, and a cross-sectional test in which exposure to correlation risk explains 70% of the variation in the CAPM residuals of index and individual option returns. This gives a source for the :term:`volatility risk premium <Volatility risk premium>` that index option sellers collect. The premium is hard to capture in practice: with realistic bid-ask spreads on individual options, the strategy's Sharpe ratio no longer beats the stock market's, and margin requirements make it infeasible for risky positions. The authors read this as a limit to arbitrage that lets the high price of correlation risk persist.
+Our summary: the paper explains why index options carry a large negative variance risk premium while options on the individual stocks in the index carry none. Index variance changes when either individual variances or correlations change. Since individual variance risk is not priced, the index premium must come from correlation risk. Index options are expensive because they hedge against correlations rising and diversification failing. The paper supports this in three ways: the decomposition of index variance risk, a trading strategy, and a cross-sectional test in which exposure to correlation risk explains 70% of the variation in the CAPM residuals of index and individual option returns. This gives a source for the :term:`volatility risk premium <Volatility risk premium>` that index option sellers collect. The premium is hard to capture in practice: with realistic bid-ask spreads on individual options, the strategy's Sharpe ratio no longer beats the stock market's, and margin requirements make it infeasible for risk-tolerant investors, who would gain most from it. The authors read this as a limit to arbitrage that lets the high price of correlation risk persist.
 
 Data and code: OptionMetrics data on S&P 100 index options and options on all S&P 100 component stocks, plus the underlying stock prices, January 1996 – December 2003. No code is provided.
 
@@ -863,10 +863,95 @@ Key metrics:
 - The correlation strategy sells index straddles and buys straddles and stock on the components to hedge individual variance and market risk. It earns 10.37% per month, an annualised :term:`Sharpe` ratio of 0.73, compared with 0.41 for the S&P 100 index, which is 77% higher.
 - Its CAPM beta is 0.028 and its CAPM alpha is 10.59% per month (t-statistic 1.96), and the alpha stays above 10% per month after adding further risk factors.
 - The estimated correlation risk premium from the cross-section of option returns is 17.5% per month (t-statistic 2.56).
-- After transaction costs, the strategy's Sharpe ratio falls below the equity Sharpe ratio and its optimal portfolio weight becomes statistically insignificant.
+- After transaction costs, the strategy's Sharpe ratio no longer exceeds the equity Sharpe ratio and its optimal portfolio weight becomes statistically insignificant.
 
 Cited in `this YRT Capital note <https://yrtcapital.xyz/research/layered-book.html>`__, alongside Carr and Wu, to explain why it sells index volatility rather than single-stock volatility in its volatility-selling leg.
 
 By Joost Driessen, Pascal J. Maenhout and Grigory Vilkov. Published in *The Journal of Finance* 64(3), 2009.
 
 `Read the paper <https://papers.ssrn.com/sol3/papers.cfm?abstract_id=673425>`__
+
+On the Performance of Volatility-Managed Portfolios
+---------------------------------------------------
+
+A critical re-examination of `Volatility-Managed Portfolios`_ by Moreira and Muir, which found that cutting exposure after volatile periods improves performance. The authors test the idea on 103 equity strategies and ask whether an investor could have captured the benefit in real time.
+
+Our summary: the original result can be reproduced, but it is hard to use. Moreira and Muir's evidence comes from regressions showing that the managed version adds value when combined with the original. The best mix of the two is known only with hindsight. When the authors estimate the mix from past data only, the combination usually does worse than simply holding the original strategy, because the relationship between the two versions is unstable over time. Volatility scaling helps most reliably in :term:`momentum <Momentum>` strategies.
+
+Data and code: nine equity factors from Moreira and Muir plus 94 anomaly portfolios. No code is provided.
+
+Key metrics:
+
+- Scaling raises the :term:`Sharpe` ratio in 53 of the 103 strategies and lowers it in 50. The improvement is statistically significant in only eight.
+- In the in-sample regressions, 77 of the 103 scaled portfolios have positive alpha, 23 of them significantly.
+- In real time, combining the scaled and original versions gives a lower risk-adjusted return (certainty equivalent) in 72 of 103 cases.
+- For the US market factor, the real-time combination has a Sharpe ratio of 0.42, against 0.46 for the market alone.
+
+The figures come from the March 2019 working paper saved here, and the published version may differ.
+
+By Scott Cederburg, Michael S. O'Doherty, Feifei Wang and Xuemin (Sterling) Yan. Published in the *Journal of Financial Economics* 138(1), 2020.
+
+`Read the paper <https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3357038>`__
+
+The Impact of Volatility Targeting
+----------------------------------
+
+A broad test of volatility targeting, which means raising exposure when volatility is low and cutting it when volatility is high, on more than 60 assets with daily data going back to 1926.
+
+Our summary: volatility targeting does two different things. It improves the :term:`Sharpe` ratio only for risk assets, meaning equities and credit, and for portfolios that hold a lot of them. For bonds, currencies and commodities the effect on the Sharpe ratio is negligible. The authors trace this to the leverage effect: equity and credit volatility tends to rise when prices fall, so cutting exposure then acts like a mild trend-following rule. The second benefit applies to every asset class: extreme returns become less likely, because large losses tend to come when volatility is already high and the position is already small.
+
+Data and code: US equities from 1927, US Treasury bonds from 1962, and credit and 50 futures and forwards markets from 1988, up to 2017–2018. Several sources are public, including Kenneth French's data library and FRED. The futures data belongs to Man AHL. No code is provided.
+
+Key metrics:
+
+- US equities, 1927–2017: the Sharpe ratio rises from 0.40 to between 0.48 and 0.51, depending on the volatility estimate. The improvement appears in every period tested except 1957–1987.
+- :term:`Maximum drawdown <Maximum Drawdown>` falls from −60.9% to −42.8% for US equities, from −28.1% to −22.2% for a 60/40 portfolio, and from −42.1% to −32.1% for a risk parity portfolio.
+- The volatility of volatility for US equities falls from 4.6% to 1.8%.
+
+For a more sceptical view of the equity results, see `On the Performance of Volatility-Managed Portfolios`_. Most of the authors work at Man Group, and Harvey is an adviser to the firm.
+
+By Campbell R. Harvey, Edward Hoyle, Russell Korgaonkar, Sandy Rattray, Matthew Sargaison and Otto Van Hemert. Published in *The Journal of Portfolio Management* 45(1), 2018.
+
+`Read the paper <https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3175538>`__
+
+Delta-Hedged Gains and the Negative Market Volatility Risk Premium
+------------------------------------------------------------------
+
+An early and influential test of whether option buyers pay a premium for protection against volatility. The authors buy S&P 500 index options and hedge away the direction of the market with the underlying. If volatility risk carried no price, this position should earn zero on average. It loses money.
+
+Our summary: the paper proves that the sign of the average delta-hedged gain matches the sign of the :term:`volatility risk premium <Volatility risk premium>`, so the losses show that the premium is negative. Buyers accept a loss because options pay off when markets fall and volatility jumps. The pattern fits the theory: losses are largest for at-the-money options, which are most sensitive to volatility, and they grow when volatility is high. The effect remains after accounting for the fear of price jumps. For a trader, the mirror image is the case for selling delta-hedged index options, as long as the risk of large losses in a crash is kept in mind.
+
+Data and code: S&P 500 index options, January 1988 – December 1995. The sample starts just after the October 1987 crash, so it does not include the kind of event that hurts option sellers most. No code is provided.
+
+Key metrics:
+
+- The hedged position loses about 0.05% of the index level on average across all strikes and maturities.
+- For at-the-money calls the loss is about 0.13% of the index level, or 8% of the option's value.
+- The losses persist throughout the sample and also appear when put options are included.
+
+The figures come from the April 2001 working paper saved here, and the published version may differ.
+
+By Gurdip Bakshi and Nikunj Kapadia. Published in *The Review of Financial Studies* 16(2), 2003.
+
+`Read the paper <https://papers.ssrn.com/sol3/papers.cfm?abstract_id=267106>`__
+
+Expected Stock Returns and Variance Risk Premia
+-----------------------------------------------
+
+The paper that turned the variance risk premium into a stock market forecasting signal. The premium is measured as the difference between the variance implied by option prices and the variance actually realised. When it is high, stock market returns over the following quarter tend to be high.
+
+Our summary: options become expensive relative to realised volatility when investors are nervous, and nervous investors demand a higher return for holding stocks. The premium therefore works as a gauge of risk aversion. It forecasts best at a horizon of about a quarter, much shorter than the multi-year horizons where valuation ratios work. Combining it with the P/E ratio does better than either alone. The measurement matters: the result depends on model-free implied variance and on realised variance from intraday data. With Black-Scholes implied variance and daily returns it is much weaker.
+
+Data and code: US stock market returns with option-implied and high-frequency realised variance, 1990–2005. No code is provided.
+
+Key metrics:
+
+- The premium alone explains more than 15% of the variation in quarterly excess returns, with a t-statistic of 3.94. The P/E ratio alone explains 6.2%.
+- The premium and the P/E ratio together explain 26.4%.
+- These are in-sample figures from only 16 years of data. The paper reports predictive regressions, not a trading strategy, so there is no Sharpe ratio or drawdown.
+
+The figures come from the 2007 Federal Reserve working paper saved here, by Bollerslev and Zhou. George Tauchen joined as an author for the published version, which may differ.
+
+By Tim Bollerslev, George Tauchen and Hao Zhou. Published in *The Review of Financial Studies* 22(11), 2009.
+
+`Read the paper <https://doi.org/10.17016/feds.2007.11>`__

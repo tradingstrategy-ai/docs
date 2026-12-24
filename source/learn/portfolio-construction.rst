@@ -1171,3 +1171,67 @@ ERC sits between the other two methods on risk and is always far less concentrat
 By Sébastien Maillard, Thierry Roncalli and Jérôme Teiletche. Published in *The Journal of Portfolio Management* 36(4), 2010.
 
 `Read the paper <https://doi.org/10.3905/jpm.2010.36.4.060>`__
+
+Leverage Aversion and Risk Parity
+---------------------------------
+
+An economic argument for why risk parity might earn more than a conventional portfolio. Many investors cannot or will not use leverage, so those who want high returns buy risky assets instead. That pushes up the price of risky assets and leaves safer assets with higher risk-adjusted returns. An investor who can use leverage may benefit by holding more of the safer assets and levering them up.
+
+Our summary: the paper answers a gap in the usual case for risk parity. Balancing risk is not automatically better, because it is optimal only if risky assets do not pay enough to justify a larger share of the risk. Leverage aversion gives a reason why they may not. The risk parity portfolio tested here is simple: each asset class is weighted by the inverse of its three-year :term:`volatility <Volatility>`, without using correlations. Leverage is essential. Without it, risk parity has a better Sharpe ratio but a lower return than 60/40.
+
+Data and code: US stocks and bonds, 1926–2010; a broader set of global stocks, US bonds, credit and commodities, 1973–2010; and stocks and bonds in 11 countries, 1986–2010. No code is provided.
+
+Key metrics:
+
+- US stocks and bonds, 1926–2010: risk parity has a :term:`Sharpe` ratio of 0.53, against 0.40 for 60/40 and 0.25 for the market portfolio. Levered to the market's 15.1% volatility, it earns an excess return of 7.99% a year, against 3.84% for the market.
+- Broad sample, 1973–2010: Sharpe 0.61, against 0.43 for the market portfolio. The return difference of 1.84% a year is not statistically significant (t-statistic 1.43).
+- Risk parity has a higher Sharpe ratio than 60/40 in all 11 countries, but the return difference is significant only in Japan and the United States.
+
+The results do not deduct financing spreads or the cost of forced deleveraging. The authors were affiliated with AQR, which offers risk parity funds, as the journal's editor notes.
+
+By Clifford S. Asness, Andrea Frazzini and Lasse H. Pedersen. Published in the *Financial Analysts Journal* 68(1), 2012.
+
+`Read the paper <https://www.aqr.com/Insights/Research/Journal-Article/Leverage-Aversion-and-Risk-Parity>`__
+
+Portfolio Constraints and the Fundamental Law of Active Management
+------------------------------------------------------------------
+
+An extension of `The Fundamental Law of Active Management`_ to portfolios with real-world constraints. Grinold's law gives the best result a manager could achieve if every forecast were fully reflected in the portfolio. The authors add a transfer coefficient (TC), the correlation between the forecasts and the positions actually taken. The law becomes IR ≈ TC × IC × √BR.
+
+Our summary: the transfer coefficient measures how much of a signal survives portfolio construction. It is close to 1 without constraints and typically 0.3 to 0.8 in practice, so a manager may achieve only that fraction of the theoretical information ratio. The long-only rule costs more than almost any other single constraint, because a stock with a small benchmark weight cannot be meaningfully underweighted. Raising the active risk of a long-only portfolio makes this worse. The paper also shows that performance is a noisy guide to skill: only TC² of the variation in realised performance comes from how well the signal worked. At a TC of 0.3 that is 9%, and the rest is noise from the constraints.
+
+Data and code: worked examples using the S&P 500 as the benchmark, checked with a Monte Carlo simulation. These are expected results from assumed forecasting skill, not a backtest. No code is provided.
+
+Key metrics, at 5% active risk:
+
+- Unconstrained: TC 0.98, information ratio 1.47.
+- Long-only: TC 0.58, information ratio 0.87. At 8% active risk they fall to 0.48 and 0.72.
+- Turnover limited to 50%: TC 0.73. Limited to 25%: 0.49.
+- Several constraints combined: TC 0.31, information ratio 0.46.
+
+The PDF saved here is the November 2001 pre-publication version.
+
+By Roger Clarke, Harindra de Silva and Steven Thorley. Published in the *Financial Analysts Journal* 58(5), 2002.
+
+`Read the paper <https://papers.ssrn.com/sol3/papers.cfm?abstract_id=290916>`__
+
+Toward Maximum Diversification
+------------------------------
+
+The paper that introduced the diversification ratio and the Most Diversified Portfolio. The ratio is the weighted average :term:`volatility <Volatility>` of the holdings divided by the volatility of the whole portfolio. A single asset scores 1, and the score rises as the holdings offset each other. The Most Diversified Portfolio is the one with the highest ratio.
+
+Our summary: this is an alternative to minimum variance and risk parity that also needs no return forecasts. If every asset's expected excess return is proportional to its volatility, the Most Diversified Portfolio is also the maximum Sharpe ratio portfolio. With two assets it gives the same inverse-volatility weights as risk parity. With more assets, correlations matter: in the paper's example of two similar bank stocks and one pharmaceutical stock with equal volatilities, the pharmaceutical stock gets 48.6% and each bank 25.7%.
+
+Data and code: large-cap Eurozone and US stocks, 1992–2008, with the covariance matrix estimated from 250 days of daily returns. No code is provided.
+
+Key metrics, 1992–2008:
+
+- Eurozone: :term:`Sharpe` ratio 0.96, against 0.87 for minimum variance, 0.52 for equal weights and 0.37 for the index. Annual return 17.9% against 11.3% for the index.
+- United States: Sharpe 0.66, against 0.59, 0.54 and 0.39. Annual return 12.7% against 9.6% for the S&P 500.
+- The result depends on the period. In the US in 1992–2000 the S&P 500 did better, with a Sharpe of 0.83 against 0.61.
+
+The authors worked in quantitative asset management at Lehman Brothers when they wrote the paper.
+
+By Yves Choueifaty and Yves Coignard. Published in *The Journal of Portfolio Management* 35(1), 2008.
+
+`Read the paper <https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4063676>`__

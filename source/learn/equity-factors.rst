@@ -454,3 +454,47 @@ Cited in `this YRT Capital note <https://yrtcapital.xyz/research/layered-book.ht
 By R. David McLean and Jeffrey Pontiff. Published in *The Journal of Finance* 71(1), 2016.
 
 `Read the paper <https://doi.org/10.1111/jofi.12365>`__
+
+Replicating Anomalies
+---------------------
+
+One of the largest replication studies in finance. The authors rebuild 447 published stock market anomalies using one consistent method and find that most of them fail. Their explanation is microcaps: tiny stocks that make up about 60% of all listed companies but only 3% of total market value.
+
+Our summary: many original studies weight all stocks equally, so their results are dominated by tiny stocks that are expensive to trade. This paper weights by market value and sets portfolio boundaries using NYSE stocks only, which limits the influence of microcaps. Most anomalies then lose their statistical significance, and those that survive are often much smaller than first reported. Anomalies based on liquidity and trading frictions do worst. The lesson for backtests is to check whether a result survives value weighting and the removal of the smallest stocks.
+
+Data and code: US stocks, January 1967 – December 2014. The anomalies cover momentum, value, investment, profitability, intangibles and trading frictions. No code is included in the paper.
+
+Key metrics:
+
+- 286 of the 447 anomalies (64%) are not significant at the 5% level. With a stricter t-statistic cutoff of 3, 380 (85%) fail.
+- 95 of the 102 trading friction variables (93%) fail.
+- Repeating the test on the original studies' own sample periods gives a similar failure rate of 66%, so the longer sample is not the cause.
+- The authors' q-factor model explains 115 of the 161 anomalies that remain significant.
+
+The figures come from the June 2017 working paper saved here. The published version differs in details such as the number of anomalies. For the opposing view, see `Is There a Replication Crisis in Finance?`_
+
+By Kewei Hou, Chen Xue and Lu Zhang. Published in *The Review of Financial Studies* 33(5), 2020.
+
+`Read the paper <https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2961979>`__
+
+Is There a Replication Crisis in Finance?
+-----------------------------------------
+
+A direct reply to claims that most published stock market factors are false. The authors rebuild 153 factors across 93 countries and analyse them together with a Bayesian model. They conclude that most factors do replicate.
+
+Our summary: the disagreement with `Replicating Anomalies`_ is largely about method, and the paper shows step by step how its choices raise the success rate from 35% to 82.4%. The biggest step is testing CAPM alpha instead of raw return, since a factor such as low beta is expected to have alpha but little raw return. The authors also use a longer sample, less extreme portfolio sorts, and exclude factors the original studies never claimed were significant. Many factors turn out to be versions of the same idea, so the 153 factors fall into 13 themes. The paper also reinterprets `Does Academic Research Destroy Stock Return Predictability?`_: some decline after publication is what a careful investor should expect, and does not show that a factor was false.
+
+Data and code: 153 factors in 93 countries. The authors have released both the data set and the code.
+
+Key metrics:
+
+- Replication rate with raw returns: 55.6%, against 35% in Hou, Xue and Zhang. Excluding factors that were never significant: 61.3%. With CAPM alphas: 82.4%.
+- With the Bayesian adjustment for multiple testing the rate is still 82.4%, with a standard error of 2.8%. It is also 82.4% in the global data.
+- More than half of the factors replicate in 11 of the 13 themes. The exceptions are low leverage and size.
+- 10 of the 13 themes have significantly positive weights in the best combined portfolio.
+
+A factor that replicates is not necessarily profitable after trading costs. Two of the authors are affiliated with AQR Capital Management.
+
+By Theis Ingerslev Jensen, Bryan Kelly and Lasse Heje Pedersen. Published in *The Journal of Finance* 78(5), 2023.
+
+`Read the paper <https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3774514>`__
