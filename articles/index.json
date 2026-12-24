@@ -2160,6 +2160,18 @@
     "short_description": "The standard reference for the discrete side of wavelet analysis: DWT and MODWT algorithms, wavelet variance and covariance, multiresolution analysis, and boundary handling. The canonical citation for MODWT in finance wavelet papers and the authoritative source for correctly counting boundary-affected coefficients, exactly what a leakage-aware live pipeline needs."
   },
   {
+    "title": "37.45 Sharpe: The Simple Sawtooth Strategy on a Treasury Bill ETF",
+    "authors": "Jeff Grift (@weaponizedFOMO)",
+    "publication_year": 2026,
+    "download_page": "https://x.com/weaponizedFOMO/status/2136048380514341116",
+    "source_file": "carry-trade.rst",
+    "included_in_index_at": "2026-12-24",
+    "filename": "37-45-sharpe-the-simple-sawtooth-strategy-on-a-treasury-bill-etf.pdf",
+    "downloaded_at": "2026-12-24",
+    "download_failure_reason": null,
+    "short_description": "A one-line post showing a 37.45 Sharpe 'Simple Sawtooth Strategy' on SGOV, a Treasury bill ETF whose price climbs with interest and drops at each monthly dividend. Our analysis on SGOV prices and dividends finds that the profit matches the Treasury bill yield, so the excess return over the risk-free rate is close to zero. The 37.45 figure could not be reproduced."
+  },
+  {
     "title": "A Funding-Rate Carry Strategy for Crypto Perpetual Futures in the Hyperliquid Market",
     "authors": "Yoshihiko Ichikawa, Kei Nakagawa",
     "publication_year": 2026,

@@ -459,3 +459,24 @@ In the broad archive the long/short book collected $560 of funding but lost $235
 By dima (@dima_quant).
 
 `Read the blog post <https://dimaquant.substack.com/p/can-we-trade-funding-information>`__.
+
+37.45 Sharpe: The Simple Sawtooth Strategy on a Treasury Bill ETF
+-----------------------------------------------------------------
+
+A post by Jeff Grift (@weaponizedFOMO) whose only text is "37.45 sharpe", with two screenshots. The first is a daily TradingView chart of SGOV, the iShares 0-3 Month Treasury Bond ETF. Its price climbs in a near-straight line for about a month, drops, and starts again. The second is the profit curve of a "Simple Sawtooth Strategy" from January 2024 to December 2026, an almost perfectly straight line ending at +$12.57 per share. The post does not explain the trading rules. The title above is ours.
+
+Our analysis: this is almost certainly the return on cash, presented as a trading strategy. SGOV holds US Treasury bills with up to three months to maturity. Interest builds up in the share price every day, by about one or two cents, and is paid out as a monthly dividend. On the ex-dividend date the price falls by about the size of the dividend, $0.27 to $0.46 in this period. That drop is the vertical edge of each tooth. The deeper-looking drops each December come from a second dividend paid that month, in place of one in January. A plain price chart leaves out the dividends, so a steady income stream looks like a repeating price pattern. In strategy terms it is :term:`carry <Carry trade>` with almost no price risk. The likely rule is to buy after each drop and sell before the next one.
+
+We checked this against daily SGOV prices and dividends from Yahoo Finance, from the start of 2024 to 23 December 2026. Figures are per share, and the :term:`Sharpe` ratios are annualised without subtracting the :term:`risk-free rate`:
+
+- **Buy and hold, dividends included:** +$12.96, Sharpe about 20.
+- **Hold between dividends, out of the market over each ex-dividend date:** +$11.94, Sharpe about 19. With one cent of trading cost per monthly round trip, +$11.58.
+- **Buy and hold, price only:** +$0.06, Sharpe about 0. All of the profit is interest.
+
+The posted $12.57 is about 4.2% a year on a $100 share, close to the average 3-month Treasury bill rate of about 4.3% over the period. Trading the teeth therefore earns no more than holding the fund, and slightly less once days out of the market and costs are counted. We could not reproduce the 37.45 figure. Prices that move in one-cent steps make a Sharpe ratio this high very sensitive to rounding and to how the returns are calculated.
+
+The practical lesson is about the metric. The Sharpe ratio is meant to measure return above the risk-free rate, and this strategy more or less is the risk-free rate, so its true excess return is close to zero. Shorting the drop does not help either, because a short seller has to pay the dividend. A backtest on unadjusted prices would miss that and show a profit of about $23.82, nearly double, that does not exist. A very high Sharpe with a straight profit line is a reason to check for missing dividends, a missing risk-free rate or unrealistic fills. Given the one-line caption, the post may well be a joke making this point, but the author does not say so.
+
+By `Jeff Grift (@weaponizedFOMO) <https://x.com/weaponizedFOMO>`__, December 24, 2026.
+
+`Read the post <https://x.com/weaponizedFOMO/status/2136048380514341116>`__.
