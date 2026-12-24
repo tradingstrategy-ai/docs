@@ -3732,6 +3732,18 @@
     "short_description": "JFE paper showing that the standard disagreement proxies (analyst dispersion, IVOL, short interest) are nearly uncorrelated, then deriving a frictionless model in which disagreement plus positive skewness causes overpricing; the model implies a nonlinear composite measure, DIS. On US stocks with at least two analysts from 1994 to 2022, a value-weighted low-minus-high DIS decile spread earns 17-21% annualised alpha, mostly from the short leg. DIS absorbs the IVOL puzzle, predicts returns in all macro regimes, and stays predictive even where short-sale frictions do not bind."
   },
   {
+    "title": "Does Academic Research Destroy Stock Return Predictability?",
+    "authors": "R. David McLean, Jeffrey Pontiff",
+    "publication_year": 2016,
+    "download_page": "https://doi.org/10.1111/jofi.12365",
+    "source_file": "equity-factors.rst",
+    "included_in_index_at": "2026-12-24",
+    "filename": "does-academic-research-destroy-stock-return-predictability.pdf",
+    "downloaded_at": "2026-12-24",
+    "download_failure_reason": null,
+    "short_description": "Replicates 97 published cross-sectional stock return predictors and finds their returns are 26% lower out of sample and 58% lower after publication, implying about 32% of the decline comes from investors trading on published research. Decay is larger for predictors with stronger in-sample results and smaller in costly-to-arbitrage stocks."
+  },
+  {
     "title": "Don't Mix What Should Be Separated: Why Combining Value and Momentum Signals Destroys Alpha",
     "authors": null,
     "publication_year": null,
@@ -8280,6 +8292,18 @@
     "short_description": null
   },
   {
+    "title": "Portfolio Selection",
+    "authors": "Harry Markowitz",
+    "publication_year": 1952,
+    "download_page": "https://doi.org/10.1111/j.1540-6261.1952.tb01525.x",
+    "source_file": "portfolio-construction.rst",
+    "included_in_index_at": "2026-12-24",
+    "filename": null,
+    "downloaded_at": null,
+    "download_failure_reason": "publisher_paywall",
+    "short_description": "The founding paper of modern portfolio theory. Markowitz replaces expected-return maximisation with the expected return–variance rule and shows that diversification depends on the covariances between securities, with efficient portfolios forming the efficient frontier. Purely theoretical, with no empirical test."
+  },
+  {
     "title": "Robust Optimization of Strategic and Tactical Asset Allocation for Multi-Asset Portfolios",
     "authors": "Artur Sepp, Ivan Ossa, and Mika Kastenholz",
     "publication_year": 2026,
@@ -8376,6 +8400,18 @@
     "short_description": "Seminal result on portfolio choice under parameter uncertainty: when return parameters are unknown, the optimal strategy is to optimize expected utility over the Bayesian predictive density rather than plug in point estimates. The theoretical root of Bayesian portfolio construction and Bayesian position sizing."
   },
   {
+    "title": "The Fundamental Law of Active Management",
+    "authors": "Richard C. Grinold",
+    "publication_year": 1989,
+    "download_page": "https://doi.org/10.3905/jpm.1989.409211",
+    "source_file": "portfolio-construction.rst",
+    "included_in_index_at": "2026-12-24",
+    "filename": null,
+    "downloaded_at": null,
+    "download_failure_reason": "publisher_paywall",
+    "short_description": "Derives that a manager's information ratio is approximately the information coefficient times the square root of breadth, IR ≈ IC × √BR, where breadth is the number of independent forecasts per year. A small edge applied across many independent bets can beat a larger edge on a few, provided the bets really are independent."
+  },
+  {
     "title": "The Hidden Sharpe Ratio",
     "authors": "Mikhail Chernov, Bryan T. Kelly, Semyon Malamud, Johannes Schwab",
     "publication_year": 2026,
@@ -8398,6 +8434,18 @@
     "downloaded_at": "2026-12-02",
     "download_failure_reason": null,
     "short_description": "Diagnoses turnover in a live crypto portfolio and finds that entering and exiting short-held positions drives most costs. Signal smoothing halved costs but lost more PnL than it saved, showing the jumpy signals carry real information."
+  },
+  {
+    "title": "The Properties of Equally Weighted Risk Contribution Portfolios",
+    "authors": "Sébastien Maillard, Thierry Roncalli, Jérôme Teiletche",
+    "publication_year": 2010,
+    "download_page": "https://doi.org/10.3905/jpm.2010.36.4.060",
+    "source_file": "portfolio-construction.rst",
+    "included_in_index_at": "2026-12-24",
+    "filename": "the-properties-of-equally-weighted-risk-contribution-portfolios.pdf",
+    "downloaded_at": "2026-12-24",
+    "download_failure_reason": null,
+    "short_description": "Defines the equally weighted risk contribution (risk parity) portfolio and proves its volatility lies between the minimum-variance and 1/n portfolios, with inverse-volatility weights when correlations are equal. Backtests on US sectors, agricultural commodities and a global multi-asset universe show ERC as a less concentrated middle ground, with the best Sharpe ratio (0.67) in the multi-asset case."
   },
   {
     "title": "Top Takes of Giuseppe Paleologo's Interview - Part 1",
@@ -13978,6 +14026,18 @@
     "downloaded_at": null,
     "download_failure_reason": "requires_browser",
     "short_description": null
+  },
+  {
+    "title": "Variance Risk Premiums",
+    "authors": "Peter Carr, Liuren Wu",
+    "publication_year": 2009,
+    "download_page": "https://doi.org/10.1093/rfs/hhn038",
+    "source_file": "volatility.rst",
+    "included_in_index_at": "2026-12-24",
+    "filename": "variance-risk-premiums.pdf",
+    "downloaded_at": "2026-12-24",
+    "download_failure_reason": null,
+    "short_description": "Synthesises variance swap rates from option portfolios and measures the variance risk premium as realised variance minus the swap rate for five stock indices and 35 stocks over 1996–2003. The premium is strongly negative for the S&P 500, S&P 100 and Dow, cannot be explained by CAPM or Fama–French factors, and is much smaller for single stocks. The saved PDF is the 2004 working-paper version."
   },
   {
     "title": "Volatility Calibration: Structural Rigidity vs. Local Adaptivity",

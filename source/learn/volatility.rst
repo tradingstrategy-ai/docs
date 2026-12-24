@@ -831,3 +831,20 @@ Mentioned by Nicholas Sambelashvili in `this discussion <https://www.linkedin.co
 By Nicola F. Zaugg and Lech A. Grzelak.
 
 `Read the paper <https://arxiv.org/abs/2608.01479>`__
+
+Variance Risk Premiums
+----------------------
+
+A widely cited paper on measuring the variance risk premium directly from option prices. The authors show that the variance swap rate, the market's risk-neutral expectation of future return variance, is closely approximated by a particular portfolio of options. The difference between realised variance and this synthetic swap rate then measures the premium investors pay to hedge variance.
+
+Our summary: the premium is strongly negative for broad equity indices. Buyers of variance accept a large negative average return to insure against rising volatility, which is the :term:`volatility risk premium <Volatility risk premium>` that option sellers collect. The CAPM cannot explain it: the negative correlation between index returns and volatility gives variance a strongly negative beta, but that beta explains only a small part of the premium, and the Fama–French factors do not explain it either. The authors conclude that either the market for variance risk is inefficient, or variance risk is a separate factor that the market prices heavily. On single stocks the premium is much smaller and mostly insignificant, which suggests the market prices only the part of a stock's variance that moves with the market's variance. The premium also becomes more negative when the variance of volatility itself is high.
+
+Data and code: OptionMetrics data for five stock indices, including the S&P 500, S&P 100, Dow Jones Industrial Average and Nasdaq-100, and 35 actively traded stocks, January 1996 – February 2003. The PDF saved here is the 2004 working-paper version, titled *Variance Risk Premia*. The published 2009 version uses the same method. No code is provided.
+
+Key metrics: the mean log variance risk premium, the continuously compounded excess return from buying a 30-day variance swap, is below −50% per month for the two S&P indices and the Dow. It is significantly negative for 21 of the 35 stocks, but the raw premium is significant for only three of them. The synthetic swap rate is a biased predictor of realised variance: regression slopes are significantly below one for over half of the assets.
+
+Cited in `this YRT Capital note <https://yrtcapital.xyz/research/layered-book.html>`__ as the source of the edge in its QQQ volatility-selling leg. That leg sells a monthly delta-hedged straddle and earned about 1.42 volatility points per cycle in their backtest.
+
+By Peter Carr and Liuren Wu. Published in *The Review of Financial Studies* 22(3), 2009.
+
+`Read the paper <https://doi.org/10.1093/rfs/hhn038>`__

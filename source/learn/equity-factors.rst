@@ -432,3 +432,25 @@ Key metrics: the out-of-sample R² is maximised at κ ≈ 0.23 for the Fama-Fren
 By Serhiy Kozak (University of Maryland), Stefan Nagel (University of Chicago, NBER and CEPR) and Shrihari Santosh (University of Colorado at Boulder).
 
 `Read the paper <https://doi.org/10.1016/j.jfineco.2019.06.008>`__
+
+Does Academic Research Destroy Stock Return Predictability?
+-----------------------------------------------------------
+
+A landmark study of what happens to stock return anomalies after they are discovered and published. The authors replicate 97 variables that published studies found to predict cross-sectional stock returns. They compare each predictor's long-short returns in three periods: the original study's sample, after the sample ends but before publication, and after publication.
+
+Our summary: the paper separates two reasons why a published anomaly weakens. The decline after the sample ends but before publication is an upper bound on data mining: returns are 26% lower out of sample. The further decline after publication reflects investors trading on what they read: returns are 58% lower after publication, so about 32 percentage points of the decline come from publication. Most anomalies do not disappear entirely. Predictors with stronger in-sample returns and higher t-statistics decay more. Decay is smaller in stocks that are costly to arbitrage, those with high idiosyncratic risk and low liquidity. After publication, a predictor's returns become more correlated with already published predictors and less correlated with unpublished ones, and trading volume and short interest in the affected stocks rise. This is the standard reference for haircutting a backtest's returns before trading it, alongside :term:`out-of-sample testing <Out-of-sample testing>`.
+
+Data and code: CRSP and Compustat data for US stocks, with each predictor rebuilt following its original paper. The sample ends in 2013. Each predictor is a long-short portfolio of the extreme quintiles, and the declines are estimated with panel regressions that allow for correlation across portfolios.
+
+Key metrics:
+
+- The average in-sample monthly long-short return across the 97 predictors is 0.582%.
+- 85 of the 97 predictors (88%) have in-sample t-statistics above 1.5.
+- Returns are 26% lower out of sample and 58% lower after publication, both relative to the in-sample mean.
+- The average correlation between predictor portfolios is only 0.033.
+
+Cited in `this YRT Capital note <https://yrtcapital.xyz/research/layered-book.html>`__ to justify planning on a live Sharpe ratio of about 1.6 for a strategy that backtests at 2.0.
+
+By R. David McLean and Jeffrey Pontiff. Published in *The Journal of Finance* 71(1), 2016.
+
+`Read the paper <https://doi.org/10.1111/jofi.12365>`__

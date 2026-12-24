@@ -1118,3 +1118,56 @@ Mentioned by David Hu-Liu in `this LinkedIn discussion <https://www.linkedin.com
 By YRT Capital.
 
 `Read the article <https://yrtcapital.xyz/research/layered-book.html>`__.
+
+Portfolio Selection
+-------------------
+
+The founding paper of modern portfolio theory. Markowitz rejects the rule that an investor should simply maximise expected return, because that rule never prefers a diversified portfolio to the single best security. He replaces it with the expected return–variance (E-V) rule: investors want high expected return and dislike variance, and they should hold only portfolios that give the highest expected return for a given variance, or the lowest variance for a given expected return.
+
+Our summary: the paper's key point is that diversification depends on how securities move together, not on how many of them you hold. Because security returns are correlated, adding more holdings cannot remove all risk, and a portfolio's variance depends on the covariances between its securities as much as on their own variances. Markowitz shows, with geometric diagrams for three and four securities, that the efficient portfolios form a connected set of line segments, the efficient frontier. Every later method in this section, from :term:`mean-variance optimisation <Mean-Variance Optimisation>` to risk parity, starts from this framework. Markowitz also separates portfolio choice into two stages: forming beliefs about future returns, then choosing a portfolio given those beliefs. The paper covers only the second.
+
+Data and code: none. The paper is entirely theoretical and has no empirical test.
+
+Key metrics: the paper reports no returns or risk figures. Its lasting result is the formula for portfolio variance as a weighted sum of covariances, which gives the two-leg rule used in `this YRT Capital note <https://yrtcapital.xyz/research/layered-book.html>`__: for two legs with equal risk, the combined :term:`Sharpe` ratio is (S₁ + S₂) ÷ √(2 + 2ρ). A negative :term:`correlation <Pearson correlation>` between the legs is what lifts the Sharpe ratio of the combination above that of either leg.
+
+By Harry Markowitz. Published in *The Journal of Finance* 7(1), 1952.
+
+`Read the paper <https://doi.org/10.1111/j.1540-6261.1952.tb01525.x>`__
+
+The Fundamental Law of Active Management
+----------------------------------------
+
+The short paper that links an active manager's skill and number of bets to the risk-adjusted return they can expect. Grinold shows that the information ratio (IR), the active return per unit of active risk, is approximately the information coefficient (IC) times the square root of breadth (BR): IR ≈ IC × √BR. IC is the correlation between forecasts and realised outcomes, and breadth is the number of independent forecasts made per year.
+
+Our summary: the law says there are two ways to a higher information ratio: forecast better, or make more independent forecasts. A small edge applied to many independent decisions can beat a large edge applied to a few, so a stock picker covering hundreds of stocks needs far less skill per forecast than a market timer making a handful of calls a year. Grinold also shows that the value a manager adds is proportional to the square of the information ratio, scaled by the investor's risk aversion. The law depends on the bets being truly independent. Correlated signals count as fewer bets than their raw number, which is why later work focuses on effective breadth. The same idea explains why combining two strategies that :term:`diversify <Diversification>` each other raises the Sharpe ratio for the same skill.
+
+Data and code: none. The paper is a theoretical derivation with stylised examples. Grinold and Kahn develop the ideas at length in their book *Active Portfolio Management*.
+
+Key metrics: none in the empirical sense. The key relation is IR ≈ IC × √BR. As an illustration of the formula, an IC of 0.05 across 400 independent bets a year gives an IR of about 1.0, while an IC of 0.10 on 25 bets gives only 0.5.
+
+Cited in `this YRT Capital note <https://yrtcapital.xyz/research/layered-book.html>`__ as the reason that more independent bets give a higher :term:`Sharpe` ratio for the same skill.
+
+By Richard C. Grinold. Published in *The Journal of Portfolio Management* 15(3), 1989.
+
+`Read the paper <https://doi.org/10.3905/jpm.1989.409211>`__
+
+The Properties of Equally Weighted Risk Contribution Portfolios
+---------------------------------------------------------------
+
+The standard reference for risk parity, here called the equally weighted risk contribution (ERC) portfolio. Each asset's risk contribution is its weight times the change in portfolio :term:`volatility <Volatility>` from a small increase in that weight, and the contributions add up to the total volatility. The ERC portfolio makes every asset's contribution equal. Like the minimum-variance and equal-weight (1/n) portfolios, it needs no forecast of expected returns, the input that makes mean-variance optimisation unstable.
+
+Our summary: the paper derives the properties of the ERC portfolio and places it between its two competitors. Its volatility always lies between that of the minimum-variance portfolio and that of the 1/n portfolio. When all correlations are equal, each weight is inversely proportional to the asset's volatility, which is the simple inverse-volatility sizing used in practice. In general, assets with high volatility or high correlation with the rest get lower weights. ERC is equivalent to a minimum-variance portfolio with a constraint that keeps the weights diversified, so it avoids the heavy concentration that makes minimum-variance portfolios fragile. If every asset has the same Sharpe ratio and all correlations are equal, ERC is also the maximum Sharpe ratio (tangency) portfolio. In general the weights have no closed form and are found numerically.
+
+Data and code: three backtests with monthly rebalancing and a one-year rolling covariance matrix estimated from daily returns. They cover ten FTSE-Datastream US equity sectors (January 1973 – December 2008), agricultural commodities (January 1979 – March 2008), and a global multi-asset portfolio of equity, bond and commodity indices (January 1995 – December 2008). No code is provided.
+
+Key metrics (1/n, minimum variance, ERC):
+
+- US sectors: Sharpe 0.62, 0.77 and 0.65. Volatility 16.2%, 12.4% and 15.4%. Maximum :term:`drawdown <Drawdown>` −49.0%, −46.2% and −47.2%. With similar volatilities and high correlations, ERC is close to 1/n.
+- Agricultural commodities: Sharpe 0.27, 0.74 and 0.49. Maximum drawdown −44.1%, −30.8% and −36.9%.
+- Global multi-asset: return 7.17%, 5.84% and 7.58%. Volatility 10.9%, 3.2% and 4.9%. Sharpe 0.27, 0.49 and 0.67, the best of the three for ERC. Maximum drawdown −45.3%, −19.7% and −22.7%.
+
+ERC sits between the other two methods on risk and is always far less concentrated than minimum variance. `This YRT Capital note <https://yrtcapital.xyz/research/layered-book.html>`__ cites the paper for sizing each strategy leg by its trailing volatility.
+
+By Sébastien Maillard, Thierry Roncalli and Jérôme Teiletche. Published in *The Journal of Portfolio Management* 36(4), 2010.
+
+`Read the paper <https://doi.org/10.3905/jpm.2010.36.4.060>`__
