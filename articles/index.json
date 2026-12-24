@@ -4392,6 +4392,18 @@
     "short_description": "This paper develops a backtesting framework for concentrated liquidity market makers (CLMMs) on Uniswap V3 using a parametric model to approximate the liquidity distribution within pools. Testing on historical 2023 data across altcoin, stablecoin, and USDC/ETH pools with various fee levels, the framework achieves less than 1% error in modeling pool rewards, demonstrating its utility for LP revenue estimation and strategy evaluation."
   },
   {
+    "title": "Composite Market Making on Lighter RWA with Databento US Equities NVDA",
+    "authors": "NautilusTrader (Nautech Systems)",
+    "publication_year": 2026,
+    "download_page": "https://nautilustrader.io/docs/nightly/tutorials/lighter_rwa_composite_mm/",
+    "source_file": "liquidity-provision.rst",
+    "included_in_index_at": "2026-12-24",
+    "filename": "composite-market-making-on-lighter-rwa-with-databento-us-equities-nvda.pdf",
+    "downloaded_at": "2026-12-24",
+    "download_failure_reason": null,
+    "short_description": "NautilusTrader tutorial on running its CompositeMarketMaker strategy on Lighter's NVDA perpetual, with Databento US equities quotes as an external signal. Quotes are centred on the Lighter mid and shifted by the signal's move from a baseline and by inventory. It covers setup and quoting mechanics only, reports no trading results, and warns that the strategy has no guard against a stale signal outside US market hours."
+  },
+  {
     "title": "Earning Yield on Bitcoin via Leveraged WBTC/cbBTC Liquidity Provision on Fluid",
     "authors": "letsgetonchain (@letsgetonchain)",
     "publication_year": 2026,

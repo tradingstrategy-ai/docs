@@ -203,3 +203,16 @@ Mentioned by `Alon Turing (@chaumian) <https://x.com/chaumian>`__ in `this discu
 By Álvaro Cartea, Adrien Mathieu and Leandro Sánchez-Betancourt.
 
 `Read the paper <https://arxiv.org/abs/2612.18365>`__
+
+Composite Market Making on Lighter RWA with Databento US Equities NVDA
+----------------------------------------------------------------------
+
+A NautilusTrader tutorial on running its shipped ``CompositeMarketMaker`` strategy live on the Lighter perpetual DEX. The strategy quotes Lighter's NVDA :term:`perpetual <Perpetual future>`, a :term:`real-world asset <RWA>` market that trades around the clock. It uses Databento's US equities feed for Nvidia shares as an outside price signal. A single Rust node connects both venues, and a Python version of the example uses the same Rust strategy.
+
+Our summary: the strategy places one post-only bid and one post-only ask around the Lighter mid price, then shifts both by the same amount. The shift is ``signal_skew_factor × residual − inventory_skew_factor × net position``, where the residual is the percentage move of the Databento mid from a baseline. By default the baseline is the first valid mid seen after startup. The residual therefore measures how far Nvidia has moved since the bot started, not the gap between the share price and the Lighter perpetual. The example uses a half-spread of 25 :term:`bps <Basis point>`, an order size of 0.05 NVDA and a position limit of 0.20. With Lighter at $207, the half-spread is $0.5175. A 30 bps rise in the signal moves both quotes up by $0.165, and a long position of 0.05 moves them down by $0.10. Signal ticks do not trigger orders on their own. On the next Lighter quote, the bot cancels and requotes if it has no open orders, or if the Lighter mid or the signal's price impact has moved by at least 5 bps.
+
+The tutorial is about wiring and quoting mechanics, not profitability. It reports no PnL, fill or backtest results, and its charts use deterministic replay data rather than live fills. The main risk it points out is the trading session. Lighter trades continuously, but the equity signal follows US market hours, and the shipped strategy has no session gate or check for a stale signal. The authors advise adding one before production use, for example cancelling all orders when the signal is more than 30 seconds old or the cash session closes. They also suggest a fair-value variant that anchors quotes directly on the Databento mid. The code defaults to the Lighter testnet, but also to ``DRY_RUN = false``, so it submits orders unless this is changed. Running it needs a Databento API key with live access to the ``EQUS.MINI`` dataset. The page belongs to the nightly documentation, so details may change.
+
+By `NautilusTrader <https://nautilustrader.io/>`__ (Nautech Systems), first published in June 2026.
+
+`Read the tutorial <https://nautilustrader.io/docs/nightly/tutorials/lighter_rwa_composite_mm/>`__.
