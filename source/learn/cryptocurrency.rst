@@ -466,3 +466,33 @@ The saved PDF is an NBER conference version, so details may differ from later ve
 By Jiageng Liu, Igor Makarov and Antoinette Schoar.
 
 `Read the paper <https://www.nber.org/papers/w31160>`__
+
+A Novel Approach to Frontrunning Drunk Brits
+--------------------------------------------
+
+This short research note tests whether football club fan tokens fall in price around match days. It is for readers interested in event-driven trading and unusual data. Despite the title, it is not about :term:`frontrunning <Frontrunning>` customer orders or blockchain transactions; it concerns taking a position before a known date.
+
+Our summary: published research has reported falls in listed football club shares around matches, and the author looks for the same effect in crypto. The test sells a club's token short on the day before a match and closes the position at the end of match day. An improved version adds a long Bitcoin position to offset general market moves. The author suggests that market makers may cut their inventory before the event, or that fans may sell, but tests neither explanation. Average traded prices are used instead of closing prices, because wide spreads can make closing prices misleading.
+
+For the Manchester City token, the hedged simulation gains about 80% without leverage between late 2021 and September 2022. Much of the gain comes from one jump in May 2022. The two other tokens tested had only a few trades and much weaker results, which the author attributes to poor match-date data.
+
+The author is open about the practical limits. Trading 50,000 US dollars of the token cost about 1%, and borrowing enough to sell short was very difficult. Our reading: the author considers the effect genuine, but the evidence is thin. It rests mainly on one token and one season, with no clear deduction of trading or borrowing costs. It is best read as a hypothesis for further testing.
+
+By Quant Arb, `The Quant Stack <https://www.algos.org/>`__, March 1, 2023. This is a paid post: the full text needs a subscription.
+
+`Read the blog post <https://www.algos.org/p/a-novel-approach-to-frontrunning>`__.
+
+Easy Alpha Portfolio - 5 Strategies That Just Work
+--------------------------------------------------
+
+A paid overview of five strategy families that the author considers simple enough for a first working version. It is an ideas list for small traders, mostly in crypto, and refers to other articles for detail.
+
+Our summary: the five are earning perpetual futures funding with offsetting positions, long-only stock :term:`momentum <Momentum>`, calendar effects, arbitrage during unusual events and earning exchange incentives through :term:`market making <Market making>`. What connects them is that the source of return is easy to name. It may be demand for leverage, slow investor behaviour, forced selling, broken links between markets or a subsidy paid by an exchange. Several come and go, so the author recommends monitoring them and having the tools ready before conditions improve.
+
+The author says that unlevered BTC :term:`funding <Funding rate>` yields reached 130% for two to three weeks, about four months before the May 2025 article. They also cite cross-exchange price gaps of over 20% around the Ethereum merge, and returns above 100% in under a day during the 2022 LUNA collapse. The momentum backtest from 2009 to 2024 is said to beat the S&P 500 on Sharpe ratio and annual growth. Other claims have no supporting data in the post.
+
+These are peak conditions, not typical returns. Offsetting positions still carry exchange, :term:`liquidation <Liquidation>` and funding risk, and buying assets in a collapse can lead to total loss. Reward programmes change quickly, and the author warns against wash trading, which is trading with oneself to create volume. The author's view on seasonality has also changed: the end-of-month effect is now said not to work well in equities, unlike in their 2023 survey.
+
+By Quant Arb, `The Quant Stack <https://www.algos.org/>`__, May 19, 2025. This is a paid post: the full text needs a subscription.
+
+`Read the blog post <https://www.algos.org/p/easy-alpha-portfolio-5-strategies>`__.

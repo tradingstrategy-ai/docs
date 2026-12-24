@@ -469,3 +469,18 @@ The inputs describe the same period as the drawdown, so this is not a forecast. 
 By Julia Xu.
 
 `Read the paper <https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5659950>`__
+
+Hedging Crypto Exchange Risk - How/Where
+----------------------------------------
+
+This free post looks at how traders can protect themselves if a crypto exchange fails while holding their money. It was written in March 2023, a few months after the FTX collapse. It is useful both for firms that want to hedge and for individuals who want to know how the market prices this risk. The author says it is not a research article and that readers should do their own checks.
+
+Our summary: protection is expensive because failures are rare, severe and hard to model. The author compares the options by cost, size and access. Private insurance can cover large amounts but is not open to individuals. Prime brokers, which stand between a firm and the exchanges, can take on the exchange risk for a fee. Event betting markets are open to smaller traders but usually have little :term:`Liquidity`. Credit default swaps, which pay out on a default, existed only as a small private market.
+
+The post also describes improvised hedges. One example uses futures quoted in different currencies to protect against a :term:`stablecoin <Stablecoin>` :term:`Depeg`, with the difference in :term:`funding rates <Funding rate>` as the cost. For individuals, the main advice is simpler: keep assets that are not needed for trading off the exchange, and take wallet security seriously.
+
+The author recalls one prime broker charging about 5% for major exchanges and 9% for Huobi. These are quotes from memory, already a month or two old at the time. Named firms, prices and availability are likely to have changed. The hedges are not tested with data. Our reading: hedges can fail when needed, because the counterparty may be hit by the same crisis.
+
+By Quant Arb, `The Quant Stack <https://www.algos.org/>`__, March 8, 2023.
+
+`Read the blog post <https://www.algos.org/p/hedging-crypto-exchange-risk-howwhere>`__.

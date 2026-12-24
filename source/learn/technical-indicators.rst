@@ -272,3 +272,18 @@ Code: `Multi-Timescale Z-Loop <https://www.tradingview.com/script/dy8s1Y2B-Multi
 By Nordic Alpha Lab (`@NordicAlphaLab <https://x.com/NordicAlphaLab>`__).
 
 `Read the post <https://x.com/NordicAlphaLab/status/2135422718543597607>`__.
+
+Automating Charting - Slightly Less Degen
+-----------------------------------------
+
+A paid coding article that takes support and resistance, a popular idea from :term:`technical analysis <Technical analysis>`, and turns it into rules a computer can apply. Support and resistance are price areas where a market is expected to stop or turn. The article suits :term:`Python` users who want to practise making a vague trading idea precise.
+
+Our summary: the author doubts much of chart reading, but argues that if enough people trade the same levels, their behaviour may leave a real effect. Two approaches are explored. The first looks for prices where a lot of volume has traded, giving more weight to recent activity. This produces a map of levels that can be updated as new trades arrive. The second identifies local highs and lows and fits lines through groups of them, which allows sloping levels as well as horizontal ones.
+
+The examples use AVAX futures trades from August 2022 and the GBP/USD exchange rate from early 2022. They show plots of levels only. Although the introduction promises to test the idea on major currency and crypto pairs, the article contains no trading rules, :term:`backtest <Backtest>` or profit figures. It therefore does not settle whether support and resistance works.
+
+The author notes that the turning-point method has :term:`look-ahead bias <Look-ahead bias>`: a high or low is confirmed only by later prices. In our reading the line-fitting example has the same problem, because it selects the best lines using the whole period and then draws them across it. Any real test must use only what was known at each moment. Despite the subtitle, the methods are simple statistics and regression, not advanced AI.
+
+By Quant Arb, `The Quant Stack <https://www.algos.org/>`__, December 29, 2023. This is a paid post: the full text needs a subscription.
+
+`Read the blog post <https://www.algos.org/p/automating-charting-slightly-less>`__.

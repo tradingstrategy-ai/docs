@@ -802,3 +802,31 @@ Key metrics, for a strategy that trades the last half-hour in the direction of t
 By Guido Baltussen, Zhi Da, Sten Lammers and Martin Martens. Published in the *Journal of Financial Economics* 142(1), 2021.
 
 `Read the paper <https://doi.org/10.1016/j.jfineco.2021.04.029>`__
+
+Breaking Down Momentum Strategies
+---------------------------------
+
+A broad guide to improving :term:`momentum` strategies, which buy recent winners and sell recent losers or follow trends. It suits newer systematic traders, as the author considers momentum the best place to start. A reading list is included.
+
+Our summary: simple momentum works to a degree, and the improvements mostly remove unwanted bets. Ranking raw returns can turn into a bet on :term:`beta` that flips between bull and bear markets, so returns should be adjusted for it. Smooth price moves are preferred to sudden jumps, because news-driven moves are more likely to reverse. Volatility targeting and cost-aware rebalancing help to control risk and :term:`turnover`. A market regime filter may reduce exposure to a :term:`momentum crash`. The author's strongest advice is to combine :term:`time-series momentum` with relative momentum, across many lookbacks and markets, rather than search for one best version. Drift after news shocks is treated as a separate and harder trade.
+
+The author estimates that a widely diversified long-term momentum book can reach a Sharpe ratio of about 1.5-2.0, and that going higher is difficult without shorter timeframes. They cite losses of more than 90% for equity momentum around 2008 and warn against backtests that leave such periods out. These figures are stated rather than demonstrated, and the article contains no backtest of its own. The suggested 90-day regime filter for crypto is a rule of thumb.
+
+By Quant Arb, `The Quant Stack <https://www.algos.org/>`__, April 4, 2023.
+
+`Read the blog post <https://www.algos.org/p/breaking-down-momentum-strategies>`__.
+
+Timeframe Crowding - An Interesting Effect
+------------------------------------------
+
+A short experiment, with Python code and free Yahoo Finance data, on whether popular lookback periods work better in :term:`momentum` strategies. It is for readers who want a research idea to extend.
+
+Our summary: much of the momentum literature uses lookbacks of 6, 9 or 12 months. The author asks whether lookbacks that are multiples of three do better simply because many traders use them. The idea is that crowding can support a trade as well as erode it. They run one simple strategy on S&P 500 shares from 2010 to 2022, changing only the lookback from 3 to 36.
+
+The average :term:`Sharpe` ratio was 0.57 for multiples of three, 0.53 for other periods and 0.67 for multiples of twelve. Six months was an exception and did poorly. The author calls the effect very noisy and unproven, and suggests testing other markets and strategies. They also admit that the strategy, largely written by ChatGPT, ignores costs and uses a fixed list of shares, which introduces :term:`survivorship bias`.
+
+We would add a stronger caution. In our reading, the published code applies the lookback to daily returns, so a setting of 12 appears to mean 12 trading days, not 12 months. If the chart was made with this code, it does not test the monthly claim. The gap between 0.57 and 0.53 is also small, and no significance test is given.
+
+By Quant Arb, `The Quant Stack <https://www.algos.org/>`__, May 19, 2023.
+
+`Read the blog post <https://www.algos.org/p/timeframe-crowding-an-interesting>`__.

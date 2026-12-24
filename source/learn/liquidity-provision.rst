@@ -216,3 +216,115 @@ The tutorial is about wiring and quoting mechanics, not profitability. It report
 By `NautilusTrader <https://nautilustrader.io/>`__ (Nautech Systems), first published in June 2026.
 
 `Read the tutorial <https://nautilustrader.io/docs/nightly/tutorials/lighter_rwa_composite_mm/>`__.
+
+Levering to the tits - dead simple alpha
+----------------------------------------
+
+A paid look back at a simple strategy that the author says worked in 2021 and 2022: :term:`market making <Market making>` between two stablecoins with a lot of :term:`leverage <Leverage>`. It is a good introduction to how a slow, mechanical :term:`order book <Order book>` behaves.
+
+Our summary: a market maker earns the gap between buying and selling prices. In stablecoin pairs, the smallest permitted price step keeps this gap wider than it would naturally be. Traders cannot offer a better price, so they compete by waiting in the queue. Returns therefore pay for patience and risk more than for forecasting skill. As more capital arrives, queues become longer and returns fall. The article also discusses how the distribution of orders can hint at the next price, and why the coins held should match the coins borrowed.
+
+The author's example is BUSD/USDT on Binance. They estimate about 8 :term:`basis points <Basis point>` a day, or 29.2% a year without compounding, and more than 200% with leverage. These are illustrative calculations and recollections; no backtest or trading record is shown. By August 2023 the author put the basic return at about 10%, which prime broker borrowing costs would mostly absorb.
+
+The strategy earns small amounts most of the time, but a stablecoin losing its :term:`peg <Depeg>` can cause a sudden large loss, and leverage increases it. Exchange failure is another risk. Actual returns depend on queue position and on fills that arrive just before the price moves against the trader. Fees, loan rates and the example pair all reflect 2023 conditions and should be checked again before use.
+
+By Quant Arb, `The Quant Stack <https://www.algos.org/>`__, August 13, 2023. This is a paid post: the full text needs a subscription.
+
+`Read the blog post <https://www.algos.org/p/levering-to-the-tits-dead-simple>`__.
+
+Finding Fair Value [CODE INSIDE]
+--------------------------------
+
+This article explains :term:`fair value <Fair value>`, the price a :term:`market maker <Market making>` quotes around. It covers spot, futures and options, with most of the space given to options and Python code. It is for developers starting in market making, and it is useful background for the author's later four-part series on options market making.
+
+Our summary: fair value does not come from a mysterious new model. It starts from the market's own price, which is then adjusted by the maker's forecasts. For spot and futures, the author says the :term:`mid price <Mid Price>` is a good enough start in nearly all cases. Weighting it by :term:`order book <Order book>` size is a later refinement. Options need a smooth volatility surface that keeps prices consistent across strikes and expiries. The article fits one to Bitcoin options with the public SVI model, then introduces the older Orc Wing model, whose parameters are easier for a trader to adjust by hand.
+
+The edge comes from the next step: using simple regressions to learn how the curve, or a price on a smaller exchange, should move when something else changes. A maker that adjusts faster or more accurately than others avoids always being one step behind.
+
+The article shows fitted curves and surfaces, but no measure of fit quality, forecast accuracy or profit. Spread, inventory skew and quote size are named as separate problems and left out. Claims about which models large firms use rest on the author's word. Our reading: the note about removing out-of-the-money options during data preparation looks like a slip, because the author's later article keeps them and drops the in-the-money ones.
+
+By Quant Arb, `The Quant Stack <https://www.algos.org/>`__, March 10, 2024. This is a paid post: the full text needs a subscription.
+
+`Read the blog post <https://www.algos.org/p/finding-fair-value-code-inside>`__.
+
+Market Making For Dummies
+-------------------------
+
+An introduction to :term:`market making`, the business of quoting both a buy and a sell price and earning the difference. It is written for traders coming from arbitrage or statistical trading, and draws mainly on crypto exchanges. One short Python example is included.
+
+Our summary: the author ranks edge first, spreads second and risk third. Edge means estimating :term:`fair value` well and reacting quickly. On a smaller exchange, much of that estimate comes from larger venues, because their prices tend to move first. Spreads can be steered towards a target share of volume, which is a less noisy guide than profit. Complex inventory models get little praise: correlations that look like hedges can fail exactly when informed traders are on the other side. The article also explains why market makers sometimes take liquidity, how small price improvements win priority, why exchange rebates act like a floor under the spread, and which kinds of delay hurt most.
+
+The author suggests that smaller tokens and unusual venues suit newcomers better than Bitcoin and Ether on major exchanges, but warns of token collapses and insider selling. They put about half of adverse selection costs, meaning losses to better-informed traders, down to cross-exchange arbitrage. No data supports that figure, and there is no :term:`backtest` or profit record. Our reading: treat it as practitioner opinion from 2024. Comments on exchange fees and competition may have dated.
+
+By Quant Arb, `The Quant Stack <https://www.algos.org/>`__, August 26, 2024. This is a paid post: the full text needs a subscription.
+
+`Read the blog post <https://www.algos.org/p/market-making-for-dummies-code-inside>`__.
+
+Professional Options Market Making & Taking [CODE INCLUDED]
+-----------------------------------------------------------
+
+This is the first of four articles on :term:`options <Options>` :term:`market making <Market making>`. It covers pricing: how professional firms fit a volatility curve and trade around it. Part two studies how trades move the curve, part three builds a live pricing service, and part four adds spreads, sizing and risk limits. It suits Python developers who already know basic option terms. An earlier article by the author, Finding Fair Value, is useful background.
+
+Our summary: an exchange lists too many options to model each one separately. A volatility curve solves this by describing :term:`implied volatility <Volatility>` across all strikes with a few parameters, such as overall level, skew (the tilt between puts and calls) and convexity (how expensive the extremes are). The article fits a simple academic model, SSVI, and the older Orc Wing model to Bitcoin options on Deribit. It also shows how to penalise curves that would allow riskless arbitrage. The trading idea is to forecast the parameters instead of individual prices. A maker quotes around its own curve and builds inventory where it disagrees with the market. A taker looks for the largest pricing gaps while keeping net risk small.
+
+On one snapshot, the Wing curve visibly follows market quotes better than SSVI. The author also sees :term:`mean reversion <Mean reversion>` in the skew and convexity parameters. That evidence is a visual reading of about two days of data for a single expiry, and the author says the sample is too short to model. They add that some spikes may only reflect missing quotes. There is no backtest, cost estimate or profit figure. Fits also become harder close to expiry.
+
+By Quant Arb, `The Quant Stack <https://www.algos.org/>`__, January 26, 2025. This is a paid post: the full text needs a subscription.
+
+`Read the blog post <https://www.algos.org/p/professional-options-market-making>`__.
+
+Options MM Part 2 - Options Trade Impact Modelling [CODE INSIDE]
+----------------------------------------------------------------
+
+This is the second of four articles on :term:`options <Options>` :term:`market making <Market making>`. It asks how a single trade should change the price of every other option on the same curve. It builds on the data and curve fitting from part one. Part three then moves curve pricing to a live system, and part four covers spreads, sizing and risk. It is for researchers who are comfortable with Python and regression.
+
+Our summary: after a trade there is a short delay before all quotes adjust. A market maker that waits for others to react will be left with stale prices. The article compares fitted curve parameters shortly before and after each trade, then regresses the changes on the direction and size of the trade. It also separates in-the-money from out-of-the-money trades. The wider lesson is that copying the market is not enough: a maker needs its own view of where the curve will go next.
+
+The sample is about 3,500 trades in one Bitcoin expiry on Deribit over roughly three days. Changes in skew and in the parameter the author treats as convexity are strongly linked, with an R-squared of 0.652. The other two links between parameters are weak, at 0.121 and 0.100. Buys slightly raise overall :term:`volatility <Volatility>` and sells slightly lower it, but the author calls the trade effects weak and wants more data. The results are in-sample, with no profit or cost test. Our reading: the strongest link may partly come from how the curve is fitted, because in the published code that parameter shifts the curve sideways and can offset skew. The introduction also proposes the Wing model, but the analysis uses the simpler SSVI model.
+
+By Quant Arb, `The Quant Stack <https://www.algos.org/>`__, March 1, 2025. This is a paid post: the full text needs a subscription.
+
+`Read the blog post <https://www.algos.org/p/options-mm-part-2-options-trade-impact>`__.
+
+Live Options Market Making Quoter (OMM Pt.3)
+--------------------------------------------
+
+This is the third of four articles on :term:`options <Options>` :term:`market making <Market making>`. It turns the curve fitting from part one into a program that runs on live Deribit data for Bitcoin and Ether options. Part two covers how trades move the curve, and part four covers the spreads, skews and sizes that this version leaves out. It is aimed at developers. Most of the article is a full Rust code listing that calls Python for the optimisation.
+
+Our summary: the author splits a trading system into two parts. A pricing server receives the :term:`market data feed <Market data feed>` and works out :term:`fair values <Fair value>`. A separate trading server sends orders. This article builds only the first part. It collects quotes for each expiry, waits until enough strikes have data, and then refits a Wing model volatility curve at regular intervals. Reusing the research code in the live system saves rewriting it, and the author considers the speed acceptable because the numerical library underneath is compiled.
+
+The article shows sample output, but gives no latency measurements, fills or profit figures. The author is clear that this is not a complete market maker. Order execution, portfolio and risk management, data quality checks and connection handling are all missing, and they describe these as the harder part. Our reading: the published code fits the exchange's own mark volatilities and prints the fitted curve, so it does not yet produce independent bid and ask quotes or react to individual trades. Treat it as a learning base, not production software.
+
+By Quant Arb, `The Quant Stack <https://www.algos.org/>`__, May 21, 2025. This is a paid post: the full text needs a subscription.
+
+`Read the blog post <https://www.algos.org/p/live-options-market-making-quoter>`__.
+
+Advanced Market Making
+----------------------
+
+A follow-up to the author's beginner guide to :term:`market making`. It walks through the parts of a working quoting system and is aimed at developers who already know the basics and want to know which parts drive profit.
+
+Our summary: short-term profit depends mostly on :term:`fair value`, then spreads, then skew, which means shifting quotes to attract or shed inventory. A forecast should be judged on the moments when orders are filled, since fills are not random and often arrive when the forecast is wrong. Skew is presented as a defence against informed traders loading the market maker with bad inventory, so it should be stronger on venues with informed flow and gentler on retail venues. Larger firms also lean their quotes towards slower signals, using cheap execution to profit from ideas too weak to pay normal trading costs. Quoting on a small exchange around a leading exchange's price is described as a form of arbitrage done entirely with :term:`maker orders <Maker order>`.
+
+The article also covers reward programmes, choosing which markets to quote, and how large traders avoid revealing their positions. Rules on order placement and disclosure differ by venue and country, and misleading orders can be illegal.
+
+Numbers in the text are worked examples or rules of thumb, such as rewards sometimes reaching ten times trading profit. The author gives no performance data, and says their idea of success here is closer to a small exchange than to Binance.
+
+By Quant Arb, `The Quant Stack <https://www.algos.org/>`__, August 2, 2025. This is a paid post: the full text needs a subscription.
+
+`Read the blog post <https://www.algos.org/p/advanced-market-making>`__.
+
+Advanced Options Market Making
+------------------------------
+
+This is the fourth article in a series on :term:`options <Options>` :term:`market making <Market making>`. Part one fits a volatility curve, part two models how trades move it, and part three runs the pricing live. This part explains how to turn a :term:`fair value <Fair value>` into actual quotes. It is mostly conceptual, with no code, and suits readers who already understand the Greeks (measures of option risk).
+
+Our summary: a quote is fair value, plus a skew to manage inventory, plus a spread to pay for risk. Each risk in the book contributes to the skew and the spread. The author prefers to size quotes so that each option offers a similar total expected edge, within limits. Wider quotes then become smaller, and tighter quotes become larger. Spreads should grow with size, but less than proportionally, because larger positions take longer to unwind. Beyond the usual Greeks, the article lists limits on items such as concentration in one strike, expiry or price region.
+
+The article also explains why multi-leg trades are often cheaper through a private quote request: the dealer prices the net risk instead of each leg. For illiquid options it compares hedging with an index against hedging with correlated assets, and warns that informed traders can exploit makers who trust correlations too much. When quoting on several exchanges, margin does not offset between venues, so a balanced book can still suffer a :term:`liquidation <Liquidation>` on one of them.
+
+The advice draws on the author's experience. No data, backtest or performance figures are given. Comments on which crypto venues are liquid date from November 2025.
+
+By Quant Arb, `The Quant Stack <https://www.algos.org/>`__, November 18, 2025. This is a paid post: the full text needs a subscription.
+
+`Read the blog post <https://www.algos.org/p/advanced-options-market-making>`__.

@@ -955,3 +955,89 @@ The figures come from the 2007 Federal Reserve working paper saved here, by Boll
 By Tim Bollerslev, George Tauchen and Hao Zhou. Published in *The Review of Financial Studies* 22(11), 2009.
 
 `Read the paper <https://doi.org/10.17016/feds.2007.11>`__
+
+Equity Option Mispricing Effects
+--------------------------------
+
+This short article surveys documented patterns in equity :term:`options <Options>` that may leave some contracts too expensive or too cheap. It is a source of research ideas for traders who already understand implied volatility and delta hedging, which means offsetting an option's exposure to the share price.
+
+Our summary: the effects fall into three groups. The first is event-driven: implied volatility tends to rise before company earnings and fall afterwards. The second is overpayment for lottery-like bets, such as calls on growth stocks or financially distressed firms. The author thinks retail demand is the main cause for growth stocks. The third is made of signals that predict delta-hedged option returns: the gap between past and implied volatility, share price volatility specific to the company, and :term:`momentum <Momentum>` in option returns. The author sees several of these as risk premiums and suggests collecting them in a diversified way, when they are largest. They also argue that hedging on a fixed daily schedule is not ideal, because the real trade-off is between risk and trading costs.
+
+The author cites a :term:`Sharpe ratio <Sharpe>` above 3 before costs for simple option momentum. For a version adjusted for risk factors, they cite above 5 before costs and above 3 after costs. They point to an academic paper for that method, but show no data, charts or tests of their own. The other effects have no figures. They say the earnings effect is now hard to profit from after fees. Our reading: Sharpe ratios this high deserve independent testing with realistic option spreads. Strategies that sell volatility can also suffer large, sudden losses.
+
+By Quant Arb, `The Quant Stack <https://www.algos.org/>`__, June 17, 2023. This is a paid post: the full text needs a subscription.
+
+`Read the blog post <https://www.algos.org/p/equity-option-mispricing-effects>`__.
+
+Small Trader Alpha #5 - Market Making in Binary Markets
+-------------------------------------------------------
+
+Part of a series on trades too small for large firms. It looks at prediction markets, such as Kalshi, that list yes/no questions on financial prices, for example whether a stock index will finish above a given level. It is for small traders who know basic :term:`options` theory, and includes Python examples.
+
+Our summary: such a contract is in effect a binary option, which pays a fixed amount or nothing. Ordinary listed options on the same asset already contain the market's view of future :term:`volatility`. That view can be converted into a :term:`fair value` for the yes/no contract using the standard Black-Scholes model. A trader can then quote around this value on the prediction market, where the author believes most customers are retail. When strikes or expiry dates do not match, volatility is estimated between the available points. The article also mentions price gaps between prediction venues, and suggests position limits and stress tests, because these contracts can change value abruptly near the strike.
+
+No backtest, fill data or profit figures are given. Claims about weak competition, venue incentives and large arbitrages reflect early 2024 and may no longer hold.
+
+Our reading: the basic formula ignores how implied volatility changes from strike to strike, which can matter a great deal for binary options. Settlement rules, contract wording, fees and expiry times must also match before two prices are comparable. Access to these markets depends on local law.
+
+By Quant Arb, `The Quant Stack <https://www.algos.org/>`__, April 6, 2024. This is a paid post: the full text needs a subscription.
+
+`Read the blog post <https://www.algos.org/p/small-trader-alpha-5-market-making>`__.
+
+Options / Volatility Quant Resources
+------------------------------------
+
+This free post is a reading library, not a strategy article. It collects around 250 PDF files on :term:`options <Options>` and :term:`volatility <Volatility>`, sorted into 15 topics. It is for people who want to study the research directly, from classic pricing theory to recent work. Many papers are mathematical, so beginners may want an introductory options book first.
+
+Our summary: the author's view is that reading papers, and above all implementing them, is one of the best ways to learn a field. The topics include option return factors and :term:`momentum <Momentum>`, delta hedging (offsetting the price risk of the underlying asset), currency options, :term:`machine learning <Machine learning>`, market microstructure and flash crashes. There are also sections on volatility forecasting, the VIX index and its futures, variance swaps, and volatility surface models. Two sections gather older Goldman Sachs research notes and papers by Peter Carr. The largest groups cover rough volatility, a family of models where volatility moves in a jagged way, and volatility surfaces.
+
+The post gives no commentary on individual papers, no ranking and no suggested reading order. Some files appear more than once, and some are listed only by a file name that does not reveal the title. It reports no results of its own. Our reading: it works best as a reference list. Traders may find the sections on hedging, option return factors and volatility forecasting the most practical starting points. The collection dates from April 2024, so later research is missing.
+
+By Quant Arb, `The Quant Stack <https://www.algos.org/>`__, April 11, 2024.
+
+`Read the blog post <https://www.algos.org/p/options-volatility-quant-resources>`__.
+
+Where will crypto go?
+---------------------
+
+This short, free post uses option prices to estimate where the market thought Bitcoin and :term:`Ether` might trade at expiry. It is for readers with basic knowledge of :term:`Options` who want to see how implied probabilities are built. Short Python examples are included.
+
+Our summary: option prices contain an implied :term:`Volatility`, which is the size of price moves that the market is paying for. The Black-Scholes model can convert this into the chance that the price finishes above a given strike. Doing this across many strikes gives a full probability curve. The author first uses this direct method, then blends many log-normal curves, giving more weight to options with a tight :term:`Bid-Ask Spread`. The second method is smoother but hides some local detail.
+
+The charts cover expiries in May, June and September 2024. In the direct method, the most likely Bitcoin level for the end of May is around $60,000. The chance of finishing within $1,000 of any one level peaks at only about 5-6%, and at just over 3% for September. Uncertainty widens with time, with a long tail towards high prices.
+
+The author stresses that implied volatility is not the same as future volatility, and that illiquid options distort the tails. They name better methods for later articles. The results were never checked against actual prices. Our reading: option-implied probabilities include a price for risk, so they are not neutral forecasts. The blended model code also appears to apply time to expiry twice in one term, which would shift the curve slightly.
+
+By Quant Arb, `The Quant Stack <https://www.algos.org/>`__, April 18, 2024.
+
+`Read the blog post <https://www.algos.org/p/where-will-crypto-go>`__.
+
+Calculating Implied Volatility... Fast
+--------------------------------------
+
+This article compares ways to calculate implied volatility, the :term:`volatility <Volatility>` level that makes a pricing model match an option's market price. The standard model has no exact formula for it, so software must search for the answer. That becomes a bottleneck with large order book datasets or live risk systems. The article is for researchers and developers who work with :term:`options <Options>` data in :term:`Python` or Rust.
+
+Our summary: the baseline is Newton's method, which improves a guess step by step. Two changes make it much faster: using a compiled language and starting from a cheap approximate formula. A better starting guess is not always worth it, because the extra calculation can cost more than the steps it saves. The article also covers a well-known method by Jäckel, designed to be accurate and steady across all inputs. For live trading, the author says large firms usually calculate a grid of values in advance and look them up.
+
+In the author's tests, plain Python took around 0.7 to 1.7 milliseconds per calculation. Rust with a simple starting guess took roughly 150 to 300 nanoseconds, with errors far below one basis point of volatility. A more precise starting guess was slower in every case, at about 260 to 310 nanoseconds. In a separate older test, the author found Jäckel's method about twice as slow as tuned Newton, but much more consistent.
+
+The published benchmark uses only at-the-money options with one year to expiry, on one computer. The author warns that approximate formulas lose accuracy near expiry, and that Newton can take up to 20 times longer in extreme cases. Test on your own data before choosing.
+
+By Quant Arb, `The Quant Stack <https://www.algos.org/>`__, May 8, 2024. This is a paid post: the full text needs a subscription.
+
+`Read the blog post <https://www.algos.org/p/calculating-implied-volatility-fast>`__.
+
+Alpha in reading the contract specs
+-----------------------------------
+
+A short, free article showing how careful reading of a contract specification can uncover a pricing error. The example is crypto :term:`options <Options>` in their last hours before expiry. Readers need a basic understanding of option pricing.
+
+Our summary: the major crypto option venues settle to a time-weighted average price (:term:`TWAP`), not to the last traded price. An average moves less than a single price, so the option deserves a lower :term:`volatility <Volatility>` close to expiry. The author finds that many market makers include the part of the average that is already known, but do not reduce volatility for the part still to come. As a result, some options close to expiry are quoted too high. The effect is largest for options out of the money, although those also have the fewest quotes.
+
+The author's rough estimate is that averaging halves the effective volatility. The output of two Monte Carlo models, which simulate many price paths, lists BTC options from January to May 2023 with bids above estimated fair value. The gap ranges from almost nothing to about 80%. This is a list of model differences, not a record of trading profits.
+
+The trade means selling options whose risk changes very quickly, with heavy margin use and the chance of rare, large losses. The options are illiquid and the author does not consider this a major strategy. Our reading is that the halving rule depends on how much of the option's remaining life falls inside the averaging window, so it should be calculated for each contract. The introduction says that options trade below their value, while the examples and the trade show the opposite.
+
+By Quant Arb, `The Quant Stack <https://www.algos.org/>`__, March 22, 2025.
+
+`Read the blog post <https://www.algos.org/p/alpha-in-reading-the-contract-specs>`__.

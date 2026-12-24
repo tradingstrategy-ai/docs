@@ -836,3 +836,151 @@ The saved PDF is the accepted manuscript dated July 2020. Published in the Journ
 By Carol Alexander and Daniel F. Heck.
 
 `Read the paper <https://doi.org/10.1016/j.jfs.2020.100776>`__
+
+Execution - Without The Fluff
+-----------------------------
+
+This free article explains how to turn a trading decision into actual fills at a good price. It is for traders who understand order types and want a practical framework. Most examples come from crypto, and the author says they know high- and medium-frequency execution better than large institutional orders.
+
+Our summary: execution problems lie between two extremes. A small order mainly needs to avoid being filled by better-informed traders. A very large order mainly suffers from its own :term:`Price impact`. Total cost combines fees, spread, impact, bad fills, delay and :term:`Slippage`, and the mix changes with order size and holding period.
+
+The choice between waiting with a :term:`Limit order` and paying to trade at once depends on signal strength, how quickly the signal fades and the chance of a fill. News trades usually justify paying. Slow signals leave time to wait for uninformed traders. The author adds that it is hard to be filled passively when everyone wants the same side, and easier when trading against a recent move. For large orders, they discuss limiting visibility and taking liquidity on several exchanges together. Many smaller venues copy quotes from a larger one, so the visible depth is partly duplicated.
+
+There is no backtest or fill data. The numbers are examples, such as a Binance taker fee of 1.57 basis points and a spread of about 0.5 basis points. Fees and exchange dominance date from April 2023. Our reading: treat this as a way to frame the problem and measure your own costs.
+
+By Quant Arb, `The Quant Stack <https://www.algos.org/>`__, April 24, 2023.
+
+`Read the blog post <https://www.algos.org/p/execution-without-the-fluff>`__.
+
+Low Latency Dup. Data Aggregation
+---------------------------------
+
+A system design article on handling duplicate market data in crypto trading. It is for developers, and for researchers who want to put their own strategies into production.
+
+Our summary: crypto exchanges publish the same information through several addresses, feeds and update speeds, and no single one is always first. A fast system therefore listens to many of them, passes on the first copy of each update and discards the rest. The strategy itself sees one clean stream. Some messages, such as private fills and public trades, normally arrive before the full :term:`order book` update, so the system can estimate the current book before it is officially published.
+
+The second theme is keeping an accurate record of your own orders. Messages can arrive out of sequence, so a cancellation may reach the exchange before the order it refers to. Developers must choose between waiting for confirmation, which is safer but slower, and moving ahead while handling the resulting errors.
+
+The author mentions about 150 microseconds to pass data from a central server to nearby strategies, but provides no benchmarks or trading results. They say the full approach is excessive for most strategies and that a rival with a unique method may still be faster. The Binance addresses, feed speeds and hosting details date from 2023 and should be checked. Our reading: the design principle has aged better than the specifics.
+
+By Quant Arb, `The Quant Stack <https://www.algos.org/>`__, October 7, 2023. This is a paid post: the full text needs a subscription.
+
+`Read the blog post <https://www.algos.org/p/low-latency-dup-data-aggregation>`__.
+
+Hide N' Seek Pt.1 - Avoiding Detection
+--------------------------------------
+
+This article opens a planned three-part series on hiding and detecting large orders. It is for traders whose orders are big enough to move the market, and for anyone who wants to understand what trade data reveals about others. The examples are mostly from crypto.
+
+Our summary: a large order split into regular pieces leaves a visible pattern. Others can trade ahead of it, because an execution algorithm usually keeps buying or selling even when the price gets worse. This increases :term:`Price impact`. The general answer is to look like the rest of the market, not to look random. Real trading has its own habits, such as round order sizes and busy hours, so uniform randomness can also stand out.
+
+The author also explains when secrecy is unnecessary. If enough :term:`Liquidity` is available to finish at once, detection no longer matters. In markets such as :term:`Options`, telling dealers about a large order can bring better prices. The same study of trade sizes can help to spot wash trading, meaning fake volume created by trading with oneself.
+
+The evidence is descriptive: Binance BTC/USDT charts of trade sizes and hourly volume, with the size data taken from early February 2023. They show clusters at certain sizes and strong daily patterns. There is no test of how much cost the approach saves. Our reading: splitting genuine orders is normal practice, but wash trading, spoofing and other misleading activity are illegal in many markets. Check the rules of each venue and jurisdiction.
+
+By Quant Arb, `The Quant Stack <https://www.algos.org/>`__, November 19, 2023. This is a paid post: the full text needs a subscription.
+
+`Read the blog post <https://www.algos.org/p/hide-n-seek-pt1-avoiding-detection>`__.
+
+Hide N' Seek Pt.2 - Detection
+-----------------------------
+
+This article continues the series on hidden orders by changing sides. It asks how an observer could tell from public data that a large order is being worked. It is for researchers with some knowledge of market data and signal processing.
+
+Our summary: simple execution algorithms repeat themselves. A :term:`TWAP` algorithm spreads an order evenly over time, and a :term:`VWAP <Volume-weighted average price>` algorithm spreads it according to volume. Both can leave regular traces. The article moves from basic checks for repetition to Fourier analysis, a mathematical method that finds hidden cycles in a series. Trades arrive at uneven times, so a version made for irregular data is needed.
+
+The author considers another idea among the strongest: compare one exchange with the combined :term:`Order book` and volume of all exchanges. Activity that is unusual on one venue, compared with the wider market, may point to a large trader. This suits crypto because the same asset trades in many places. It is harder in equities.
+
+The article presents methods only. It gives no detection rates, false alarm rates or trading profit, and it leaves a complete strategy for a later part. The code provided downloads trades from Binance and is not the detection code. Our reading: regular patterns can also come from market makers and other bots, so false signals are a real concern. Analysing public data differs from :term:`Frontrunning` based on confidential client orders, which is illegal in many markets. Seek advice on the rules that apply to you.
+
+By Quant Arb, `The Quant Stack <https://www.algos.org/>`__, December 9, 2023. This is a paid post: the full text needs a subscription.
+
+`Read the blog post <https://www.algos.org/p/hide-n-seek-pt2-detection>`__.
+
+HFT Research For Dummies
+------------------------
+
+A hands-on guide to routine research tasks in :term:`high-frequency trading`, with Python examples on crypto order book data. It suits developers who can code and want to see what day-to-day analysis looks like.
+
+Our summary: the article starts with :term:`price impact`, the cost of pushing an order through the :term:`order book`, and compares stored snapshots with a feed of individual changes. It then turns to delay. In cloud-hosted crypto markets the network is slow and variable, so the author sees more value in server location and connection quality than in shaving microseconds from code. Later parts look at how often passive orders at different distances would be filled, and at why trades lose money. A fill that looks bad on its own may still be useful if it cheaply removes unwanted inventory. Heavy parameter optimisation is discouraged.
+
+In a simplified simulation, a trader with 1 millisecond of computing delay still beats one with 0.01 milliseconds about 48.5% of the time, because network noise dominates. This assumes normally distributed delays, which the author admits is unrealistic. Charts reused from earlier arbitrage work show large hypothetical monthly returns, peaking around 60%, but this article does not test them against realistic execution.
+
+Our reading: the impact model is only a demonstration. Its estimate for a large order is lower than the measured cost of a smaller one from the same snapshot, so it needs proper calibration. Details of exchange hosting regions date from 2024 and may have changed.
+
+By Quant Arb, `The Quant Stack <https://www.algos.org/>`__, September 21, 2024. This is a paid post: the full text needs a subscription.
+
+`Read the blog post <https://www.algos.org/p/hft-research-for-dummies>`__.
+
+Researching HFT Strategies
+--------------------------
+
+An essay on how to run research with :term:`high-frequency trading` data, where files are huge, slow and messy. It is for researchers and developers building strategies on tick data, and is about working method rather than a specific signal.
+
+Our summary: speed of iteration is the main asset. The author prefers a few weeks of recent data to several years, because market conditions at this time scale change quickly and strong effects show up in small samples. Logs should be easy to reach, split by type and kept to a sensible size. Data should be collected and cleaned before a project needs it. Three kinds of analysis get most attention: markouts, which track the price before and after a fill; a tool for replaying the market around one moment; and grouping past trades by their characteristics to find what loses money.
+
+The author also argues that some questions can only be answered in live trading. Simulating :term:`limit orders <Limit order>` is hard, because other traders react to your quotes. Researchers should therefore be able to test small changes themselves and should watch the strategy trade.
+
+Evidence is anecdotal, drawn from the author's work at trading firms, and there are no performance figures. Quoted speed gains for data tools are not benchmarked. Our reading: the preference for short samples fits mechanical, very short-term effects. It would raise the risk of :term:`overfitting` in slower strategies.
+
+By Quant Arb, `The Quant Stack <https://www.algos.org/>`__, July 1, 2025. This is a paid post: the full text needs a subscription.
+
+`Read the blog post <https://www.algos.org/p/researching-hft-strategies>`__.
+
+Ultimate Crypto Latency Guide
+-----------------------------
+
+A catalogue of twelve techniques for cutting latency, the delay between a market event and your response, on crypto exchanges. It is for developers of arbitrage and :term:`market making` systems who already have reasonably fast code.
+
+Our summary: the common theme is that cloud-hosted exchanges are uneven. Two connections to the same feed can differ, and different feeds report the same event at different times. The techniques therefore use redundancy, choose the quickest route, and infer the current price from whichever message arrives first. Private messages about your own fills and public trade messages often arrive before order book updates, so they can reveal a price change early. Others concern the way orders are sent, changed and cancelled. The author stresses rare slow moments over average speed, because that is when most money is won or lost.
+
+Evidence is limited to the author's experience. One example mentions a gain of about 10% from a different connection type on an unnamed exchange. There are no benchmarks or trading results, and exchange details may change without notice.
+
+Some methods send many duplicate requests, rely on quirks in how an exchange handles orders, or place small orders mainly to gain information. The author notes that exchanges can restrict or suspend accounts for poor order-to-trade ratios. They consider the small information orders legal, but we would not rely on that. Check exchange terms and local market abuse rules first.
+
+By Quant Arb, `The Quant Stack <https://www.algos.org/>`__, February 8, 2026. This is a paid post: the full text needs a subscription.
+
+`Read the blog post <https://www.algos.org/p/ultimate-crypto-latency-guide>`__.
+
+More Advanced Latency Tricks!
+-----------------------------
+
+A short follow-up to the author's crypto latency guide, adding six more ideas for reducing delay. It is for developers already running :term:`high-frequency trading` systems, as most of the ideas make sense only after the basics are in place.
+
+Our summary: the ideas fall into two groups. The first is about finding the fastest route. Accounts, protocol versions and data feeds that should be equivalent can perform differently, so a system should measure them and switch when it pays. The second is about doing less work when markets are busiest. Bursts of trades slow down the trader's own computer as well as the network, so the newest information should be handled first and unnecessary message processing avoided. The author is open about the drawbacks, which include more capital spread over accounts, fragile code and heavy use of request limits.
+
+The only figures concern an undocumented Binance futures data feed. The author says it updates roughly every 30 milliseconds, against 100 milliseconds for the fastest documented one. No tests or trading results are shown, and the claim that none of the tricks had been published before cannot be checked from the article.
+
+Undocumented features can change or disappear without warning. Our reading: using several accounts, undocumented feeds or very frequent requests may breach an exchange's terms, so confirm what is allowed first.
+
+By Quant Arb, `The Quant Stack <https://www.algos.org/>`__, April 26, 2026. This is a paid post: the full text needs a subscription.
+
+`Read the blog post <https://www.algos.org/p/more-advanced-latency-tricks>`__.
+
+Analysing Real Fills
+--------------------
+
+A short data article on what happens after a passive order is filled. The author ran a simple quoting algorithm on 50 heavily traded Binance futures markets for about four days and collected roughly 35,000 fills. It is useful for anyone deciding between :term:`maker orders <Maker order>` and :term:`taker orders <Taker order>`.
+
+Our summary: the main measure is the markout, the gain or loss on a fill compared with the mid price a little later. Most of the loss to better-informed traders has already happened when the fill arrives, so reacting afterwards helps little. Markouts are similar for tight and wide markets. A wider spread therefore leaves more room to profit, which favours passive execution in less liquid markets. The author finds no clear pattern by hour of day.
+
+The average markout is about -1.1 :term:`basis points <Basis point>` after five seconds and barely changes up to one minute. Quotes placed further from the best price did better, at about -0.42 and -0.23 basis points. Those groups hold only 247 and 774 fills, against about 35,000 at the best price. Median waiting time was 67.6 seconds from the first quote, or 27.3 seconds from the order that was filled, with a long tail.
+
+The sample covers four days on one exchange with one system, and the article does not discuss fees. The waiting-time charts appear to use far fewer fills than the headline sample. Our reading: the results are a useful reference point, not a general rule.
+
+By Quant Arb, `The Quant Stack <https://www.algos.org/>`__, May 27, 2026. This is a paid post: the full text needs a subscription.
+
+`Read the blog post <https://www.algos.org/p/analysing-real-fills>`__.
+
+HFT Alpha Research 101
+----------------------
+
+A method article on finding short-term :term:`alpha signals <Alpha signal>`, over horizons from about one second to fifteen minutes. It is for quantitative researchers and includes some Python. The author's later series on high-frequency signals uses the same workflow.
+
+Our summary: the main problem is not finding a signal but knowing whether it is new and how long it lasts. Return targets are built so that each horizon is measured separately, and use mid prices so that trades bouncing between bid and ask do not look like reversals. Known strong effects are placed in a small factor model, similar in spirit to a :term:`Barra factor model`. New ideas are then tested only on the returns the model cannot explain, a step called :term:`residualisation`. Simple position rules keep tests fast enough to try many ideas. For forecasting, a plain linear model serves as the benchmark that more complex models must beat.
+
+The author reports that tree-based models usually win at five minutes and below, while linear models become the better choice from around fifteen minutes. No results are shown for this. Tests are deliberately run before costs, and the author says most of these signals are too weak to trade directly. They are mainly useful for adjusting a market maker's quotes. Our reading: testing many ideas quickly also raises the risk of false discoveries, so the final untouched validation sample matters.
+
+By Quant Arb, `The Quant Stack <https://www.algos.org/>`__, June 2, 2026. This is a paid post: the full text needs a subscription.
+
+`Read the blog post <https://www.algos.org/p/hft-alpha-research-101>`__.

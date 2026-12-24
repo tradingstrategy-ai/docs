@@ -488,3 +488,63 @@ Key metrics: the opening-return forecast has an average out-of-sample R² of 3.4
 By Chan Kim and Peter Reinhard Hansen.
 
 `Read the paper <https://arxiv.org/abs/2607.09426>`__
+
+Using Order Size For Alpha
+--------------------------
+
+An early strategy article by the author, testing whether changes in average trade size predict crypto returns. It is for readers interested in how a simple daily idea is turned into a :term:`backtest`.
+
+Our summary: the strategy asks whether people are suddenly trading in larger amounts than is normal for that asset. The author reads this as rising interest and a reason to buy, and a fall as a reason to sell. A second version looks only at aggressive buying, as a rough proxy for retail demand. Scores are adjusted for :term:`volatility` to limit trading, and the portfolio buys the highest-ranked asset and shorts the lowest each day. It is described as delta neutral, meaning equal money on each side, but the two assets can still move very differently.
+
+The test uses 16 Binance perpetual futures from early 2021 to early 2023, with exchange fees and estimated spreads deducted. The first version returned 5.6% a year with a :term:`Sharpe` ratio of 0.41 and a maximum drawdown of 10.7%. The second returned 10.3% a year, with a Sharpe ratio of 0.78 and a drawdown of 11.6%. Each side used 10% of capital.
+
+The author warns that Sharpe ratios below 1 to 1.5 are often noise and says they would not run this strategy as it stands. Spreads are a single later snapshot, and the fee is the lowest tier, which most traders will not get. Our reading: holding one asset per side makes results depend on a few large moves, and choosing today's liquid assets may add :term:`survivorship bias`.
+
+By Quant Arb, `The Quant Stack <https://www.algos.org/>`__, February 8, 2023. This is a paid post: the full text needs a subscription.
+
+`Read the blog post <https://www.algos.org/p/using-order-size-for-alpha>`__.
+
+A Real HFT/MFT Alpha
+--------------------
+
+A brief article presenting an hourly signal for ranking cryptocurrencies against each other. It is for researchers working with order book data who trade long-short portfolios.
+
+Our summary: the idea is a refinement of :term:`order book imbalance`, the balance between waiting buy and sell orders. The author splits that liquidity by age, using a simple proxy because true order age is not visible. New and old liquidity turn out to predict returns in opposite directions, so combining them is natural. Assets are then compared with each other at each point in time, and the portfolio is rebalanced every hour. The article gives little explanation of why the two groups behave differently.
+
+The charts run from January 2022 to late 2025. Individual versions show :term:`Sharpe` ratios of 2.12 to 2.30, and the combined versions 2.36 and 2.48. The introduction claims a combined :term:`Sortino` ratio above 3, but only one of the two combined versions reaches this, at 3.21. The other shows 2.83.
+
+The key caveat is cost. The tables report a profit of only 0.4 to 0.5 :term:`basis points <Basis point>` on traded volume, with very high turnover. The author calls it a raw signal, and no fees or :term:`slippage` are deducted. Our reading: it is unlikely to survive ordinary taker fees alone and fits better as an input to execution or market making. No out-of-sample test is shown, and there is a sharp one-off loss in 2022.
+
+By Quant Arb, `The Quant Stack <https://www.algos.org/>`__, April 6, 2026. This is a paid post: the full text needs a subscription.
+
+`Read the blog post <https://www.algos.org/p/a-real-hftmft-alpha>`__.
+
+HFT Alphas Pt. 1
+----------------
+
+The first part of a planned five-part series that applies the author's research workflow to real data. It tests nine simple price and order book features on Binance perpetual futures for Bitcoin, Ether and Solana during 2025. It is for researchers who want to see a feature study rather than a finished strategy.
+
+Our summary: the features fall into three families: recent price direction, reversal, and :term:`order book imbalance`, which compares the size waiting to buy with the size waiting to sell. Each is compared with returns over the next five seconds, and separately over the following ten seconds. This shows whether an effect lasts or fades at once. Imbalance near the best price is strongest at both horizons. The article ends with seven features kept for the shorter horizon and five for the longer one.
+
+The best feature has an :term:`information coefficient <Information coefficient (IC)>`, the correlation between signal and later return, of about 0.14 at five seconds. This falls to about 0.01 for the later window. Annualised :term:`Sharpe` ratios reach almost 500 at the short horizon and about 40 at the longer one.
+
+These figures are before costs and are not achievable returns. Features are chosen on the same year of data used to measure them, so the results are :term:`in-sample <In-sample testing>`. Only three assets are tested, and the two imbalance features look alike. The charted 15-second reversal feature works only with its sign flipped, so in our reading it behaves as momentum here.
+
+By Quant Arb, `The Quant Stack <https://www.algos.org/>`__, June 8, 2026. This is a paid post: the full text needs a subscription.
+
+`Read the blog post <https://www.algos.org/p/hft-alphas-pt-1>`__.
+
+HFT Alphas Pt. 2
+----------------
+
+The second part of the author's series on short-term crypto signals. It widens the first study to 30 candidate features on Bitcoin, Ether and Solana futures. It is a brief, chart-led article for readers who have followed the first part.
+
+Our summary: the new candidates cover traded volume, the balance between aggressive buying and selling, volatility, spreads, longer price moves and deeper :term:`order book imbalance`. The aim is to collect a broad set first and remove overlaps later. Imbalance remains the strongest group, and it weakens as orders further from the best price are included. Measures of buying versus selling volume come next among the new ideas. At the longer horizon, volatility and activity measures move up the correlation ranking.
+
+The author keeps 14 features for the five-second horizon and 12 for the later window, using a cut-off :term:`Sharpe` ratio of 5 for the latter. The top features again show annualised Sharpe ratios near 500 at five seconds and about 40 in the later window. Most other features kept for the later window score below 10.
+
+All results are before fees, and selection uses the same 2025 data as measurement, so there is no :term:`out-of-sample <Out-of-sample testing>` evidence yet. Many features are near duplicates, which the author plans to handle in later parts. In the charts, the deeper imbalance series stop around November 2025 while others run to the year end, so the comparison is not perfectly like for like.
+
+By Quant Arb, `The Quant Stack <https://www.algos.org/>`__, June 17, 2026. This is a paid post: the full text needs a subscription.
+
+`Read the blog post <https://www.algos.org/p/hft-alphas-pt-2>`__.

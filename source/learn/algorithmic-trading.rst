@@ -452,3 +452,136 @@ The second half moves to implementation. It covers a positioning-based alpha str
 By Pedma.
 
 `Read the blog post <https://www.tradingresearchub.com/p/the-alpha-advantage-finding-edge>`__.
+
+Outliers - A Deep Dive (PART 2)
+-------------------------------
+
+The second of two articles on extreme values in market data. Where part one tries to limit their damage, this part looks at them as a possible source of :term:`alpha`. It is for researchers interested in event-driven and short-term trading.
+
+Our summary: in calm markets many factors affect prices at once. During a shock, one or two can dominate, such as panic, forced hedging or reaction to news, and this can make prices easier to predict for a short time. The author suggests identifying the type of event, working out who is trading and why, and only then choosing conditions that isolate that cause. Volume, :term:`volatility`, the shape of the move, new highs or lows and time since the event are presented as building blocks, not as signals to try at random. A recurring theme is that a relationship may reverse at its extremes, for example when a strong trend becomes exhausted.
+
+The author is open about the difficulties. Samples are small, spreads widen sharply, and trades are rare, so each one needs a large and reliable edge. Adding many conditions leads to :term:`overfitting`. They mention success with simple time-based reversal rules after sudden moves, but show no data, backtest or performance figures. In our reading, this is a way to form hypotheses, and any idea taken from it needs realistic cost assumptions.
+
+By Quant Arb, `The Quant Stack <https://www.algos.org/>`__, June 8, 2023. This is a paid post: the full text needs a subscription.
+
+`Read the blog post <https://www.algos.org/p/outliers-a-deep-dive-part-2>`__.
+
+Sentiment & News Data
+---------------------
+
+A paid guide to using :term:`alternative data <Alternative data>`, mainly news and social media, in trading. It covers fast reactions to single events as well as slower signals based on overall mood. It is aimed at researchers who are choosing data sources and designing features.
+
+Our summary: the author separates narrow signals, such as posts by one influential person, from broad measures of opinion about an asset. Narrow signals offer more room for original ideas but often become a speed race. Broad signals need better data or better features than the competition has. Raw post counts mislead unless they are adjusted for bots, audience, credibility, the normal level of discussion and mood across the whole sector.
+
+Good news does not always mean that prices rise. The response depends on the :term:`market regime <Market regime>`, the topic, the size of the asset and what the price has already done. The author therefore prefers hybrid strategies that combine sentiment with a known price effect, such as :term:`momentum <Momentum>` or a reversal after a shock. They are sceptical that a more advanced language model is an edge by itself, and advise testing vendor data on a trial before paying for it.
+
+The article gives no performance statistics. One chart shows price paths after two unnamed events, and other claims, such as unusually quiet assets doing well in a Reddit dataset, come without figures. The author says the advice is anecdotal and that they were not running a sentiment strategy at the time. Spreads widen sharply after news, so apparent profits may not be tradable. Collecting data from private chats or websites can also raise legal and terms-of-service questions.
+
+By Quant Arb, `The Quant Stack <https://www.algos.org/>`__, July 31, 2023. This is a paid post: the full text needs a subscription.
+
+`Read the blog post <https://www.algos.org/p/sentiment-and-news-data>`__.
+
+Timeframes & Research Types
+---------------------------
+
+A free, reflective essay on how the research process changes with a strategy's :term:`time frame <Time frame>`. It is helpful for new quantitative researchers choosing an area to specialise in, and for anyone unsure how much evidence a trading idea needs.
+
+Our summary: the author describes three types of research. Mechanical work covers :term:`market making <Market making>` and arbitrage, where cause and effect are visible and a few examples can reveal a problem. Statistical work covers medium-frequency strategies, where a researcher weighs probabilities and must guard against luck and :term:`overfitting <Overfitting>`. Hypothesis-driven work covers long-term strategies, where data is scarce and a sound economic reason carries more weight.
+
+The reason for the difference is that forecasts become less accurate as the horizon grows, while the number of independent observations falls. Fast strategies can be tested in live trading, but are hard to simulate. An order book signal may predict prices well and still lose money, because the order is filled only once the advantage has gone. Slower strategies are easier to simulate, but live feedback takes months. For these, the hypothesis should be fixed before looking at the data.
+
+The essay also compares typical fund structures and fees, and argues that firms tend to stay with the timeframe that suits their size and pay model. The fee ranges are the author's own guesses. No strategy results are given, and the author presents the three categories as a useful simplification with many exceptions, not as an established rule.
+
+By Quant Arb, `The Quant Stack <https://www.algos.org/>`__, May 14, 2024.
+
+`Read the blog post <https://www.algos.org/p/timeframes-and-research-types>`__.
+
+Event-Based Alpha: A Quick Guide
+--------------------------------
+
+A free introduction to event-based trading, where a system reacts to news as soon as it appears instead of predicting the outcome. Examples include inflation releases, court verdicts and celebrity posts about tokens. It suits developers who are considering a first news-driven strategy.
+
+Our summary: a good event trade needs a liquid asset that will clearly respond and is cheap enough to trade. This may be a prediction market, a themed token or a basket of shares selected statistically for its past reaction to similar events. What moves the price is the gap between the outcome and what was already expected, so prediction markets can help to measure expectations even when they are too thin to trade.
+
+The author argues that receiving the information quickly matters far more than fast calculation. Simple code is often enough, because delays in news delivery are much larger than delays in computing. News must also be new, relevant and from a source that matters. After the first move, short-term :term:`momentum <Momentum>` and reversals may offer a second opportunity.
+
+The main risk is cost. The author says that BTC spreads, normally below one :term:`basis point <Basis point>`, can reach 50 to 100 before an inflation release, because :term:`market makers <Market making>` protect themselves. Unscheduled events are therefore more attractive. The article gives no backtest or live results, and the author says openly that some ideas are untested. Vendor prices and claims about market speed date from May 2024.
+
+By Quant Arb, `The Quant Stack <https://www.algos.org/>`__, May 31, 2024.
+
+`Read the blog post <https://www.algos.org/p/event-based-alpha-a-quick-guide>`__.
+
+Where's the edge?
+-----------------
+
+A paid essay on the sources of trading profit, drawn from the author's career and accounts from other people in the industry. It is useful for independent traders deciding where they can compete, and for people considering a career in :term:`quantitative finance <Quantitative finance>`.
+
+Our summary: truly original ideas are rare, so the better question is why a particular trader should be paid. The most reliable answer is a constraint that keeps others away. A market may be too small for a large fund, too troublesome to operate in, too risky or too slow to prove itself. A skilled individual can do well in such niches because the profit is meaningful for one person but not for a large firm.
+
+The author also describes edges that have little to do with signals. Large firms can buy expensive data and spread their costs. People gain from working near a profitable team and from good mentors. Firms profit by finding and hiring talent. :term:`Market making <Market making>` improves through many small fixes, so fast and focused iteration matters. By contrast, bringing advanced theory from another field is seen as an inefficient route to :term:`alpha <Alpha>`.
+
+The article contains no performance data. Figures such as an estimated 40% annual return on a Turkish lira currency trade, which the author says they did not place, are anecdotes. Some examples involve capital controls, bribery, questionable data sources or taking strategies from former employers. The author describes these as features of the industry; they can carry serious legal consequences.
+
+By Quant Arb, `The Quant Stack <https://www.algos.org/>`__, October 12, 2024. This is a paid post: the full text needs a subscription.
+
+`Read the blog post <https://www.algos.org/p/wheres-the-edge>`__.
+
+Real Strategies - The CPI Trade
+-------------------------------
+
+A paid case study of a trade the author says they ran with real money: reacting to US economic releases, chiefly the consumer price index (CPI). It is for readers interested in event trading and in how news spreads between crypto exchanges.
+
+Our summary: the signal is the direction of the surprise, meaning whether the figure is above or below the market forecast. Inflation above forecast tended to push ETH down, and lower inflation pushed it up. Prices took several seconds to adjust, so the trade did not need extreme speed. The author describes two further opportunities. One is short-term :term:`momentum <Momentum>` or reversal after the first shock. The other is a lead-lag trade, where a slower exchange has not yet caught up with a faster one.
+
+The main ETH backtest grows from 10,000 to about 24,000 between January 2022 and early 2023, or to about 52,000 when more types of release are added. It uses exchange quote data and assumes a three-second delay, the spread and the lowest fee tier. The follow-through trade grows from 10,000 to about 19,000, with almost all the gain in 2022. The lead-lag charts from 2024 show some dYdX markets reacting seconds later than the leaders.
+
+There are few events; the CPI scatter plots show only about a dozen points. Gains are concentrated in a year when inflation dominated markets, and the author says the edge has since shrunk. The tests may not capture limited :term:`liquidity <Liquidity>` or :term:`slippage <Slippage>` for larger orders. The author also describes signing up many times for the official release emails to get them sooner, which may breach the provider's terms.
+
+By Quant Arb, `The Quant Stack <https://www.algos.org/>`__, October 17, 2024. This is a paid post: the full text needs a subscription.
+
+`Read the blog post <https://www.algos.org/p/real-strategies-the-cpi-trade>`__.
+
+Beginner Mistakes in Quant
+--------------------------
+
+This article describes habits that hold back new quantitative traders. It is aimed at students, junior researchers and self-taught developers who are choosing what to learn or build next.
+
+Our summary: the common thread is effort spent in the wrong place. The author argues that most trading edge sits in the features, meaning the measurable patterns extracted from data. Forecasting models, portfolio optimisers and execution systems mainly multiply an edge that already exists. A large fund gains a lot from a small improvement across hundreds of signals. A small trader usually gains more from finding one more :term:`Alpha signal`. This is why the author is sceptical of neural networks for beginners.
+
+The same logic is applied to :term:`Market making`. The author thinks academic work focuses too much on managing inventory, when estimating fair value and knowing when to step back matter more. They also favour quick, rough tests over precise ones, warn against building dashboards before there is anything to monitor, and advise treating every excellent :term:`Backtest` as a probable mistake.
+
+The article offers no data to support these views. The figures it uses, such as a 10% improvement from better modelling, are illustrations and not measurements. Our reading: the advice fits small teams best, as the author notes that large firms have good reasons to invest in modelling.
+
+By Quant Arb, `The Quant Stack <https://www.algos.org/>`__, July 12, 2025. This is a paid post: the full text needs a subscription.
+
+`Read the blog post <https://www.algos.org/p/beginner-mistakes-in-quant>`__.
+
+It's All Alphas
+---------------
+
+A paid conceptual article about what medium-frequency trading, high-frequency trading, order execution, arbitrage and options market making have in common. It is best for readers who know the basic terms and want a single way to think about these areas.
+
+Our summary: nearly every trading business depends on :term:`alphas <Alpha>`, meaning measurable signals that say something about future prices. The surrounding system decides how the forecast is turned into money. A slower strategy converts signals into forecasts, then into a portfolio and finally into orders. An execution algorithm uses short-term signals to trade faster or slower. A :term:`market maker <Market making>` uses them to move the fair price around which it quotes. Machine learning and optimisation can multiply a good signal, but cannot rescue one with no value.
+
+The same idea extends further. Arbitrage between exchanges can be treated as quoting around a fair price taken from the more efficient venue, instead of waiting for a fixed gap. In :term:`options <Options>`, a volatility model reduces hundreds of prices to a few parameters, and the edge lies in predicting how those parameters will change.
+
+The article is a framework, not a test. It gives no backtest, data or measured improvement, and its claims rest on the author's experience. Our reading is that it slightly understates cases where speed, fees, :term:`liquidity <Liquidity>` or access decide the result; the author does accept that some fast options trades are won mainly on latency. Arbitrage without a hedge on the second exchange also leaves price risk that must be spread across many trades.
+
+By Quant Arb, `The Quant Stack <https://www.algos.org/>`__, March 7, 2026. This is a paid post: the full text needs a subscription.
+
+`Read the blog post <https://www.algos.org/p/its-all-alphas>`__.
+
+Lessons from the Desk
+---------------------
+
+This free essay describes what makes a quantitative research team productive. The author has worked as head of quantitative research at several funds and trading firms. It is written for team leads, but much of it also applies to a person working alone. Sample Python code for loading and collecting data is included.
+
+Our summary: the central idea is speed of iteration. A team that can test more ideas in the same time has a better chance of finding profitable ones. Shared tools therefore matter: one maintained :term:`Backtest` library, one data loader, and datasets that are collected and prepared automatically each day. The author separates this from building elaborate trading infrastructure too early. A motivated team should need only a few weeks to create useful research tools.
+
+Data should exist before it is needed, be checked for errors, and be stored so that it is quick to read. Timestamps need care, because data that was not truly available at the time breaks a test. :term:`Point-in-time data` is the ideal. On hiring, the author prefers experienced specialists for specialist problems, and finds that remote work suits senior staff better than juniors.
+
+The support is anecdotal. One poorly chosen database cost $30,000 a month and was still unusable. Rewriting a forecasting model in Rust, with help from an AI assistant, cut its run time from 8-12 hours to 15-20 minutes. There are no trading results or team comparisons. Our reading: the praise for working until 2am is a cultural preference, and the article does not show that it improves returns. The author says that an AI tool made light edits to the wording.
+
+By Quant Arb, `The Quant Stack <https://www.algos.org/>`__, June 29, 2026.
+
+`Read the blog post <https://www.algos.org/p/lessons-from-the-desk>`__.

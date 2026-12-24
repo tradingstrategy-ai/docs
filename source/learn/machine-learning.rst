@@ -2067,3 +2067,76 @@ The authors say that Sharpe ratios above 7 come mostly from frequent trading wit
 By Kasymkhan Khubiyev, Mikhail Semenov, Irina Podlipnova, and Dinara Khubieva.
 
 `Read the paper <https://arxiv.org/abs/2509.04541>`__
+
+Outliers - A Deep Dive (PART 1)
+-------------------------------
+
+The first of two articles on extreme values in market data. This part treats them as a problem to detect and control. It is for researchers who fit regressions or other models to returns and find that a few points dominate the result.
+
+Our summary: the author advises looking at outliers before removing them. Plots, extreme percentiles and quantile regression help to show how many there are, and whether they follow the same pattern as the rest of the data. If they do, they may be the most valuable points. If not, they should be softened in the main model and studied on their own. For softening, the author usually caps extreme values, a step known as winsorising. They compare this with log, median-based and other scaling methods, noting that min/max scaling makes outliers stand out more. On modelling, they favour ridge regression, a form of :term:`regularization` that shrinks weights without dropping inputs, because weak features should be rejected during research. They also explain why squared-error regression gives extreme points extra influence, and why absolute error is often more robust.
+
+The article is a survey of techniques with practical opinions. It has no dataset and no comparison of results, so statements about what works better out of sample rest on the author's experience. Which method suits a given signal remains something to test.
+
+By Quant Arb, `The Quant Stack <https://www.algos.org/>`__, May 26, 2023.
+
+`Read the blog post <https://www.algos.org/p/outliers-a-deep-dive-part-1>`__.
+
+Automating Alpha Pt.1 - The Overview
+------------------------------------
+
+The first part of a paid series on automated alpha discovery, where software searches for trading signals instead of a researcher writing each one by hand. It gives an overview for quantitative researchers and developers before the later, more detailed parts.
+
+Our summary: a trading system can be seen as a chain from data to signal, forecast, portfolio and order. The author recommends automating mainly the signal step, because searching over every step at once gives too many ways to fit noise. A formula can be stored as a tree of data and operations, which a computer can change piece by piece. Larger graphs can describe a whole strategy, and flow charts suit rule-based systems. These structures are also useful for building and deploying strategies by hand.
+
+The article separates learning from historical data, which suits slower strategies, from learning through market feedback, which suits :term:`market making <Market making>` and other cases where getting an order filled affects the outcome. It also suggests starting from simple, well-understood signals instead of searching blindly.
+
+No strategy performance is reported. The author expects live results to fall well short of the :term:`in-sample <In-sample testing>` result, and says that controlling complexity matters more than clever search methods. They also assume that anything a standard search finds in common data has already been found by others. A useful warning is that manual researchers can cause the same :term:`overfitting <Overfitting>` by repeatedly changing a failed idea, usually without counting their attempts.
+
+By Quant Arb, `The Quant Stack <https://www.algos.org/>`__, May 22, 2024. This is a paid post: the full text needs a subscription.
+
+`Read the blog post <https://www.algos.org/p/automating-alpha-pt1-the-overview>`__.
+
+Automating Alpha Pt.2 - Best Practices
+--------------------------------------
+
+The second part of a paid series on automated alpha discovery. It collects practical advice for researchers who use genetic algorithms, a search method that repeatedly combines and changes candidate formulas, to find trading signals. It assumes knowledge of the first part.
+
+Our summary: the search should be given as much market knowledge as possible, so that it does not waste effort on poor formulas. Inputs should be made comparable between assets, since a raw price difference mainly shows which share has the higher price. Common data and operations should be tried more often than obscure ones. Known effects such as :term:`momentum <Momentum>` make better starting points than random formulas. Unrelated types of data are usually better searched separately.
+
+The central recommendation is breadth over depth. Many simple signals with low correlation can combine into a strong portfolio, while a small group of complex signals with impressive test results is more likely to be :term:`overfitted <Overfitting>`. Each signal should be judged by what it adds to the whole. For long histories, the author also suggests giving recent data more weight, because signals fade over time.
+
+The article offers rules of thumb without experiments or performance figures, so readers cannot see how much each one helps. The author is clear that automation does not create an edge in well-studied data. It mainly saves time for teams that already have unusual data. Our reading is that the number of formulas tried should also be recorded, for example to calculate a :term:`deflated Sharpe ratio <Deflated Sharpe ratio>`, which adjusts a result for repeated testing.
+
+By Quant Arb, `The Quant Stack <https://www.algos.org/>`__, June 18, 2024. This is a paid post: the full text needs a subscription.
+
+`Read the blog post <https://www.algos.org/p/automating-alpha-pt2-best-practices>`__.
+
+Sentiment Alpha - Practical Bits
+--------------------------------
+
+A free, practical companion to the author's earlier article on sentiment and news data. It shows developers how to collect text from a news service, Twitter and Reddit in :term:`Python`, and how to turn it into a trading input.
+
+Our summary: finding useful data matters more than the choice of analysis tool. A trader can study a small, important source in great detail, or gather a large dataset that few others have examined. Beyond social media, the author points to sources such as employee reviews, customer reviews and property listings, which may say something about a company or sector.
+
+Three levels of :term:`sentiment analysis <Sentiment analysis>` are compared. A basic library is very fast but performed poorly in the author's view. A simple check for whether a large account mentioned a ticker needs no sentiment score at all. A large language model understands context better, but is slower and costs more. For the last option, the article explains how to define the model's role, restrict its answers to fixed labels and tell it to ignore promotional posts.
+
+There is no :term:`backtest <Backtest>`, accuracy measurement or profit figure, so the usefulness of the signals is not shown. Services and prices date from September 2024. Some suggestions, including the use of extra accounts to avoid data limits and unofficial access to a chatbot, may breach the providers' terms. Trading ahead of followers in pump-and-dump groups, which the article mentions as a data source, carries legal risk.
+
+By Quant Arb, `The Quant Stack <https://www.algos.org/>`__, September 21, 2024.
+
+`Read the blog post <https://www.algos.org/p/sentiment-alpha-practical-bits>`__.
+
+Building an AI Agent Hedge Fund
+-------------------------------
+
+This post builds a small research pipeline driven by a large language model (LLM) on crypto futures data. It includes full Python code and prompts. It suits developers who are curious about using an :term:`Autonomous agent` in quantitative research. The author is open that it is a fun project and not the best use of a professional's time.
+
+Our summary: the model is given a narrow job. It first writes a short theory of market behaviour, then expresses that theory as formulas built from an approved list of inputs and operations. Data preparation and backtesting stay in fixed code. The reason is that LLMs readily introduce :term:`Look-ahead bias`, overuse complex models and repeat well-known ideas. Asking for features, and not for stock picks or price views, also lowers the risk that the model simply remembers what happened. Much of the post shows prompts being corrected, for example to stop formulas from growing too long and :term:`overfitting <Overfitting>`. The author also builds price bars from the :term:`mid price <Mid Price>`, because bars made from trade prices can show mean reversion that is not real.
+
+The final test uses only price and quote data for seven coins, from 2022 to 2024. One charted signal grows from $10,000 to about $19,000, but a large part of the gain comes from one jump in late 2022. Another ends near $11,600 after large swings. The author is not impressed by either.
+
+Our reading: the published backtest loads spread data but never subtracts it, so the curves are before costs. Two of the allowed operations, the plain rank and scale functions, normalise over the whole history. They would leak future data if a formula used them.
+
+By Quant Arb, `The Quant Stack <https://www.algos.org/>`__, June 4, 2025.
+
+`Read the blog post <https://www.algos.org/p/building-an-ai-agent-hedge-fund>`__.

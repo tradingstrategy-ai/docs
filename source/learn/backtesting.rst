@@ -467,3 +467,33 @@ Key metrics:
 By Andrew W. Lo. Published in the *Financial Analysts Journal* 58(4), 2002.
 
 `Read the paper <https://doi.org/10.2469/faj.v58.n4.2453>`__
+
+Data Pre-Processing
+-------------------
+
+This article is a checklist of problems to look for in market data before starting research. It covers two goals: making sure the data does not mislead you, and making it small enough to work with quickly. It is useful for beginners, and also for experienced researchers who move into crypto or high-frequency data.
+
+Our summary: many false signals come from how data is recorded, not from wrong values. :term:`Candles <Candle>` built from trades jump between the bid and ask, which can look like :term:`mean reversion <Mean reversion>` in illiquid assets. Mixing prices from several venues has a similar effect. Private trades printed in the public feed, fake volume and quotes that vanish when hit can all make a simulated fill look easier than it would be. Company accounts and other datasets may be corrected later, which creates :term:`look-ahead bias <Look-ahead bias>` unless you keep the original version. The author also warns against ignoring the cost, or the impossibility, of borrowing an asset to sell short.
+
+On efficiency, the author advises using the least detailed data that can answer the question. Regular time bars are enough for most work, with bars based on traded value as the main alternative. They see little benefit in more complex sampling methods. They recommend :term:`Parquet` as a good general file format, and removing repeated quotes that carry no new price.
+
+The advice comes from experience. There are no tests, benchmarks or measured examples of how much each problem distorts results. Handling of outliers is left to two other articles by the author. Our reading: the points about fake volume and vanishing quotes matter most when testing strategies on smaller crypto exchanges.
+
+By Quant Arb, `The Quant Stack <https://www.algos.org/>`__, January 10, 2024. This is a paid post: the full text needs a subscription.
+
+`Read the blog post <https://www.algos.org/p/data-pre-processing-guide>`__.
+
+Why is my backtest wrong?!
+--------------------------
+
+This article collects around twenty reasons why a :term:`Backtest` can look better than live trading. It is written for traders who already run their own simulations and want a list of things to check. Most examples come from crypto, with some notes on equities.
+
+Our summary: the starting point is suspicion. A profit curve that looks too smooth usually means an error, and data from the future is the most common cause. The problems fall into three broad groups. The first is research error, such as :term:`Look-ahead bias`, :term:`Overfitting` and :term:`Survivorship bias`. The second is cost and fill error, such as wrong fees, average spreads used in volatile moments, optimistic limit order fills, and ignored borrowing or :term:`funding <Funding rate>` costs. The third is venue error, where the price existed but could not be traded, for example because withdrawals were closed, an interface was broken or the volume was fake.
+
+The author also ranks the risks by strategy type, which is useful. Survivorship bias matters greatly for long-only momentum over decades, but much less for a balanced long-short book over two years. Latency matters mainly for high-frequency trading. For strategies that depend on passive fills, they argue that a small live test is often the only reliable check.
+
+The article gives no performance figures or measurements of how large each error is. The evidence is the author's experience and a few illustrative charts. Remarks about named exchanges reflect the author's view in March 2025 and may be out of date.
+
+By Quant Arb, `The Quant Stack <https://www.algos.org/>`__, March 22, 2025. This is a paid post: the full text needs a subscription.
+
+`Read the blog post <https://www.algos.org/p/why-is-my-backtest-wrong>`__.

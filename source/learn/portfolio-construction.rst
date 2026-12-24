@@ -1235,3 +1235,31 @@ The authors worked in quantitative asset management at Lehman Brothers when they
 By Yves Choueifaty and Yves Coignard. Published in *The Journal of Portfolio Management* 35(1), 2008.
 
 `Read the paper <https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4063676>`__
+
+Ranked L/S - Turning a formula into a strategy
+----------------------------------------------
+
+An introduction to ranked long/short, a shortcut for turning an :term:`alpha signal` into a tradeable portfolio. It suits researchers who have a formula that seems to predict returns, but who have not yet built forecasting models or a portfolio optimiser.
+
+Our summary: the method ranks assets by the signal, buys the top slice and shorts the bottom slice. It skips two hard steps, forecasting and optimisation, by assuming that a higher score means a higher expected return. If the relationship is not a straight line, the author prefers to reshape the signal rather than use a more complex model. The main weakness is :term:`turnover`: a plain ranking swaps positions even when the gain is smaller than the :term:`transaction cost`. The author sketches a refinement that favours assets already held, by making new entrants clear a cost hurdle. They also use the method as an :term:`overfitting` check, because a real effect should survive a change in the size of the top and bottom slices.
+
+An undisclosed signal is backtested from 2020 to 2022, with assumed taker fees and spreads and only the 10-20 most liquid assets. The ranked version shows a 16.0% annual return, a :term:`Sharpe` ratio of 1.53 and a maximum drawdown of 6.9%. The author's proprietary cost-aware system shows 40.4%, 2.97 and 5.1% on the same signal. They credit most of the gain to handling costs better, not to a fancier model. The signal is not revealed and no split between in-sample and out-of-sample results is given, so the figures cannot be checked.
+
+By Quant Arb, `The Quant Stack <https://www.algos.org/>`__, February 7, 2023.
+
+`Read the blog post <https://www.algos.org/p/ranked-ls-turning-a-formula-into>`__.
+
+Continuous Trading
+------------------
+
+This article compares :term:`Continuous trading` with the common approach of rebalancing at the close of each bar. It is for researchers running medium-frequency portfolios who already know the usual steps from data to signal, forecast, portfolio and orders. It includes a Python example of a cost-aware optimiser.
+
+Our summary: fixed intervals are simple, but they react late and make trades easy to anticipate. Other traders know that many portfolios rebalance on the hour or at the day's close. The alternative is to check the signal very often and trade only when it pays to do so. How often you evaluate and how often you trade become separate choices.
+
+Cost control makes this workable. A new portfolio should replace the current one only if the expected improvement is larger than the :term:`Transaction cost`. Without that rule, constant updating creates excess :term:`Turnover` and drains returns. The author also suggests defining indicators by elapsed time instead of number of bars, keeping models as simple as possible, and netting trades between strategies that disagree.
+
+The article reports no comparison between the two approaches, so the size of the benefit is not shown. The code runs on random numbers and only demonstrates the mechanics. Our reading: check the units before reusing it. The cost setting is described as 10 basis points, but its value equals 1%, or 100 basis points. The risk term also uses standard deviation where variance is normal. The approach needs finer data and more engineering than bar-based trading, which the author accepts can be the better choice when speed of deployment matters.
+
+By Quant Arb, `The Quant Stack <https://www.algos.org/>`__, November 27, 2023. This is a paid post: the full text needs a subscription.
+
+`Read the blog post <https://www.algos.org/p/continuous-trading>`__.

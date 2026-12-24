@@ -85,3 +85,33 @@ Optimization
 "Optimal Turnover" (Baldacci, more t cost emphasis) https://buff.ly/3V5bZhf
 
 Broader list of mathematical finance references: https://buff.ly/3tH37Vb
+
+Data Sourcing - The Guide
+-------------------------
+
+This free guide lists places to get market data for quantitative research, with a focus on crypto. It sorts providers by price, from free to institutional. It is most useful for independent traders and small teams deciding what to pay for.
+
+Our summary: for detailed crypto :term:`order book <Order book>` history, the author prefers Tardis for quality and tooling. Kaiko has broader coverage at a higher price, and Crypto Lake is a cheaper option with less coverage. Live data is free from the exchanges, and :term:`CCXT` helps to collect it in one format. For traditional markets they rate Tiingo as the best value, with Polygon as a larger and more expensive step up. Interactive Brokers is very cheap but slow to download from. QuantConnect has good data that must stay on its platform. University users may have access to WRDS, a large academic archive. The main practical advice is to save data while a subscription is active, because you may need it later.
+
+The author quotes about $10 a month for Tiingo and $5 to $10 a month for some Interactive Brokers feeds. Institutional news and :term:`sentiment <Sentiment analysis>` feeds are put at around $60,000 for crypto and $100,000 for equities. They believe the equity news feeds are less profitable than they used to be.
+
+These are personal opinions, not a tested comparison, and the author has not used the providers in the extra list at the end. Prices and features date from January 2024, so check them again. Our reading: also check each provider's licence before scraping or storing data, especially with academic access.
+
+By Quant Arb, `The Quant Stack <https://www.algos.org/>`__, January 2, 2024.
+
+`Read the blog post <https://www.algos.org/p/data-sourcing-the-guide>`__.
+
+The Industry
+------------
+
+This free post is about careers and not trading strategies. It explains how proprietary trading firms and quantitative :term:`hedge funds <Hedge fund>` are organised, and how people in them are paid. It is useful for anyone considering a job in the industry or negotiating a deal to manage money.
+
+Our summary: the author sorts firms into two types. In the first, individual contributors work on a shared system. Jobs are more stable, knowledge is shared, and pay is mostly salary with a discretionary bonus. In the second, a portfolio manager runs a separate team and receives a share of its profit. The upside is larger, but the whole team can lose their jobs if the manager does not make money. Strategies that need large teams and heavy infrastructure tend to suit the first type.
+
+For portfolio managers in crypto, the author has typically seen base pay of $200,000 to $350,000. Profit shares are given as roughly 10-20% at several large funds and 20-50% at proprietary firms. Costs such as data, servers and salaries may be deducted first, so the headline share is not the full picture. They also stress that many people earn far less than the widely shared figures, with total pay of $120,000 to $160,000 being common.
+
+These figures come from personal experience and conversations, not a survey. They date from April 2026, and the author admits that details about individual firms may be wrong. Our reading: use them as a starting point for questions and not as a benchmark.
+
+By Quant Arb, `The Quant Stack <https://www.algos.org/>`__, April 20, 2026.
+
+`Read the blog post <https://www.algos.org/p/the-industry>`__.

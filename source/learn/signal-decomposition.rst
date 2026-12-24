@@ -1563,3 +1563,29 @@ The resulting curves make the trade-off visible: insufficient smoothing leaves a
 By St. Hubert.
 
 `Read the article <https://x.com/i/article/2098884271054503936>`__
+
+Non-Linearity Without Machine Learning
+--------------------------------------
+
+A visual, intuition-led article on signals that do not relate to future returns in a straight line. It is for researchers who might otherwise reach for a neural network. The author shows how simple changes to the signal can be enough.
+
+Our summary: markets are noisy, so flexible models easily learn patterns that are not real. The author prefers to understand the shape of the relationship and then reshape the :term:`feature` so that a ranking or linear regression can use it. A useful first check is to look at the long and short sides separately, before fees. This can show that only the size of a signal matters, or that one side has no edge. Pairs trading is given as an example: small deviations do not cover costs, and very large ones often mean that the relationship has broken. The second half covers conditions such as volume, volatility and :term:`market regime`. The central message is that the hypothesis must come before the test. Trying many transforms until one works is :term:`overfitting`, whether done by a person or a machine.
+
+The article uses hand-drawn charts and thought experiments, not market data. It gives no backtest, performance figures or named signal, and the author describes it as less formal than their usual work. In our reading its main value is as a research discipline checklist.
+
+By Quant Arb, `The Quant Stack <https://www.algos.org/>`__, April 16, 2023.
+
+`Read the blog post <https://www.algos.org/p/non-linearity-without-machine-learning>`__.
+
+Forecasting Done Right
+----------------------
+
+A joint article by the author and another writer, Systematic Long Short, on forecasting returns for :term:`statistical arbitrage`. The first half covers what to forecast and how to model it. The second covers combining many forecasts. It suits researchers who already have several signals.
+
+Our summary: the first half argues that the target should match how you trade, including the :term:`prediction horizon`, the hedging and the execution style. Simple rules that turn a signal straight into positions already contain a hidden forecast, which is why they can work. For explicit models, the author favours ridge regression when data is limited and gradient-boosted trees when it is plentiful. They see forecasting as a multiplier on good features, not an edge in itself. The second half explains why adding signals helps less than expected. The benefit of :term:`diversification` is capped by the average correlation between forecasts, and optimised weights tend to magnify estimation errors. The co-author generally prefers equal weights, or optimised weights that cannot go negative.
+
+As an illustration, 50 forecasts with an average correlation of 20% behave like about five independent ones. This follows from a simplified formula, not from market data. The co-author adds that correlations are unstable and often rise under stress, so the real benefit can be smaller. The model preferences come from experience, and no backtests or performance comparisons are shown.
+
+By Quant Arb and Systematic Long Short, `The Quant Stack <https://www.algos.org/>`__, December 15, 2025. This is a paid post: the full text needs a subscription.
+
+`Read the blog post <https://www.algos.org/p/forecasting-done-right>`__.

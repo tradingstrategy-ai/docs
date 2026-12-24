@@ -585,3 +585,254 @@ Key metrics: for k = 10 and before costs, mean daily returns are 0.33% (DNN), 0.
 By Christopher Krauss, Xuan Anh Do and Nicolas Huck. University of Erlangen-Nürnberg and ICN Business School - CEREFIGE.
 
 `Read the paper <https://doi.org/10.1016/j.ejor.2016.10.031>`__
+
+Monte-Carlo Minimization for Synthetic Portfolios
+-------------------------------------------------
+
+A research note on building synthetic mean-reverting portfolios of crypto assets with Monte-Carlo minimisation, also known as basin-hopping. This is a global optimiser borrowed from chemical physics. The article is for readers with some Python and statistics who want to go beyond two-asset :term:`pairs trading`.
+
+Our summary: the optimiser searches for a set of weights whose combined price series looks as close to white noise as possible, which means it keeps returning to its average. The score is the portmanteau statistic, a test based on autocorrelation. The author picks it because it is cheap to compute and, in their view, works better on short timeframes than the common Augmented Dickey-Fuller test. The search is non-convex, so it can fit complicated relationships but is also prone to :term:`overfitting`. The author argues that this is tolerable for short-lived trades, because portfolios are rebuilt often.
+
+The example uses eight coins on five-minute bars from February 2021, with 2,000 bars for fitting and 2,000 for testing. The charts show :term:`mean reversion` continuing out of sample, but with visibly wider and slower swings. The author says that this is probably among the least robust ways to build such portfolios, and that mid-sized coins limit capacity. No trading rules, costs or returns are shown. In our reading, the test data is scaled with its own mean and deviation, which would not be known in live trading.
+
+By Quant Arb, `The Quant Stack <https://www.algos.org/>`__, February 10, 2023.
+
+`Read the blog post <https://www.algos.org/p/monte-carlo-minimization-for-synthetic>`__.
+
+Semi-Definite Programming For SMRPs
+-----------------------------------
+
+A worked example of building a sparse mean-reverting portfolio of US shares with semi-definite programming, a form of convex optimisation. It is aimed at quantitatively minded readers who know basic linear algebra. It follows the author's earlier article on Monte-Carlo minimisation.
+
+Our summary: the aim is a basket whose next value is hard to predict from its last one, which is a way to describe :term:`mean reversion` around a level. Solving this directly gives a weight to every share. The article therefore adds two practical limits: few assets, to keep trading cheap, and a minimum variance, so that moves are large enough to cover fees. Because the problem is convex, the author expects less :term:`overfitting` than with a free-form search. They see it as better suited to slower portfolios, where stability matters more than a perfect fit. The resulting spread is traded with plain :term:`Bollinger bands`, since the focus is on portfolio building.
+
+Data is daily closes for a random sample of 50 S&P 500 members, with 2017 for fitting and January to June 2018 for testing. The out-of-sample account chart rises from 10,000 to roughly 14,000. The author calls this significant :term:`alpha`. In our reading the evidence is thin: it is one portfolio over a few months, with few trades and long flat periods. No costs, Sharpe ratio or significance test are reported.
+
+By Quant Arb, `The Quant Stack <https://www.algos.org/>`__, February 27, 2023.
+
+`Read the blog post <https://www.algos.org/p/semi-definite-programming-for-mrps>`__.
+
+Non-Sparse Synthetic Portfolios
+-------------------------------
+
+A short tutorial with Python code that finds the most mean-reverting combination of a fixed group of assets. It is the first part of a series on synthetic portfolios and lays the foundation for the truncation and greedy methods that follow.
+
+Our summary: the author measures :term:`mean reversion` with the portmanteau statistic, which checks how much autocorrelation is left in a series. Finding the best weights can be written as a generalised eigenvalue problem, a close relative of principal component analysis. This is quick to solve but gives every asset a weight. The assets must therefore be chosen sensibly beforehand, for example by industry or clustering. The author prefers S&P 500 shares because they are liquid and easier to short. Tight spreads also reduce false reversals, which appear when the last trade flips between bid and ask.
+
+The example fits a group of electric utilities on daily data from January 2017 to June 2018 and plots the following year. The author reports strong short-term reversion but weak stationarity, meaning that the average level drifts. The chart shows a clear downward drift. They note that the metric suits faster data better than daily bars. The article gives no backtest, costs or returns, and presents the method as a building block rather than a strategy.
+
+By Quant Arb, `The Quant Stack <https://www.algos.org/>`__, March 8, 2023.
+
+`Read the blog post <https://www.algos.org/p/non-sparse-synthetic-portfolios>`__.
+
+Truncation Method for SMRPs
+---------------------------
+
+The second article in the author's series on synthetic mean-reverting portfolios. It covers truncation, the simplest way to cut a large basket down to a few assets. Python code is included, and it assumes that you have read the preceding non-sparse article.
+
+Our summary: the method first solves for weights across all assets, then keeps only those that make up most of the money traded. The reasoning is that an unconstrained solution must give every asset some weight. Many of the small weights are fitted noise that adds cost and drift without adding :term:`mean reversion`. Removing them is a cheap form of protection against :term:`overfitting`. The author stresses speed as the main benefit for large universes, but rates the greedy method in the next article as better.
+
+In the utilities example, five shares are kept and about 10% of the notional is dropped. The author finds the shortened portfolio steadier out of sample than the full one, while the discarded assets mostly drift. Refitting on the five shares gave a clearly drifting result out of sample, although they still suspect that refitting is a good idea in general. They acknowledge that this is a single example. The evidence is visual, with no backtest, costs or statistical test. Our reading of the printed code is that it takes the weights from a row of the eigenvector matrix, where the later articles use a column. Check this before reusing it.
+
+By Quant Arb, `The Quant Stack <https://www.algos.org/>`__, March 16, 2023.
+
+`Read the blog post <https://www.algos.org/p/truncation-method-for-smrps>`__.
+
+Greedy Method for SMRPs
+-----------------------
+
+The third article in the author's series on sparse mean-reverting portfolios, meaning baskets with only a few assets. It explains the greedy method and is for readers who are comfortable with Python and the two earlier parts.
+
+Our summary: a greedy search builds a basket step by step, each time adding the asset that most improves a :term:`mean reversion` score. It does not test every possible basket, so it is fast but not guaranteed to find the best one. The author adjusts how the search starts. A single share that looks strongly mean-reverting may simply be illiquid, with its price bouncing between bid and ask. The more important lesson is about universe size. A larger pool gives the search more chances to find patterns that are only luck, which is a direct form of :term:`overfitting`. Too small a pool leaves little to find.
+
+The tests use daily S&P 500 data, fitted from January 2017 to June 2018 and checked over the next year. With 50 random shares, the basket kept part of its mean reversion out of sample, though the author says a significant portion was lost. Pools of 75 and 150 shares looked excellent in sample and decayed badly. A pool of 25 also disappointed. These are visual comparisons of single random samples. The article has no backtest, costs or returns, and no side-by-side test on the same shares to support its claim that greedy search beats truncation.
+
+By Quant Arb, `The Quant Stack <https://www.algos.org/>`__, March 20, 2023. This is a paid post: the full text needs a subscription.
+
+`Read the blog post <https://www.algos.org/p/greedy-method-for-smrps>`__.
+
+Pairs Trading Framework & Process
+---------------------------------
+
+A long guide to :term:`pairs trading` in its modern, multi-asset form. It covers the decisions from data choice to portfolio selection and suits readers who know the basic idea and want a way to organise their research. It also lists many academic papers.
+
+Our summary: the author treats pairs trading as an optimisation problem with three competing goals: predictable reversion, low trading cost relative to profit, and stable behaviour. Strict :term:`cointegration` is not required. A spread that drifts can still be traded with moving bands, and the drift becomes a cost that the author calls lag error. The right balance depends on the timeframe. Fast trading offers stronger but short-lived effects and more data, so flexible models are acceptable and costs dominate. Slow trading has fewer data points and more correlated portfolios, so simple and robust models matter more. The article also discusses ways to classify :term:`mean reversion`, the ratio of money traded to net exposure, and a waiting period that filters out portfolios which decay straight after fitting.
+
+The author says plainly that the guide is largely anecdotal and draws on past work in equities. It uses illustrative charts and gives no backtest or performance figures. How to trade the spread, choose the universe and handle regime changes is mostly left out. The opinions on which optimisers and tests work best are useful starting points, not evidence.
+
+By Quant Arb, `The Quant Stack <https://www.algos.org/>`__, March 23, 2023.
+
+`Read the blog post <https://www.algos.org/p/pairs-trading-framework-and-process>`__.
+
+Greedy Method for SMRPs (PART 2)
+--------------------------------
+
+A follow-up to the author's article on greedy search for sparse mean-reverting portfolios. It keeps the search method and swaps the score being optimised. It is for readers who already follow the series and want working code for other metrics.
+
+Our summary: two alternative measures of :term:`mean reversion` are covered. The first, Box-Tiao decomposition, looks for a basket whose next value is hard to forecast from the previous one, so little steady drift remains. The second counts how often the series crosses its average, and in practice reduces to a simpler version of the portmanteau score used before. Each measure describes a slightly different kind of reversion. This is why the author thinks that combining them is more useful than picking a winner. For a single metric, they still favour the portmanteau score, as steadier out of sample and easier to tune.
+
+The examples use a new random set of S&P 500 shares over the same dates as the previous article. Both baskets look strongly mean-reverting in sample. Out of sample, the swings become slower and wider, which the author describes as typical decay. The claims that portmanteau is better, and that an ensemble beats any single metric by a wide margin, rest on the author's experience. The article does not test either, and the metrics are not compared on the same shares. It includes no trading results or costs.
+
+By Quant Arb, `The Quant Stack <https://www.algos.org/>`__, March 29, 2023. This is a paid post: the full text needs a subscription.
+
+`Read the blog post <https://www.algos.org/p/greedy-method-for-smrps-part-2>`__.
+
+A Real Pairs Trading Strategy
+-----------------------------
+
+A case study of an equity :term:`statistical arbitrage` strategy that the author built in 2020 and traded live. It is for readers who know the basics of :term:`pairs trading` and want to see how the parts fit together in a full system. Some details are left out on purpose.
+
+Our summary: the strategy trades small baskets of liquid US shares whose combined price tends to revert to an average. The profit comes from that reversion. Most of the design effort goes into avoiding losses from overfitted baskets, high trading costs and holding many near-copies of the same portfolio. Many candidate baskets are created using several measures of reversion. They are then watched without trading, and only those that keep their behaviour go live. Entries use a modified form of :term:`Bollinger bands`. Decayed baskets are shut down and the cycle repeats as a :term:`walk-forward analysis`. The author's view is that some decay is normal, and the question is whether enough of the effect is left to trade.
+
+The author reports a 30% return and a :term:`Sharpe` ratio of 2.7 over about four months of live trading. A two-year backtest chart rises from 100 to about 800, using what they describe as conservative fees and taker fills against quote data. One of the example baskets loses money in the test period. The live record is short and unaudited. The author stopped trading equities afterwards and says that the approach did not do nearly as well in crypto.
+
+By Quant Arb, `The Quant Stack <https://www.algos.org/>`__, June 11, 2023. This is a paid post: the full text needs a subscription.
+
+`Read the blog post <https://www.algos.org/p/a-real-pairs-trading-strategy>`__.
+
+Thinking about stationarity the right way
+-----------------------------------------
+
+A conceptual article on how to use stationarity, the idea that a series keeps the same average and variability over time, in :term:`pairs trading`. It is for readers who build spreads and rely on tests such as Augmented Dickey-Fuller (ADF).
+
+Our summary: the author argues that much of the literature optimises the wrong thing. A test for stationarity mixes several properties into one number and is a poor way to find short-term :term:`mean reversion`, which is what earns the money. Drift and changing cycle lengths do not make a spread untradeable. They make the trading bands trigger at the wrong moments, and the author treats this lag error as a cost. It is therefore better to optimise directly for reversion and volatility, and to use stationarity afterwards as a filter against portfolios that have changed. The wider point is about budgeting. Each desirable property has a price in terms of other properties and :term:`overfitting` risk, so effort should go to those that add most to expected profit. The author also notes that reversion comes in different sizes and speeds, and that only moves large enough to beat costs are useful.
+
+The argument rests on hand-drawn diagrams and the author's experience. There is no backtest, dataset or performance figure. In our reading the reasoning is clear, but the claim that ADF is a weak main objective should be tested on your own data.
+
+By Quant Arb, `The Quant Stack <https://www.algos.org/>`__, June 23, 2023. This is a paid post: the full text needs a subscription.
+
+`Read the blog post <https://www.algos.org/p/thinking-about-stationarity-the-right>`__.
+
+Small Trader Alpha - Another Real Strategy
+------------------------------------------
+
+The first article in the Small Trader Alpha series describes spot arbitrage between a large exchange and a small one, using Binance and Poloniex as examples. It is aimed at individuals with modest capital who can write exchange integrations.
+
+Our summary: spot markets are harder to arbitrage than futures, because selling requires owning or borrowing the token. That difficulty leaves gaps in small tokens that larger firms ignore. The author separates two cases. In one, the :term:`mid prices <Mid Price>` of the venues differ, which tends to correct quickly or signals that transfers are blocked. In the preferred case, the small venue simply has a much wider :term:`bid-ask spread <Bid-Ask Spread>`, and the trader earns it by supplying liquidity there. Because withdrawal fees are fixed, each round trip must be large enough to cover them, yet waiting to build size adds risk. Much of the article is a catalogue of risks, including the gap closing during the transfer, price falls while holding inventory, faulty exchange interfaces and exchange failure.
+
+A snapshot from 1 July 2023 shows gaps from a few :term:`basis points <Basis point>` to about 6.3%, before transfer costs. The widest gap was in a pair with only about 34,000 US dollars of daily volume. The author suggests around 500,000 US dollars a year is possible on Poloniex, but gives no trading record or backtest. Our reading: one snapshot does not show that the orders would have been filled, and a wide gap may reflect frozen withdrawals or real doubts about the exchange. Fees and venue conditions have probably changed since 2023.
+
+By Quant Arb, `The Quant Stack <https://www.algos.org/>`__, July 3, 2023. This is a paid post: the full text needs a subscription.
+
+`Read the blog post <https://www.algos.org/p/small-trader-alpha-another-real-strategy>`__.
+
+Small Trader Alpha #2 - Advanced Approaches
+-------------------------------------------
+
+This follow-up extends the small-token spot arbitrage from the first Small Trader Alpha article with five refinements. It assumes the reader knows that article and is comfortable with an :term:`order book <Order book>`.
+
+Our summary: most of the piece is about where to place a :term:`limit order <Limit order>`. Orders far from the mid price fill less often but earn more when a large, impatient trader sweeps the book. The author uses the historical distribution of trade prices around the mid price to weigh fill probability against profit, after allowing for limited capital and competition in the queue. In illiquid tokens the deeper orders often come from a few contracted market makers, whose behaviour can be predictable. Other ideas cover when outbidding rivals starts a price war, quoting both sides once inventory is held, and recognising when another participant is working a large order in regular slices, such as a :term:`TWAP`. The last idea treats a venue with frozen withdrawals as a :term:`mean reversion <Mean reversion>` trade on the price gap, hedged with futures.
+
+The article illustrates the distribution for one unnamed token with just over a month of data, and mentions that the ATOM gap between Binance and Poloniex moved between almost nothing and more than 10% during a withdrawal freeze. It gives no performance figures. The author says capacity is small and that they would not run the strategy themselves. Our reading: fills far from the mid price are rare events, so estimates from a short sample are fragile. A gap caused by frozen withdrawals can also widen or never close if the exchange is in trouble.
+
+By Quant Arb, `The Quant Stack <https://www.algos.org/>`__, July 17, 2023. This is a paid post: the full text needs a subscription.
+
+`Read the blog post <https://www.algos.org/p/small-trader-alpha-2-advanced-arbitrage>`__.
+
+Small Trader Alpha #3 - Triangles
+---------------------------------
+
+This article covers triangular arbitrage: converting through three or more trading pairs and ending with more of the starting asset. It is for developers with some experience of exchange interfaces and low-latency trading.
+
+Our summary: the familiar version, which hits quotes on every leg, is a race in which the fastest trader with the lowest fees takes nearly everything. The author sees more opportunity in resting a :term:`maker order <Maker order>` in a moderately illiquid pair and leaving through the other pairs once it is filled. The profit comes from the wide first fill, while the rest of the loop provides the exit. Further variations trade only the mispriced leg, use maker orders on more legs, or spread the loop across exchanges. The author also argues that well-written brute-force search is fast enough, since small tokens have few pairs. A section on latency describes ways to receive data and reach the exchange sooner.
+
+The example uses three months of BSW/USDT data from Binance and assumes one second of latency. The charted simulated return peaks near 29% a month for a single order, with roughly 11% extra from a second order. This applies to only about 4,000 to 6,000 US dollars on each side of the book, at the author's prime-broker fees. The best order distance was chosen on the same data, so the result is in-sample. The author notes that results vary widely between coins, that the data was already old in 2023, and that capacity had shrunk. Our reading: some latency methods rely on exchange-specific quirks or heavy message traffic, which may breach venue rules.
+
+By Quant Arb, `The Quant Stack <https://www.algos.org/>`__, September 17, 2023. This is a paid post: the full text needs a subscription.
+
+`Read the blog post <https://www.algos.org/p/small-trader-alpha-3-triangles>`__.
+
+Strategy Discussion: Lead Lag
+-----------------------------
+
+This article discusses lead-lag strategies, where a move in one asset helps to predict a later move in another. It is a broad survey of ideas for researchers, covering both high-frequency and slower versions.
+
+Our summary: the author recommends starting with a plain regression of the lagging asset's returns on earlier returns of the leader. They distinguish two uses. One is event-driven: a sudden large move spreads to other assets, and speed matters most. The other is a cheaper form of relative value trading, in which only the mispriced asset is bought or sold, and patient execution is possible. Large moves on unusual :term:`volume <Volume>` are more informative, because small ones are mostly noise and cannot cover costs. The cause also matters, since scheduled news, unexpected news and forced liquidations behave differently. To reduce :term:`overfitting <Overfitting>`, pairs should have a sensible economic link, such as a commodity and its producers, or a blockchain's main token and smaller tokens on the same chain. The leader can also be a basket. More complex tools, including Granger causality tests, graph methods and dynamic time warping, are introduced briefly.
+
+There are no backtests, performance figures or worked examples, and the author does not claim that any specific pair still works. They advise favouring simple methods that deliver most of the benefit for little effort, and include a list of academic papers. Our reading: testing many pairs and delays will produce false discoveries, so results need :term:`out-of-sample testing <Out-of-sample testing>` and realistic assumptions about latency and costs.
+
+By Quant Arb, `The Quant Stack <https://www.algos.org/>`__, November 4, 2023. This is a paid post: the full text needs a subscription.
+
+`Read the blog post <https://www.algos.org/p/strategy-discussion-lead-lag>`__.
+
+Pairs Trading Papers - Review
+-----------------------------
+
+An annotated reading list of roughly 100 papers and books on :term:`pairs trading` from the author's own archive. It is a useful starting point for anyone planning a literature review or looking for research ideas.
+
+Our summary: papers are grouped by approach. The groups include copulas (models of how assets move together), optimised baskets, :term:`cointegration`, lead-lag relationships, stochastic control, regime shifts, high-frequency trading and clustering. Short comments say where the author thinks each area stands. They consider standard cointegration and simple copulas to be crowded, but still possibly useful in less developed markets. Vine copulas, which handle many assets, are seen as the more promising branch. The author finds stochastic control too rigid for most spreads and prefers :term:`Bollinger bands`. They also report little success with neural networks or regime-shift models, and suggest that simple proxies do as well. The common thread is that pairs trading is a way to price related assets against each other, and that simple methods are often the most robust.
+
+This is a guide to literature, not a study. The comments are opinions from experience, without test results. The author warns that some papers may be filed under the wrong heading and that they skim rather than read everything in full. In our reading, the verdicts on what is no longer profitable reflect one person's view in late 2023.
+
+By Quant Arb, `The Quant Stack <https://www.algos.org/>`__, November 11, 2023.
+
+`Read the blog post <https://www.algos.org/p/pairs-trading-papers-review>`__.
+
+How to level up your arb game
+-----------------------------
+
+This article offers a general framework for improving an arbitrage strategy that already works but is becoming crowded. It is for traders who have a live or prototype strategy and need to decide what to work on next.
+
+Our summary: simple arbitrage trades fade as competitors arrive, so survival depends on steady improvement. The author groups the options into better execution, better statistics, smarter risk-taking, more markets, new instrument types, lower latency, lower costs and careful use of :term:`leverage <Leverage>`. A common path is to replace each :term:`taker order <Taker order>` with a :term:`maker order <Maker order>`, until the strategy eventually resembles :term:`market making <Market making>`. How far to go depends on how quickly the opportunity disappears, and on whether the profit comes from a real price difference or from the wide fill itself. On the statistical side, the author stresses predicting how long gaps last and studying past trades to find which assets or venues lose money. Holding some inventory or unhedged exposure can help, but only if the risk is understood and paid for. The framework is then applied to funding, triangular and spot arbitrage.
+
+The article gives no performance figures or data, so its recommendations rest on the author's experience. The named prime brokers and lenders reflect April 2024 and may no longer be suitable or available. Our reading: the framework works well as a checklist, but the priorities will differ by strategy. Trading extra volume purely to reach a better fee tier can break exchange rules, and added leverage can turn a small, steady edge into a large loss.
+
+By Quant Arb, `The Quant Stack <https://www.algos.org/>`__, April 7, 2024. This is a paid post: the full text needs a subscription.
+
+`Read the blog post <https://www.algos.org/p/how-to-level-up-your-arb-game>`__.
+
+Small Trader Alpha #6: Perpetual Arbitrage
+------------------------------------------
+
+A long, code-heavy article on trading price gaps between perpetual contracts for the same asset on different exchanges. It is for Python users who want to go from raw quote data to a simple :term:`backtest <Backtest>`, and then learn what a competitive version needs.
+
+Our summary: this is closer to :term:`pairs trading <Pairs trading>` than pure arbitrage, because the two contracts cannot be exchanged for one another. Funding rules, index construction and the stablecoin used for quoting all create lasting price differences that must be separated from temporary ones. The basic version enters when the gap is unusually wide and exits as it narrows. The author then explains why modern versions rest an order on the slower venue, hedge on the faster one, and budget for hedges that fail. Finally, they present the fully developed trade as a lead-lag problem: predict which venue will move, using cues such as unexpected volume, and trade only that leg.
+
+The example covers CORE/USDT on Bybit and OKX for two days in January 2024. It shows a steadily rising profit line, assumes top-tier fees and uses only top-of-book size, so the author asks readers to look at the shape rather than the amount. A separate order-placement chart peaks near 60% a month, which the author calls an initial guess.
+
+Our reading: the results should not be taken as evidence of profit. As printed, the backtest code appears to add fees instead of deducting them for one trade direction, and its exit test can already be true at entry. Check the logic before reusing it. The sample is also far too short.
+
+By Quant Arb, `The Quant Stack <https://www.algos.org/>`__, July 9, 2024. This is a paid post: the full text needs a subscription.
+
+`Read the blog post <https://www.algos.org/p/small-trader-alpha-6-perpetual-arbitrage>`__.
+
+Geographic Arbitrage
+--------------------
+
+This article looks at price gaps between a currency's local market and its international market, with the Turkish lira as the main example. It is of interest to readers who want to see how capital controls and crypto demand create persistent premiums.
+
+Our summary: when residents want to move savings abroad and transfers are restricted, crypto on local exchanges can trade at a premium. The trade supplies crypto to that market and moves the local currency back out. The edge is operational: it depends on bank access, a local presence, and tolerance for delay, not on a clever model. The main market risk is holding a falling currency while funds are in transit, and hedging it is expensive. The author also describes effects that can be traded without moving money between countries, such as a gap between the :term:`stablecoin <Stablecoin>` rate and the bank rate that widens outside banking hours.
+
+The author cites a profit of roughly 1-2% per cycle for the lira, and much larger premiums in Russia, Ukraine and Nigeria. Two simulated equity curves rise from about 1.0 million to roughly 1.9 million and 1.8 million, but costs, dates and assumptions are not explained. The author's experience dates from around 2022, and rules have probably changed since.
+
+The legal risk is serious. The article says the trade is illegal in Russia and Ukraine, and that bribery and cash smuggling occur in some markets, which the author does not condone. Our reading: capital controls, sanctions, anti-money-laundering rules and the use of another person's account can all create criminal liability. Treat this as background on market structure, not as a plan.
+
+By Quant Arb, `The Quant Stack <https://www.algos.org/>`__, November 17, 2024. This is a paid post: the full text needs a subscription.
+
+`Read the blog post <https://www.algos.org/p/geographic-arbitrage>`__.
+
+Ultimate Crypto Arbitrage Guide
+-------------------------------
+
+A long overview of the main arbitrage families in crypto: funding, spot, dated futures, perpetual futures, triangular and geographic. It is written for solo traders and small teams who want to decide which one to start with, and it points to the author's more detailed articles on most of them.
+
+Our summary: the author argues that real arbitrage rarely matches the textbook picture of two simultaneous, risk-free trades. When a small venue drifts away from a large one, the small venue usually does nearly all the correcting. Short-lived trades can therefore often go unhedged, because a second leg adds cost for little benefit. Funding arbitrage is the exception, as positions are held long enough for price moves to swamp the income. Most of the edge is said to come from smaller or newer exchanges, patient :term:`limit order <Limit order>` execution, lower fees, and good estimates of how long a gap will last. The guide also covers failed second legs, differences between :term:`perpetual future <Perpetual future>` contracts, and the danger of using :term:`leverage <Leverage>` across venues, where one side can face :term:`liquidation <Liquidation>` while the other shows a profit.
+
+The article has no backtest or trading record. Figures such as funding rates above 100% a year in rare periods, or returns of 2,000% on small capital for some perpetual traders, are the author's recollections. Comments on fees, exchange incentives and prime brokers reflect mid-2025 and will date. Our reading: skipping the hedge turns the trade into a directional bet on convergence, so it needs strict position limits.
+
+By Quant Arb, `The Quant Stack <https://www.algos.org/>`__, June 20, 2025. This is a paid post: the full text needs a subscription.
+
+`Read the blog post <https://www.algos.org/p/ultimate-crypto-arbitrage-guide>`__.
+
+Finding Arbitrage Opportunities
+-------------------------------
+
+This article is about choosing where to look for arbitrage, rather than how to build the trading system. It suits developers deciding which exchanges to integrate next.
+
+Our summary: the author starts from the need for a few highly liquid venues, which supply a :term:`fair value <Fair value>` reference and a place to hedge. They then describe why an apparent price gap may be impossible to capture. Reported volume can be fake, and the exchange may itself be the main counterparty and dislike profitable traders. Comparing volume with :term:`open interest <Open interest>` and checking how many trades print inside the spread are given as simple warning signs. Better prospects are said to be found on young exchanges, newly launched products, markets with access barriers, generous reward schemes, and places where a firm has a special relationship with the venue. The author's own preference in 2025 is for less polished on-chain exchanges, including those built around an :term:`AMM`, because poor technical access keeps competitors away.
+
+The evidence is anecdotal. The author mentions a former firm earning six figures a month by quoting on an exchange it had invested in, and :term:`market making <Market making>` stipends of 45,000 to 75,000 US dollars, but shows no data. Views on named venues are a snapshot from September 2025. Our reading: trading mainly to collect volume rewards can breach exchange rules or wash-trading law, and accounts that profit from a venue's own desk may have withdrawals disputed. Weak venues also carry higher counterparty and smart contract risk.
+
+By Quant Arb, `The Quant Stack <https://www.algos.org/>`__, September 22, 2025. This is a paid post: the full text needs a subscription.
+
+`Read the blog post <https://www.algos.org/p/finding-arbitrage-opportunities>`__.

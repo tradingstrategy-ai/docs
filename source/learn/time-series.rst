@@ -225,3 +225,61 @@ By Titouan Baraud.
 The comments on the LinkedIn post challenge the framing. Carlo Acerbi (ADIA, Risknowledge SA, LARIX Risk Consulting, EPFL Lausanne) argues that "None of these models tell you 'where the underlying will be tomorrow'" and that the post conflates the risk-neutral measure ℚ (induced from no-arbitrage of derivatives prices) with the real-world measure ℙ, calling this "probably the most common mistake in quantitative finance". Baraud concedes the point in reply, clarifying that Black-Scholes prices under ℚ and says nothing about ℙ, and that Fokker-Planck describes the density evolution under whichever measure one works in. Separately, Bernard Gourion (Head of Research and Development and Quantitative Watch) challenges Baraud to prove that Black-Scholes is also a model with stochastic discrete dividends; Baraud responds that the standard Black-Scholes framework assumes a continuous deterministic dividend yield, and that extending it to stochastic discrete dividends requires adjusting the forward price and modifying the underlying SDE, since the lognormality assumption no longer holds cleanly across ex-dividend dates.
 
 `Read the LinkedIn post <https://www.linkedin.com/posts/titouan-baraud_quantfinance-fokkerplanck-stochasticcalculus-ugcPost-7448101214195441664-aAGi>`__.
+
+Election Cycle Seasonality Effects
+----------------------------------
+
+A free, code-heavy research example that asks whether stock markets earn a premium in the month of a national election. It suits readers who want to see a simple event study in :term:`Python`, from data collection to a first result.
+
+Our summary: elections are rare and uncertain, so investors may demand extra return for holding shares through them. The author tests this globally, using exchange-traded funds that track single countries. Each trade buys the country fund around the start of the election month and holds it for 30 days. The average trade is compared with the normal monthly return of the same funds, weighted by how often each was used. The author also stresses method: write down the hypothesis and the economic reason before testing, or repeated attempts will lead to :term:`overfitting <Overfitting>`.
+
+The average election trade returned 3.07%, against 0.61% for the weighted benchmark. The highest average monthly return of any single fund in the sample was 1.00%. The author does not run significance tests, model trading costs or produce a :term:`backtest <Backtest>` equity curve.
+
+The sample is small: 44 trades over about 20 years, a quarter of them in the US fund. Only election months were available, not exact dates, so the holding window can fall partly before and partly after the vote. Our reading is that this is a promising first check, not a finished strategy. The author's suggested next steps are more countries, exact dates and other holding periods.
+
+By Quant Arb, `The Quant Stack <https://www.algos.org/>`__, February 26, 2023.
+
+`Read the blog post <https://www.algos.org/p/election-cycle-seasonality-effects>`__.
+
+Seasonality in Commodities Markets
+----------------------------------
+
+A short, free post that introduces a paper written with HangukQuant on seasonality in commodity markets, meaning return patterns that repeat with the calendar. It shares the paper as an attachment and includes :term:`Python` code. It suits researchers who already know basic regression.
+
+Our summary: the usual way to study seasonality is to choose a calendar period, such as the month of the year, and compare average returns. The authors set this against a more general method. A regression is given a small set of repeating time markers and estimates which cycles matter. This does not require a separate story for every market, so the same process can be applied to many symbols and asset classes. The code also includes a classical benchmark that ranks calendar months on past data, then goes long the strongest and short the weakest in a :term:`walk-forward <Walk-forward analysis>` test.
+
+The post itself gives no performance figures; these are left to the attached paper, which this summary does not cover. The authors say that better execution would help the strategy, but they chose not to simulate it. The code shows the general model's portfolio :term:`in-sample <In-sample testing>`, where it is fitted and measured on the same data, so that curve should not be read as evidence of a tradable edge. A later article by the same author says that the long side of the commodity results was clearly the stronger one.
+
+By Quant Arb, `The Quant Stack <https://www.algos.org/>`__, June 9, 2023.
+
+`Read the blog post <https://www.algos.org/p/seasonality-in-commodities-markets>`__.
+
+Seasonality - A Comprehensive Overview
+--------------------------------------
+
+A paid survey of 15 seasonality effects, which are return patterns driven by the clock or the calendar. They range from the minute of the hour to the election cycle. It is useful for anyone deciding which well-known calendar trades deserve further research. Tests mostly use US equities, BTC and ETH.
+
+Our summary: a seasonal effect is more believable when there is a clear reason for it, such as pay-day investing, fund rebalancing or traders acting when a new candle opens. The author checks popular claims against data and finds that many are weak. Costs are the main obstacle for short holding periods. Small intraday patterns can still help, because a trader who must trade anyway can choose a better minute. The author also finds that seasonal effects usually work better on the long side, and suggests testing the same calendar ideas on :term:`volatility <Volatility>`.
+
+Day-of-week patterns in crypto changed completely between 2021 and 2022. Buying US equities overnight or over weekends lost money after costs, and did not become attractive when fees were removed. The options expiry trade had a :term:`Sharpe` ratio of 0.449, but did worse once market exposure was hedged. The pre-holiday trade reached 0.25 and a January signal about 0.29. The author reports 0.8 for US elections and 0.7 for international ones.
+
+The equity tests use quote data and broker fees, while the crypto session tests assume zero fees. Several effects, including those around Ramadan and Hajj, are described but not tested. Testing many calendar rules also raises the risk of :term:`overfitting <Overfitting>`, which the author acknowledges. Results stop in 2023.
+
+By Quant Arb, `The Quant Stack <https://www.algos.org/>`__, August 18, 2023. This is a paid post: the full text needs a subscription.
+
+`Read the blog post <https://www.algos.org/p/seasonality-a-comprehensive-overview>`__.
+
+Seasonal Alpha in Small Caps
+----------------------------
+
+A paid article with :term:`Python` code that takes the general seasonality method from the author's commodities paper and applies it to daily cryptocurrency returns. It suits researchers who want one systematic test instead of a separate theory for each calendar effect.
+
+Our summary: the model uses regression to find repeating cycles in returns, with time markers chosen so that they overlap as little as possible. The fitted cycles forecast the next return, and the strategy buys when the forecast is unusually high for that coin. Results from many coins are then combined into one portfolio. The appeal is that the calendar pattern does not need to be guessed in advance. The drawback is that the model gives no economic reason for what it finds.
+
+In the charts, long-only versions grow from 10,000 to between about 11,550 and 12,200 from early 2020 to early 2023. The differences between filter settings are modest. Allowing short positions reduces the final value to about 11,100, in line with the author's view that seasonality rarely works on the short side. The code uses low exposure, which partly explains the small returns.
+
+The author warns that the assumed cost of 6 :term:`basis points <Basis point>` is too low for many of the coins without very good execution, and that the portfolio was built roughly. There are further caveats in our reading. The charts start in 2020 and 2021, while the published code tests only from 2022, so it is unclear how much is truly :term:`out-of-sample <Out-of-sample testing>`. The coins shown include BTC and ETH, so the small-cap label is loose. The test ends in early 2023.
+
+By Quant Arb, `The Quant Stack <https://www.algos.org/>`__, December 15, 2024. This is a paid post: the full text needs a subscription.
+
+`Read the blog post <https://www.algos.org/p/seasonal-alpha-in-small-caps>`__.

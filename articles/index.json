@@ -972,6 +972,90 @@
     "short_description": "VMD decomposition with TCN for financial volatility and VaR forecasting."
   },
   {
+    "title": "Data Sourcing - The Guide",
+    "authors": "Quant Arb (The Quant Stack)",
+    "publication_year": 2024,
+    "download_page": "https://www.algos.org/p/data-sourcing-the-guide",
+    "source_file": "additional-resources.rst",
+    "included_in_index_at": "2026-12-24",
+    "filename": null,
+    "downloaded_at": null,
+    "download_failure_reason": "not_attempted",
+    "short_description": "A free guide to market data providers for quantitative research, from free crypto exchange feeds to institutional news services. It gives the author's opinions on quality and value. Prices date from January 2024."
+  },
+  {
+    "title": "The Industry",
+    "authors": "Quant Arb (The Quant Stack)",
+    "publication_year": 2026,
+    "download_page": "https://www.algos.org/p/the-industry",
+    "source_file": "additional-resources.rst",
+    "included_in_index_at": "2026-12-24",
+    "filename": null,
+    "downloaded_at": null,
+    "download_failure_reason": "not_attempted",
+    "short_description": "A free guide to how quantitative trading firms are organised and paid, based on the author's experience in portfolio manager roles. It compares collaborative firms with those built around separate teams that keep a share of their profits."
+  },
+  {
+    "title": "Alpha Pipeline: Raw Data -> Trades",
+    "authors": "Quant Arb (The Quant Stack)",
+    "publication_year": 2023,
+    "download_page": "https://www.algos.org/p/alpha-pipeline-raw-data-trades",
+    "source_file": "algorithmic-trading-frameworks.rst",
+    "included_in_index_at": "2026-12-24",
+    "filename": null,
+    "downloaded_at": null,
+    "download_failure_reason": "not_attempted",
+    "short_description": "A beginner-friendly overview of the steps from raw data to live trades. It compares forecasting with portfolio optimisation, ranked long/short and rule-based trading, with the strengths and costs of each. The article is explanatory and reports no performance figures."
+  },
+  {
+    "title": "Deploying Strategies - Helpful Advice",
+    "authors": "Quant Arb (The Quant Stack)",
+    "publication_year": 2024,
+    "download_page": "https://www.algos.org/p/deploying-strategies-helpful-advice",
+    "source_file": "algorithmic-trading-frameworks.rst",
+    "included_in_index_at": "2026-12-24",
+    "filename": null,
+    "downloaded_at": null,
+    "download_failure_reason": "not_attempted",
+    "short_description": "A free collection of tips for running trading algorithms in production, from keeping scripts alive on a server to sending alerts by Telegram. It also outlines how the author splits a trading system between Rust and Python."
+  },
+  {
+    "title": "Developing Trading Algorithms (Python)",
+    "authors": "Quant Arb (The Quant Stack)",
+    "publication_year": 2024,
+    "download_page": "https://www.algos.org/p/developing-trading-algorithms-python",
+    "source_file": "algorithmic-trading-frameworks.rst",
+    "included_in_index_at": "2026-12-24",
+    "filename": null,
+    "downloaded_at": null,
+    "download_failure_reason": "paywall",
+    "short_description": "Practical advice on writing live trading systems in Python, covering exchange connections, speed, logging and monitoring. The author favours Python for most of the system, with a faster language for the few parts that need it."
+  },
+  {
+    "title": "Small Trader Alpha #7: Perpetual Arbitrage Pt. 2",
+    "authors": "Quant Arb and Jad Ghalayini (The Quant Stack)",
+    "publication_year": 2024,
+    "download_page": "https://www.algos.org/p/small-trader-alpha-7-perpetual-arbitrage",
+    "source_file": "algorithmic-trading-frameworks.rst",
+    "included_in_index_at": "2026-12-24",
+    "filename": null,
+    "downloaded_at": null,
+    "download_failure_reason": "paywall",
+    "short_description": "Source code and brief notes for a Rust scanner that looks for price gaps between perpetual contracts on several exchanges, live or from recorded quotes. It simulates trades only. No performance results are given, and in our reading the profit calculation is optimistic."
+  },
+  {
+    "title": "Starting your Quant trading Business",
+    "authors": "Quant Arb and Ninja Quant (The Quant Stack)",
+    "publication_year": 2024,
+    "download_page": "https://www.algos.org/p/starting-your-quant-trading-business",
+    "source_file": "algorithmic-trading-frameworks.rst",
+    "included_in_index_at": "2026-12-24",
+    "filename": null,
+    "downloaded_at": null,
+    "download_failure_reason": "not_attempted",
+    "short_description": "A free, high-level map of the software components behind a professional trading desk, written with the Ninja Quant newsletter. Despite the title, it is about system architecture and not about company formation, funding or regulation."
+  },
+  {
     "title": "151 Trading Strategies",
     "authors": null,
     "publication_year": null,
@@ -1006,6 +1090,18 @@
     "downloaded_at": "2026-02-21",
     "download_failure_reason": null,
     "short_description": null
+  },
+  {
+    "title": "Beginner Mistakes in Quant",
+    "authors": "Quant Arb (The Quant Stack)",
+    "publication_year": 2025,
+    "download_page": "https://www.algos.org/p/beginner-mistakes-in-quant",
+    "source_file": "algorithmic-trading.rst",
+    "included_in_index_at": "2026-12-24",
+    "filename": null,
+    "downloaded_at": null,
+    "download_failure_reason": "paywall",
+    "short_description": "An opinion piece on where new quantitative traders waste time, including complex models, academic market making theory and polished dashboards. Its main advice is to look for simple, testable signals and to distrust good results."
   },
   {
     "title": "Building Systematic Trading Infrastructure: From Backtests to Live Deployment",
@@ -1104,6 +1200,18 @@
     "short_description": null
   },
   {
+    "title": "Event-Based Alpha: A Quick Guide",
+    "authors": "Quant Arb (The Quant Stack)",
+    "publication_year": 2024,
+    "download_page": "https://www.algos.org/p/event-based-alpha-a-quick-guide",
+    "source_file": "algorithmic-trading.rst",
+    "included_in_index_at": "2026-12-24",
+    "filename": null,
+    "downloaded_at": null,
+    "download_failure_reason": "not_attempted",
+    "short_description": "A free introduction to trading on news after it is released, instead of predicting it. It covers choosing an asset, measuring surprise, finding fast data and dealing with wide spreads. The advice comes from experience and no strategy results are shown."
+  },
+  {
     "title": "Evology: an Empirically-Calibrated Market Ecology Agent-Based Model for Trading Strategy Search",
     "authors": "Aymeric Vié",
     "publication_year": 2022,
@@ -1164,6 +1272,18 @@
     "short_description": null
   },
   {
+    "title": "It's All Alphas",
+    "authors": "Quant Arb (The Quant Stack)",
+    "publication_year": 2026,
+    "download_page": "https://www.algos.org/p/its-all-alphas",
+    "source_file": "algorithmic-trading.rst",
+    "included_in_index_at": "2026-12-24",
+    "filename": null,
+    "downloaded_at": null,
+    "download_failure_reason": "paywall",
+    "short_description": "A paid conceptual article arguing that predictive signals drive profit in medium- and high-frequency trading, execution, arbitrage and options market making. What differs is how each business captures the signal. No performance data is provided."
+  },
+  {
     "title": "Key Lessons from The Robot James on Quantitative Trading",
     "authors": "Pedma",
     "publication_year": null,
@@ -1174,6 +1294,18 @@
     "downloaded_at": null,
     "download_failure_reason": "requires_browser",
     "short_description": null
+  },
+  {
+    "title": "Lessons from the Desk",
+    "authors": "Quant Arb (The Quant Stack)",
+    "publication_year": 2026,
+    "download_page": "https://www.algos.org/p/lessons-from-the-desk",
+    "source_file": "algorithmic-trading.rst",
+    "included_in_index_at": "2026-12-24",
+    "filename": null,
+    "downloaded_at": null,
+    "download_failure_reason": "not_attempted",
+    "short_description": "A free essay on running a quantitative research team, based on the author's time as a head of research. It argues that good people, shared tooling, reliable data and urgency let a team test more ideas in the same time."
   },
   {
     "title": "Market Data Is Social Data: From Fractals to Topological Data Analysis",
@@ -1224,6 +1356,30 @@
     "short_description": "Opening Range Breakout strategy on Nasdaq futures using opening period high/low as breakout levels for intraday entries."
   },
   {
+    "title": "Outliers - A Deep Dive (PART 2)",
+    "authors": "Quant Arb (The Quant Stack)",
+    "publication_year": 2023,
+    "download_page": "https://www.algos.org/p/outliers-a-deep-dive-part-2",
+    "source_file": "algorithmic-trading.rst",
+    "included_in_index_at": "2026-12-24",
+    "filename": null,
+    "downloaded_at": null,
+    "download_failure_reason": "paywall",
+    "short_description": "Looks at extreme market events as a source of trading edge, because a single cause such as panic or forced hedging can dominate prices for a short time. It explains how to form a hypothesis about the driver before choosing conditions. No data or results are shown, and the author warns about small samples and wide spreads."
+  },
+  {
+    "title": "Real Strategies - The CPI Trade",
+    "authors": "Quant Arb (The Quant Stack)",
+    "publication_year": 2024,
+    "download_page": "https://www.algos.org/p/real-strategies-the-cpi-trade",
+    "source_file": "algorithmic-trading.rst",
+    "included_in_index_at": "2026-12-24",
+    "filename": null,
+    "downloaded_at": null,
+    "download_failure_reason": "paywall",
+    "short_description": "A paid case study of trading crypto in the seconds after US inflation and other economic releases. It describes three related trades: the first reaction, the follow-through and price gaps between exchanges. Backtests show large gains, but from few events and mostly in 2022."
+  },
+  {
     "title": "Saving $200/Day in Execution Costs by Solving Market Capacity Constraints",
     "authors": "Pedma",
     "publication_year": null,
@@ -1234,6 +1390,18 @@
     "downloaded_at": null,
     "download_failure_reason": "requires_browser",
     "short_description": null
+  },
+  {
+    "title": "Sentiment & News Data",
+    "authors": "Quant Arb (The Quant Stack)",
+    "publication_year": 2023,
+    "download_page": "https://www.algos.org/p/sentiment-and-news-data",
+    "source_file": "algorithmic-trading.rst",
+    "included_in_index_at": "2026-12-24",
+    "filename": null,
+    "downloaded_at": null,
+    "download_failure_reason": "paywall",
+    "short_description": "A paid collection of practical lessons on trading with news, social media and other alternative data. The author argues that data quality, context and market regime matter more than complex language models. It offers experience and examples but no backtest."
   },
   {
     "title": "Setting Up Automated Email Alerts for Trading Scanners with SMTP",
@@ -1332,6 +1500,18 @@
     "short_description": "Tests whether aggregated Twitter sentiment around FOMC meetings predicts equity returns. Published in J. Portfolio Management, Vol. 42, No. 5, 2016."
   },
   {
+    "title": "Timeframes & Research Types",
+    "authors": "Quant Arb (The Quant Stack)",
+    "publication_year": 2024,
+    "download_page": "https://www.algos.org/p/timeframes-and-research-types",
+    "source_file": "algorithmic-trading.rst",
+    "included_in_index_at": "2026-12-24",
+    "filename": null,
+    "downloaded_at": null,
+    "download_failure_reason": "not_attempted",
+    "short_description": "A free essay that groups strategy research into mechanical, statistical and hypothesis-driven work, depending largely on the holding period. It explains why fast and slow strategies need different kinds of evidence. It is a personal framework, not an empirical study."
+  },
+  {
     "title": "Transitioning from Discretionary to Systematic Crypto Trading",
     "authors": "Pedma",
     "publication_year": null,
@@ -1378,6 +1558,18 @@
     "downloaded_at": null,
     "download_failure_reason": "requires_browser",
     "short_description": null
+  },
+  {
+    "title": "Where's the edge?",
+    "authors": "Quant Arb (The Quant Stack)",
+    "publication_year": 2024,
+    "download_page": "https://www.algos.org/p/wheres-the-edge",
+    "source_file": "algorithmic-trading.rst",
+    "included_in_index_at": "2026-12-24",
+    "filename": null,
+    "downloaded_at": null,
+    "download_failure_reason": "paywall",
+    "short_description": "A paid essay on where trading profits come from, based on the author's career and stories from others. It covers constraints, data budgets, niche markets, mentorship, hiring and fast iteration. It is opinion and anecdote, without performance evidence."
   },
   {
     "title": "Why Trading is the Wrong Term for Systematic Portfolio Management",
@@ -1534,6 +1726,18 @@
     "downloaded_at": "2026-12-02",
     "download_failure_reason": null,
     "short_description": null
+  },
+  {
+    "title": "Data Pre-Processing",
+    "authors": "Quant Arb (The Quant Stack)",
+    "publication_year": 2024,
+    "download_page": "https://www.algos.org/p/data-pre-processing-guide",
+    "source_file": "backtesting.rst",
+    "included_in_index_at": "2026-12-24",
+    "filename": null,
+    "downloaded_at": null,
+    "download_failure_reason": "paywall",
+    "short_description": "A checklist of data problems that can mislead trading research, such as bid-ask bounce, fake volume and later corrections. It also covers resampling and file formats. The advice is practical experience, without measured examples."
   },
   {
     "title": "Distinguishing Genuine Trading Signals from Random Noise",
@@ -1858,6 +2062,18 @@
     "downloaded_at": "2026-08-17",
     "download_failure_reason": null,
     "short_description": "An X post arguing that strategies published decades ago still work because durable edges rest on one of four foundations: structural (institutional flows, hedging, rebalancing, forced buying and selling), behavioral (repeated investor mistakes), risk premium (compensation for tolerating a payoff others cannot), or capital constraint (profitable at small size but too small to interest institutions). The takeaway is that publishing such a strategy does not crowd it out, and that research should ask what persistent market behavior a strategy harvests rather than hunting for secret indicators. Illustrated with a 1990s Larry Williams strategy returning roughly +82R long and short from 2008 to 2025, though the rules, trade count and cost assumptions are not disclosed."
+  },
+  {
+    "title": "Why is my backtest wrong?!",
+    "authors": "Quant Arb (The Quant Stack)",
+    "publication_year": 2025,
+    "download_page": "https://www.algos.org/p/why-is-my-backtest-wrong",
+    "source_file": "backtesting.rst",
+    "included_in_index_at": "2026-12-24",
+    "filename": null,
+    "downloaded_at": null,
+    "download_failure_reason": "paywall",
+    "short_description": "A checklist-style tour of about twenty ways a backtest can mislead, from look-ahead bias to fake exchange volume. It draws on the author's own mistakes and is most detailed on crypto execution problems."
   },
   {
     "title": "… and the Cross-Section of Expected Returns",
@@ -2496,6 +2712,18 @@
     "short_description": null
   },
   {
+    "title": "Small Trader Alpha #4 - Funding Arbitrage",
+    "authors": "Quant Arb (The Quant Stack)",
+    "publication_year": 2024,
+    "download_page": "https://www.algos.org/p/small-trader-alpha-4-funding-arbitrage",
+    "source_file": "carry-trade.rst",
+    "included_in_index_at": "2026-12-24",
+    "filename": null,
+    "downloaded_at": null,
+    "download_failure_reason": "paywall",
+    "short_description": "An introduction to collecting perpetual futures funding with hedged positions, including market regime, borrowing, margin and holding-time considerations. A short Python example compares current rates across five exchanges. No backtest is included."
+  },
+  {
     "title": "Stopping Out of an OKX Brent Crude Perpetual Funding Arbitrage After the Index Roll Was Fixed",
     "authors": "Boywus",
     "publication_year": 2026,
@@ -3012,6 +3240,18 @@
     "short_description": null
   },
   {
+    "title": "A Novel Approach to Frontrunning Drunk Brits",
+    "authors": "Quant Arb (The Quant Stack)",
+    "publication_year": 2023,
+    "download_page": "https://www.algos.org/p/a-novel-approach-to-frontrunning",
+    "source_file": "cryptocurrency.rst",
+    "included_in_index_at": "2026-12-24",
+    "filename": null,
+    "downloaded_at": null,
+    "download_failure_reason": "paywall",
+    "short_description": "A small study of whether football fan tokens fall around match days, using a short position hedged with Bitcoin. One token gained about 80% in simulation, but the sample is small, and borrowing and liquidity limits make the trade hard to carry out."
+  },
+  {
     "title": "ASRI: An Aggregated Systemic Risk Index for Cryptocurrency Markets",
     "authors": null,
     "publication_year": null,
@@ -3202,6 +3442,18 @@
     "downloaded_at": "2026-07-29",
     "download_failure_reason": null,
     "short_description": "Combines the continuous wavelet transform (LA(8) filter) with DCC-MGARCH on Bitcoin, gold and six equity indices, daily 2014-2022 (2,183 obs). Bitcoin shows low coherence with all six indices in the 2-16 day band across all periods; 16-64 day diversification is conditional and weakens in crises; 64-256 day is mixed. Supplies a literature-backed 2-16 / 16-64 / 64-256 day scale banding for daily crypto features."
+  },
+  {
+    "title": "Easy Alpha Portfolio - 5 Strategies That Just Work",
+    "authors": "Quant Arb (The Quant Stack)",
+    "publication_year": 2025,
+    "download_page": "https://www.algos.org/p/easy-alpha-portfolio-5-strategies",
+    "source_file": "cryptocurrency.rst",
+    "included_in_index_at": "2026-12-24",
+    "filename": null,
+    "downloaded_at": null,
+    "download_failure_reason": "paywall",
+    "short_description": "A paid overview of five strategy types the author considers simple and effective: funding arbitrage, long-only momentum, seasonality, special situations and exchange reward farming. It works as an ideas list with links to deeper articles. Evidence is mostly anecdotal."
   },
   {
     "title": "Failure of Cross-Sectional Alpha Screening on Cryptocurrency Perpetual Futures: A Quantitative Post-Mortem Using OHLCV and Funding Rate Signals",
@@ -4404,6 +4656,30 @@
     "short_description": "Crypto tokenomics factor that goes long low-inflation and short high-inflation tokens using protocol-level supply data; illustrative Top 40 portfolio by Unravel with the lowest turnover in its catalogue. Sharpe 1.30 on Binance since 2020 and 2.14 on Hyperliquid since October 2024."
   },
   {
+    "title": "Advanced Market Making",
+    "authors": "Quant Arb (The Quant Stack)",
+    "publication_year": 2025,
+    "download_page": "https://www.algos.org/p/advanced-market-making",
+    "source_file": "liquidity-provision.rst",
+    "included_in_index_at": "2026-12-24",
+    "filename": null,
+    "downloaded_at": null,
+    "download_failure_reason": "paywall",
+    "short_description": "A component-by-component look at a professional market making system, from fair value and spreads to inventory skew and reward programmes. The central idea is that forecasts only matter on the trades you actually get filled on."
+  },
+  {
+    "title": "Advanced Options Market Making",
+    "authors": "Quant Arb (The Quant Stack)",
+    "publication_year": 2025,
+    "download_page": "https://www.algos.org/p/advanced-options-market-making",
+    "source_file": "liquidity-provision.rst",
+    "included_in_index_at": "2026-12-24",
+    "filename": null,
+    "downloaded_at": null,
+    "download_failure_reason": "paywall",
+    "short_description": "The fourth article in a series on options market making, covering spreads, inventory skew, quote size and risk limits. It also discusses private quotes, illiquid options and quoting on several exchanges. It is conceptual and gives no performance data."
+  },
+  {
     "title": "Backtesting Framework for Concentrated Liquidity Market Makers on Uniswap V3 Decentralized Exchange",
     "authors": null,
     "publication_year": 2023,
@@ -4440,6 +4716,18 @@
     "short_description": "An X thread by letsgetonchain explaining a leveraged \"looping\" liquidity-provision strategy that earns ~16% trailing 30-day APY on Bitcoin by providing WBTC/cbBTC liquidity on the Fluid DEX using smart-collateral and smart-debt primitives. The yield comes from ~0.7% average trading-fee APY amplified by ~18x leverage; liquidation risk is minimal because both tokens are oracle-marked at 1 BTC, with the main risk being a spike in BTC borrow rates on Fluid."
   },
   {
+    "title": "Finding Fair Value [CODE INSIDE]",
+    "authors": "Quant Arb (The Quant Stack)",
+    "publication_year": 2024,
+    "download_page": "https://www.algos.org/p/finding-fair-value-code-inside",
+    "source_file": "liquidity-provision.rst",
+    "included_in_index_at": "2026-12-24",
+    "filename": null,
+    "downloaded_at": null,
+    "download_failure_reason": "paywall",
+    "short_description": "An introduction to fair value for market makers in spot, futures and options, with Python code for fitting a volatility surface. It starts from the market price and improves it with simple regressions. No trading results are reported."
+  },
+  {
     "title": "From Avellaneda-Stoikov to GLFT: Market Making Models and Regime Switching for HIP-3 Stock Perps",
     "authors": "路克 (@0xLUKE777crypt)",
     "publication_year": 2026,
@@ -4462,6 +4750,42 @@
     "downloaded_at": "2026-11-10",
     "download_failure_reason": null,
     "short_description": "First post in an 11-part X series on building a delta-neutral, reference-price market maker for crypto perpetuals: Binance market data serves as the fair-price reference and quotes are posted on another venue (Bullet), with a self-reported, unaudited $6K PnL in 30 days on $10K over $158M of volume. It frames market making as sub-basis-point edge per fill that lives or dies on latency and adverse selection, and sets tick-to-order targets of under 10 ms (stretch under 1 ms) with low jitter. It also lays out an agenda from a simple Rust bot through telemetry, AWS colocation, websockets, rate limits, Linux tuning and hot-path profiling, plus an architecture diagram of the tick-to-trade loop."
+  },
+  {
+    "title": "Levering to the tits - dead simple alpha",
+    "authors": "Quant Arb (The Quant Stack)",
+    "publication_year": 2023,
+    "download_page": "https://www.algos.org/p/levering-to-the-tits-dead-simple",
+    "source_file": "liquidity-provision.rst",
+    "included_in_index_at": "2026-12-24",
+    "filename": null,
+    "downloaded_at": null,
+    "download_failure_reason": "paywall",
+    "short_description": "A paid look back at market making between stablecoins with borrowed money, a strategy the author says worked well in 2021 and 2022. Tiny, steady spreads were multiplied by leverage to give claimed returns above 200% a year. The edge has largely gone, and depeg and exchange risk are serious."
+  },
+  {
+    "title": "Live Options Market Making Quoter (OMM Pt.3)",
+    "authors": "Quant Arb (The Quant Stack)",
+    "publication_year": 2025,
+    "download_page": "https://www.algos.org/p/live-options-market-making-quoter",
+    "source_file": "liquidity-provision.rst",
+    "included_in_index_at": "2026-12-24",
+    "filename": null,
+    "downloaded_at": null,
+    "download_failure_reason": "paywall",
+    "short_description": "The third of four articles on options market making, with a Rust and Python program that fits volatility curves to live Deribit data. It covers pricing only. Execution, risk management and performance results are not included."
+  },
+  {
+    "title": "Market Making For Dummies",
+    "authors": "Quant Arb (The Quant Stack)",
+    "publication_year": 2024,
+    "download_page": "https://www.algos.org/p/market-making-for-dummies-code-inside",
+    "source_file": "liquidity-provision.rst",
+    "included_in_index_at": "2026-12-24",
+    "filename": null,
+    "downloaded_at": null,
+    "download_failure_reason": "paywall",
+    "short_description": "An introduction to market making in crypto, ordered around edge, spreads and risk. It explains why a good fair value estimate matters more than elaborate inventory formulas, and where beginners may find less competition."
   },
   {
     "title": "Market Making and Informed Trading: Leakage of Information and Adverse Selection",
@@ -4498,6 +4822,30 @@
     "downloaded_at": "2026-11-05",
     "download_failure_reason": null,
     "short_description": "Models executed volume in market making as average order size times an exponential demand function times a Prony-series multiplier driven by a state-dependent Hawkes process, calibrated by CMA-ES around a backward dynamic program on MSFT limit-order-book data from November 3-7, 2014. On the single evaluation day the headline policy reports $119,707/day at a peak inventory of 9,988 shares, an 11.4× uplift over the hard-bound-retrained calibration ($10,460/day). Section 3.1 states that the policy incorporates order-flow observations subsequent to each decision time, so these results are retrospective, conditional on the observed daily path."
+  },
+  {
+    "title": "Options MM Part 2 - Options Trade Impact Modelling [CODE INSIDE]",
+    "authors": "Quant Arb (The Quant Stack)",
+    "publication_year": 2025,
+    "download_page": "https://www.algos.org/p/options-mm-part-2-options-trade-impact",
+    "source_file": "liquidity-provision.rst",
+    "included_in_index_at": "2026-12-24",
+    "filename": null,
+    "downloaded_at": null,
+    "download_failure_reason": "paywall",
+    "short_description": "The second of four articles on options market making, on how one trade should reprice the whole volatility curve. It regresses curve changes on trades in a single Bitcoin expiry. Trade effects are small and noisy, and no trading results are given."
+  },
+  {
+    "title": "Professional Options Market Making & Taking [CODE INCLUDED]",
+    "authors": "Quant Arb (The Quant Stack)",
+    "publication_year": 2025,
+    "download_page": "https://www.algos.org/p/professional-options-market-making",
+    "source_file": "liquidity-provision.rst",
+    "included_in_index_at": "2026-12-24",
+    "filename": null,
+    "downloaded_at": null,
+    "download_failure_reason": "paywall",
+    "short_description": "The first of four articles on options market making, covering how to fit a volatility curve and trade around it. It compares the SSVI and Orc Wing models on Bitcoin options, with Python code. There is no backtest or profit figure."
   },
   {
     "title": "Providing Liquidity in Uniswap V3",
@@ -4740,6 +5088,30 @@
     "short_description": "Extends IPCA with a conditional autoencoder: a neural network maps 94 stock characteristics into factor betas, while the factors are linear portfolios of characteristic-managed portfolios, and no intercept is allowed (no-arbitrage). On US stocks over a 1987-2016 out-of-sample period it reaches a monthly predictive R² of 0.58% and long-short decile Sharpe ratios up to 2.63 (equal-weighted) and 1.53 (value-weighted), with far fewer significant pricing errors than Fama-French or PCA."
   },
   {
+    "title": "Automating Alpha Pt.1 - The Overview",
+    "authors": "Quant Arb (The Quant Stack)",
+    "publication_year": 2024,
+    "download_page": "https://www.algos.org/p/automating-alpha-pt1-the-overview",
+    "source_file": "machine-learning.rst",
+    "included_in_index_at": "2026-12-24",
+    "filename": null,
+    "downloaded_at": null,
+    "download_failure_reason": "paywall",
+    "short_description": "The first part of a paid series on using algorithms to search for trading signals. It explains how formulas and rules can be represented as trees, graphs and flow charts, and why overfitting is the main danger. It is conceptual and reports no strategy results."
+  },
+  {
+    "title": "Automating Alpha Pt.2 - Best Practices",
+    "authors": "Quant Arb (The Quant Stack)",
+    "publication_year": 2024,
+    "download_page": "https://www.algos.org/p/automating-alpha-pt2-best-practices",
+    "source_file": "machine-learning.rst",
+    "included_in_index_at": "2026-12-24",
+    "filename": null,
+    "downloaded_at": null,
+    "download_failure_reason": "paywall",
+    "short_description": "The second part of a paid series on automated signal discovery, covering practical ways to guide the search and limit overfitting. The author favours many simple, weakly correlated signals over a few complex ones. The advice is experience-based and no test results are included."
+  },
+  {
     "title": "BITCOIN-USD Trading Using SVM to Detect The Current day's Trend in The Market",
     "authors": null,
     "publication_year": null,
@@ -4774,6 +5146,18 @@
     "downloaded_at": null,
     "download_failure_reason": "not_attempted",
     "short_description": null
+  },
+  {
+    "title": "Building an AI Agent Hedge Fund",
+    "authors": "Quant Arb (The Quant Stack)",
+    "publication_year": 2025,
+    "download_page": "https://www.algos.org/p/building-an-ai-agent-hedge-fund",
+    "source_file": "machine-learning.rst",
+    "included_in_index_at": "2026-12-24",
+    "filename": null,
+    "downloaded_at": null,
+    "download_failure_reason": "not_attempted",
+    "short_description": "A hands-on experiment in which a large language model proposes trading ideas and turns them into formula-based features, while ordinary code runs the tests. The author treats it as a proof of concept and calls the resulting signals unimpressive."
   },
   {
     "title": "CMS-VAE: A Strategy-aware Variational AutoEncoder for High-Fidelity Crypto Market Simulation",
@@ -5292,6 +5676,18 @@
     "short_description": "This paper compares four deep learning algorithms (MLP, CNN, LSTM, ALSTM) for classifying Bitcoin and Ethereum price movements using technical, trading, and social media indicators over 2017-2020. The key finding is that incorporating trading and social media indicators alongside technical variables (the unrestricted model) significantly improves prediction accuracy consistently across all algorithms compared to technical indicators alone."
   },
   {
+    "title": "Outliers - A Deep Dive (PART 1)",
+    "authors": "Quant Arb (The Quant Stack)",
+    "publication_year": 2023,
+    "download_page": "https://www.algos.org/p/outliers-a-deep-dive-part-1",
+    "source_file": "machine-learning.rst",
+    "included_in_index_at": "2026-12-24",
+    "filename": null,
+    "downloaded_at": null,
+    "download_failure_reason": "not_attempted",
+    "short_description": "Surveys ways to detect and tame extreme values in market data, from simple plots and capping to ridge and absolute-error regression. The author advises studying outliers separately instead of just deleting them. It is a set of practical opinions without a dataset or test results."
+  },
+  {
     "title": "Portfolio Optimization Strategies: New Approaches Based on Machine Learning Forecasting",
     "authors": null,
     "publication_year": null,
@@ -5410,6 +5806,18 @@
     "downloaded_at": "2026-12-05",
     "download_failure_reason": null,
     "short_description": "Shows that ridgeless regression on thousands of random Fourier features with 12-month training windows reduces to a kernel-weighted average of recent returns, which works out to a volatility-timed momentum strategy. A simple volatility-timed momentum rule explains most of the market-timing alpha in Kelly, Malamud and Zhou's 'virtue of complexity' result (RFF alpha t-stat falls from 2.42 to 0.95). The method builds the same positions even on artificial data with return reversals, so it does not learn from the training data."
+  },
+  {
+    "title": "Sentiment Alpha - Practical Bits",
+    "authors": "Quant Arb (The Quant Stack)",
+    "publication_year": 2024,
+    "download_page": "https://www.algos.org/p/sentiment-alpha-practical-bits",
+    "source_file": "machine-learning.rst",
+    "included_in_index_at": "2026-12-24",
+    "filename": null,
+    "downloaded_at": null,
+    "download_failure_reason": "not_attempted",
+    "short_description": "A free, hands-on companion to the author's sentiment article. It shows Python examples for collecting news and social media posts and for classifying them with simple rules or large language models. No trading results are given."
   },
   {
     "title": "Signal or Noise in Multi-Agent LLM-based Stock Recommendations?",
@@ -5640,6 +6048,18 @@
     "short_description": "2021 talk on adversarial attacks against deep learning price predictors that read the limit order book. An attacker places a small number of optimised orders, found through a differentiable trading simulation, to push the model to a wrong prediction, and universal perturbations transfer without access to the model."
   },
   {
+    "title": "Analysing Real Fills",
+    "authors": "Quant Arb (The Quant Stack)",
+    "publication_year": 2026,
+    "download_page": "https://www.algos.org/p/analysing-real-fills",
+    "source_file": "market-microstructure.rst",
+    "included_in_index_at": "2026-12-24",
+    "filename": null,
+    "downloaded_at": null,
+    "download_failure_reason": "paywall",
+    "short_description": "A short study of about 35,000 real passive fills on Binance futures collected over four days. It measures how prices move after a fill, how quote distance and spread affect the outcome, and how long orders wait."
+  },
+  {
     "title": "Are Tick, Volume and Dollar Bars Truly Information-Driven? Validating Bar Sampling on SIP Data",
     "authors": "Ahmed Nabil",
     "publication_year": 2026,
@@ -5686,6 +6106,18 @@
     "downloaded_at": "2026-11-05",
     "download_failure_reason": null,
     "short_description": "Decomposes the price in a Hawkes and queue-reactive model into a propagator term and a queue-state correction, then regresses E-mini S&P 500 price changes on the two signals over 193 test days in 2025. At 212 s the queue term lifts mean daily out-of-sample R-squared on the weighted mid-price from 0.422 to 0.437 with a slope of -8.1 x 10^-6, and the simulated peak impact of 100 AES posted over 50 s is 1.5 x 10^-2 index points, about 6 percent of a tick."
+  },
+  {
+    "title": "Execution - Without The Fluff",
+    "authors": "Quant Arb (The Quant Stack)",
+    "publication_year": 2023,
+    "download_page": "https://www.algos.org/p/execution-without-the-fluff",
+    "source_file": "market-microstructure.rst",
+    "included_in_index_at": "2026-12-24",
+    "filename": null,
+    "downloaded_at": null,
+    "download_failure_reason": "not_attempted",
+    "short_description": "A free, practical explanation of trade execution that weighs cost against size. It explains when to use passive or aggressive orders, and why the answer depends on how fast the trading signal fades."
   },
   {
     "title": "Execution Costs Eat Into Your PnL: How Lighter Traders Saved $42.7M In 90 Days",
@@ -5748,6 +6180,18 @@
     "short_description": "Simplified Chinese working paper shared as page screenshots on X (the PDF adds an English translation of the abstract). Using 2026 one-minute data for Binance's XAU and PAXG gold perpetuals, it reverse-engineers all 1,636 funding settlements, showing a ±0.05% dead band where funding is a fixed interest payment, and finds that basis deviations mean-revert with a 2.6–3.0 hour half-life. Spot does most of the correcting: the XAU perpetual takes only 16% of the 4-hour adjustment (PAXG 40%), funding acts mostly as a pre-settlement repositioning effect, and the XAU perpetual's weekend move explains the Monday FX opening gap with R² = 0.72."
   },
   {
+    "title": "HFT Alpha Research 101",
+    "authors": "Quant Arb (The Quant Stack)",
+    "publication_year": 2026,
+    "download_page": "https://www.algos.org/p/hft-alpha-research-101",
+    "source_file": "market-microstructure.rst",
+    "included_in_index_at": "2026-12-24",
+    "filename": null,
+    "downloaded_at": null,
+    "download_failure_reason": "paywall",
+    "short_description": "A research workflow for finding very short-term trading signals and checking that they are new. It covers return targets, factor models, fast backtests and forecasting, and explains why such signals usually support market making rather than stand-alone trading."
+  },
+  {
     "title": "HFT Arbitrage in Commodities",
     "authors": "Brett Harrison",
     "publication_year": 2026,
@@ -5758,6 +6202,42 @@
     "downloaded_at": "2026-07-28",
     "download_failure_reason": null,
     "short_description": "Brett Harrison's practitioner explainer on how HFT firms arbitrage commodity futures across two regimes. Intra-exchange arbitrage exploits the full instrument complex (20+ expirations, micros, calendar and intercommodity spreads, plus exchange-implied liquidity) with low netted margin and is won on sub-microsecond FPGA latency; inter-exchange arbitrage is relative-value across non-fungible contracts on different DCM/DCO venues, requiring fast microwave/subsea data paths and capital to hold spreads to mean reversion. The HFT profit is framed as compensation for keeping futures curves internally consistent for hedgers."
+  },
+  {
+    "title": "HFT Research For Dummies",
+    "authors": "Quant Arb (The Quant Stack)",
+    "publication_year": 2024,
+    "download_page": "https://www.algos.org/p/hft-research-for-dummies",
+    "source_file": "market-microstructure.rst",
+    "included_in_index_at": "2026-12-24",
+    "filename": null,
+    "downloaded_at": null,
+    "download_failure_reason": "paywall",
+    "short_description": "A practical tour of common high-frequency research tasks in crypto: price impact, latency, fill probability and post-trade analysis. It includes Python examples and argues that network delay usually matters more than code speed."
+  },
+  {
+    "title": "Hide N' Seek Pt.1 - Avoiding Detection",
+    "authors": "Quant Arb (The Quant Stack)",
+    "publication_year": 2023,
+    "download_page": "https://www.algos.org/p/hide-n-seek-pt1-avoiding-detection",
+    "source_file": "market-microstructure.rst",
+    "included_in_index_at": "2026-12-24",
+    "filename": null,
+    "downloaded_at": null,
+    "download_failure_reason": "paywall",
+    "short_description": "The first part of a series on how large orders reveal themselves in market data and why that raises costs. It explains the general idea of blending in with normal trading activity, using Binance BTC/USDT charts as illustration."
+  },
+  {
+    "title": "Hide N' Seek Pt.2 - Detection",
+    "authors": "Quant Arb (The Quant Stack)",
+    "publication_year": 2023,
+    "download_page": "https://www.algos.org/p/hide-n-seek-pt2-detection",
+    "source_file": "market-microstructure.rst",
+    "included_in_index_at": "2026-12-24",
+    "filename": null,
+    "downloaded_at": null,
+    "download_failure_reason": "paywall",
+    "short_description": "The second part of a series on hidden orders, this time from the observer's side. It outlines several ways to look for execution algorithms in public trade data, but does not report results."
   },
   {
     "title": "High-Frequency Market-Making with Inventory Constraints and Directional Bets",
@@ -5844,6 +6324,18 @@
     "short_description": null
   },
   {
+    "title": "Low Latency Dup. Data Aggregation",
+    "authors": "Quant Arb (The Quant Stack)",
+    "publication_year": 2023,
+    "download_page": "https://www.algos.org/p/low-latency-dup-data-aggregation",
+    "source_file": "market-microstructure.rst",
+    "included_in_index_at": "2026-12-24",
+    "filename": null,
+    "downloaded_at": null,
+    "download_failure_reason": "paywall",
+    "short_description": "An explanation of why fast crypto trading systems subscribe to many overlapping data feeds and keep only the first copy of each update. It also covers keeping an accurate record of orders when messages arrive out of sequence."
+  },
+  {
     "title": "Market Impact When Everyone Can See Your Wallet",
     "authors": "quantyboi",
     "publication_year": 2026,
@@ -5916,6 +6408,18 @@
     "short_description": "Eisler, Bouchaud and Kockelkoren (CFM) generalise the propagator model of market-order impact to all six order book event types at the best quotes (market orders, limit orders and cancellations, each price-changing or not), comparing a transient impact model (TIM) with a history-dependent impact model (HDIM) in which gaps behind the best quote are modulated by past order flow through a 6x3 influence matrix. Calibrated on 14 NASDAQ stocks over 53 days in 2008, they find that price-changing events harden the book and reduce the impact of subsequent same-sign events, and that despite its theoretical inconsistency the TIM reproduces the price diffusion curve better than the HDIM, whose naive calibration overestimates diffusion by about 15% due to a factorisation approximation."
   },
   {
+    "title": "More Advanced Latency Tricks!",
+    "authors": "Quant Arb (The Quant Stack)",
+    "publication_year": 2026,
+    "download_page": "https://www.algos.org/p/more-advanced-latency-tricks",
+    "source_file": "market-microstructure.rst",
+    "included_in_index_at": "2026-12-24",
+    "filename": null,
+    "downloaded_at": null,
+    "download_failure_reason": "paywall",
+    "short_description": "A short sequel listing six further ways to reduce delay on crypto exchanges, covering account routing, message processing and connection choices. The ideas are described briefly and without measured results."
+  },
+  {
     "title": "Optimal Make-Take Fees in a Multi Market Maker Environment",
     "authors": null,
     "publication_year": null,
@@ -5986,6 +6490,18 @@
     "downloaded_at": "2026-12-02",
     "download_failure_reason": null,
     "short_description": "Shows with US mutual fund and 13F holdings that institutions adjust positions by similar percentages regardless of size, which mean-variance portfolio choice cannot explain, and adds a relative-entropy adjustment cost so the marginal cost depends on the percentage change. Through market clearing, this implies that buying 1% of shares outstanding moves prices similarly across firm sizes (flow-induced trading estimates of 2.7%-4.5% per quarter) while a fixed dollar order moves small stocks far more. The model fits price responses much better than mean-variance demand, but demand estimated from holdings disagrees with demand estimated from prices."
+  },
+  {
+    "title": "Researching HFT Strategies",
+    "authors": "Quant Arb (The Quant Stack)",
+    "publication_year": 2025,
+    "download_page": "https://www.algos.org/p/researching-hft-strategies",
+    "source_file": "market-microstructure.rst",
+    "included_in_index_at": "2026-12-24",
+    "filename": null,
+    "downloaded_at": null,
+    "download_failure_reason": "paywall",
+    "short_description": "Advice on organising high-frequency trading research: small datasets, usable logs, fast tools and short feedback loops. The author argues that watching live trades often teaches more than a very large backtest."
   },
   {
     "title": "Settlement Manipulation in Prediction Markets",
@@ -6094,6 +6610,18 @@
     "downloaded_at": null,
     "download_failure_reason": "ssrn_paywall",
     "short_description": null
+  },
+  {
+    "title": "Ultimate Crypto Latency Guide",
+    "authors": "Quant Arb (The Quant Stack)",
+    "publication_year": 2026,
+    "download_page": "https://www.algos.org/p/ultimate-crypto-latency-guide",
+    "source_file": "market-microstructure.rst",
+    "included_in_index_at": "2026-12-24",
+    "filename": null,
+    "downloaded_at": null,
+    "download_failure_reason": "paywall",
+    "short_description": "A catalogue of twelve ways to reduce delay when trading on crypto exchanges, focused on connections, data feeds and order handling rather than faster code. Several depend on exchange-specific behaviour and may conflict with venue rules."
   },
   {
     "title": "Understanding Order Types",
@@ -6948,6 +7476,18 @@
     "short_description": null
   },
   {
+    "title": "Breaking Down Momentum Strategies",
+    "authors": "Quant Arb (The Quant Stack)",
+    "publication_year": 2023,
+    "download_page": "https://www.algos.org/p/breaking-down-momentum-strategies",
+    "source_file": "momentum.rst",
+    "included_in_index_at": "2026-12-24",
+    "filename": null,
+    "downloaded_at": null,
+    "download_failure_reason": "not_attempted",
+    "short_description": "A practical guide to improving momentum strategies through beta adjustment, volatility targeting, news filters, regime filters and cost-aware rebalancing. The main advice is to combine many versions across markets and lookbacks. It draws on experience and literature and includes no backtest of its own."
+  },
+  {
     "title": "Building and Using Crypto Momentum Scanners for Systematic Trading",
     "authors": null,
     "publication_year": null,
@@ -7488,6 +8028,18 @@
     "short_description": "This paper documents strong time-series and cross-sectional momentum in the long-short returns of a comprehensive sample of anomalies, finding that strategies exploiting this persistence deliver significant abnormal returns unexplained by traditional asset pricing models. The momentum in anomaly returns dissipates but does not reverse in the long run, consistent with limits-to-arbitrage and slow-moving capital, with the level and persistence of anomaly returns positively related to idiosyncratic volatility."
   },
   {
+    "title": "Timeframe Crowding - An Interesting Effect",
+    "authors": "Quant Arb (The Quant Stack)",
+    "publication_year": 2023,
+    "download_page": "https://www.algos.org/p/timeframe-crowding-an-interesting",
+    "source_file": "momentum.rst",
+    "included_in_index_at": "2026-12-24",
+    "filename": null,
+    "downloaded_at": null,
+    "download_failure_reason": "not_attempted",
+    "short_description": "Tests whether popular momentum lookbacks, such as multiples of three months, perform better because many traders use them. The author finds a small and noisy effect in S&P 500 shares. Treat it with caution: the published code appears to measure the lookback in days rather than months."
+  },
+  {
     "title": "Traders' Tales #1 - 155% Annual Return Trading Stocks: Mark Minervini",
     "authors": "Pedma",
     "publication_year": 2024,
@@ -7582,6 +8134,18 @@
     "downloaded_at": "2026-12-02",
     "download_failure_reason": null,
     "short_description": "Argues that the proliferation of memecoins has dispersed crypto trading volume across many more assets, making momentum bursts rarer and weaker."
+  },
+  {
+    "title": "A Real HFT/MFT Alpha",
+    "authors": "Quant Arb (The Quant Stack)",
+    "publication_year": 2026,
+    "download_page": "https://www.algos.org/p/a-real-hftmft-alpha",
+    "source_file": "order-flow.rst",
+    "included_in_index_at": "2026-12-24",
+    "filename": null,
+    "downloaded_at": null,
+    "download_failure_reason": "paywall",
+    "short_description": "An hourly long-short crypto signal that separates newly placed liquidity in the order book from liquidity that was already there. Reported Sharpe ratios are between 2.1 and 2.5 before costs, but the profit per unit traded is very small."
   },
   {
     "title": "Aperiodic: Democratizing Crypto Order Flow, Liquidity & Market Microstructure Metrics",
@@ -7702,6 +8266,30 @@
     "downloaded_at": null,
     "download_failure_reason": "publisher_paywall",
     "short_description": null
+  },
+  {
+    "title": "HFT Alphas Pt. 1",
+    "authors": "Quant Arb (The Quant Stack)",
+    "publication_year": 2026,
+    "download_page": "https://www.algos.org/p/hft-alphas-pt-1",
+    "source_file": "order-flow.rst",
+    "included_in_index_at": "2026-12-24",
+    "filename": null,
+    "downloaded_at": null,
+    "download_failure_reason": "paywall",
+    "short_description": "The first part of a series building very short-term crypto signals. Nine simple features are tested on Bitcoin, Ether and Solana futures, and order book imbalance is clearly the strongest, before trading costs."
+  },
+  {
+    "title": "HFT Alphas Pt. 2",
+    "authors": "Quant Arb (The Quant Stack)",
+    "publication_year": 2026,
+    "download_page": "https://www.algos.org/p/hft-alphas-pt-2",
+    "source_file": "order-flow.rst",
+    "included_in_index_at": "2026-12-24",
+    "filename": null,
+    "downloaded_at": null,
+    "download_failure_reason": "paywall",
+    "short_description": "The second part of a series on very short-term crypto signals widens the test to 30 features, adding volume, volatility and deeper order book data. Order book imbalance still leads, with trade volume measures adding weaker signals, all before costs."
   },
   {
     "title": "High-Frequency Jump Analysis of the Bitcoin Market",
@@ -7944,6 +8532,18 @@
     "short_description": "Studies trading bursts at quarter-hour marks in six Binance perpetuals over 2021-2024. Order imbalance in the first ten seconds of a quarter hour predicts returns four to twelve hours ahead, while the predictable opening return is far smaller than trading fees."
   },
   {
+    "title": "Using Order Size For Alpha",
+    "authors": "Quant Arb (The Quant Stack)",
+    "publication_year": 2023,
+    "download_page": "https://www.algos.org/p/using-order-size-for-alpha",
+    "source_file": "order-flow.rst",
+    "included_in_index_at": "2026-12-24",
+    "filename": null,
+    "downloaded_at": null,
+    "download_failure_reason": "paywall",
+    "short_description": "A daily long-short crypto strategy that ranks assets by unusual changes in average trade size. The version focused on aggressive buying did better, with a Sharpe ratio of 0.78 against 0.41, but the author would not trade it alone."
+  },
+  {
     "title": "(I Can't Get No) Diversification: Why Twenty Stocks Are Not Enough",
     "authors": "David Blitz, Matthias X. Hanauer, Harald Lohre",
     "publication_year": 2026,
@@ -8170,6 +8770,18 @@
     "downloaded_at": null,
     "download_failure_reason": "ssrn_paywall",
     "short_description": null
+  },
+  {
+    "title": "Continuous Trading",
+    "authors": "Quant Arb (The Quant Stack)",
+    "publication_year": 2023,
+    "download_page": "https://www.algos.org/p/continuous-trading",
+    "source_file": "portfolio-construction.rst",
+    "included_in_index_at": "2026-12-24",
+    "filename": null,
+    "downloaded_at": null,
+    "download_failure_reason": "paywall",
+    "short_description": "An argument for re-evaluating signals and portfolios as new data arrives, not only at fixed bar closes. The key condition is that the portfolio optimiser must account for trading costs, otherwise turnover consumes the profit."
   },
   {
     "title": "Cryptocurrency Portfolio Optimization by Neural Networks",
@@ -8530,6 +9142,18 @@
     "downloaded_at": null,
     "download_failure_reason": "publisher_paywall",
     "short_description": "The founding paper of modern portfolio theory. Markowitz replaces expected-return maximisation with the expected return–variance rule and shows that diversification depends on the covariances between securities, with efficient portfolios forming the efficient frontier. Purely theoretical, with no empirical test."
+  },
+  {
+    "title": "Ranked L/S - Turning a formula into a strategy",
+    "authors": "Quant Arb (The Quant Stack)",
+    "publication_year": 2023,
+    "download_page": "https://www.algos.org/p/ranked-ls-turning-a-formula-into",
+    "source_file": "portfolio-construction.rst",
+    "included_in_index_at": "2026-12-24",
+    "filename": null,
+    "downloaded_at": null,
+    "download_failure_reason": "not_attempted",
+    "short_description": "Explains ranked long/short: rank assets by a signal, buy the top slice and short the bottom slice. Covers its turnover problem, a cost-aware refinement and its use as an overfitting check. In the author's 2020-2022 backtest the simple version had a Sharpe ratio of 1.53, against 2.97 for a proprietary cost-aware optimiser."
   },
   {
     "title": "Robust Optimization of Strategic and Tactical Asset Allocation for Multi-Asset Portfolios",
@@ -9430,6 +10054,18 @@
     "downloaded_at": "2026-11-05",
     "download_failure_reason": null,
     "short_description": "Backward solve of worst-of Phoenix autocallables on an hp functional tensor train with barriers on panel edges, giving Greeks to third order and potential future exposure from stored surfaces, compared with tuned Monte Carlo under geometric Brownian motion and uncalibrated local volatility. At three assets under geometric Brownian motion, Monte Carlo cost over tensor cost at 1% is 0.044-0.056 on delta and 336-424 on cross-speed. For the 97.5% exposure at month 18, Monte Carlo is 10 to 15 times cheaper at 1% of PFE - EE at three to five assets, while the tensor is cheaper at 0.1%."
+  },
+  {
+    "title": "Hedging Crypto Exchange Risk - How/Where",
+    "authors": "Quant Arb (The Quant Stack)",
+    "publication_year": 2023,
+    "download_page": "https://www.algos.org/p/hedging-crypto-exchange-risk-howwhere",
+    "source_file": "risk-management.rst",
+    "included_in_index_at": "2026-12-24",
+    "filename": null,
+    "downloaded_at": null,
+    "download_failure_reason": "not_attempted",
+    "short_description": "A free overview of ways to protect against a crypto exchange failing, written in March 2023 after the FTX collapse. It compares insurance, prime brokers, prediction markets, credit default swaps and improvised hedges."
   },
   {
     "title": "Implementing Dynamic Stop Losses in a Multi-Signal Trading Strategy",
@@ -10560,6 +11196,18 @@
     "short_description": null
   },
   {
+    "title": "Forecasting Done Right",
+    "authors": "Quant Arb and Systematic Long Short (The Quant Stack)",
+    "publication_year": 2025,
+    "download_page": "https://www.algos.org/p/forecasting-done-right",
+    "source_file": "signal-decomposition.rst",
+    "included_in_index_at": "2026-12-24",
+    "filename": null,
+    "downloaded_at": null,
+    "download_failure_reason": "paywall",
+    "short_description": "A two-author article on forecasting returns and combining forecasts for statistical arbitrage. It argues that features matter more than models, and that correlation between signals sharply limits diversification. The advice comes from experience and simple formulas, without backtests."
+  },
+  {
     "title": "Forecasting East Asian Indices Futures via a Novel Hybrid of Wavelet-PCA Denoising and ANN",
     "authors": "Jacinta Chan Phooi M'ng, Mohammadali Mehralizadeh",
     "publication_year": 2016,
@@ -10978,6 +11626,18 @@
     "downloaded_at": "2026-04-27",
     "download_failure_reason": null,
     "short_description": null
+  },
+  {
+    "title": "Non-Linearity Without Machine Learning",
+    "authors": "Quant Arb (The Quant Stack)",
+    "publication_year": 2023,
+    "download_page": "https://www.algos.org/p/non-linearity-without-machine-learning",
+    "source_file": "signal-decomposition.rst",
+    "included_in_index_at": "2026-12-24",
+    "filename": null,
+    "downloaded_at": null,
+    "download_failure_reason": "not_attempted",
+    "short_description": "Shows how simple transforms and conditions can handle non-linear signals without machine learning. The author stresses forming a hypothesis before testing, because trying transforms until one works is overfitting. The article is illustrated with sketches and contains no market data or results."
   },
   {
     "title": "Novel Optimization Approach for Realized Volatility Forecast Based on Deep Reinforcement Learning",
@@ -11676,6 +12336,18 @@
     "short_description": "Pairs trading built on linear state-space models where the Kalman filter computes the conditional probability that the spread reverts to its long-term mean; trades trigger only on large reversion probabilities. A directly practitioner-oriented Bayesian signal design; authors caveat the empirical evidence as limited."
   },
   {
+    "title": "A Real Pairs Trading Strategy",
+    "authors": "Quant Arb (The Quant Stack)",
+    "publication_year": 2023,
+    "download_page": "https://www.algos.org/p/a-real-pairs-trading-strategy",
+    "source_file": "statistical-arbitrage.rst",
+    "included_in_index_at": "2026-12-24",
+    "filename": null,
+    "downloaded_at": null,
+    "download_failure_reason": "paywall",
+    "short_description": "A case study of a multi-asset equity pairs strategy that the author built in 2020 and traded live. It shows how candidate baskets are created, checked in a waiting period and retired when they decay. The author reports a 30% return and a Sharpe ratio of 2.7, but over only about four months."
+  },
+  {
     "title": "A Survey of Statistical Arbitrage Pairs Trading: Non-ML Methods, 2016-2023",
     "authors": "Sun",
     "publication_year": 2025,
@@ -11892,6 +12564,18 @@
     "short_description": "This paper demonstrates a dynamic cointegration-based pairs trading strategy with an optimal look-back window framework for cryptocurrency markets, using Engle-Granger, KSS, and Johansen cointegration tests calibrated via Ornstein-Uhlenbeck mean-reversion speed. The Johansen-assisted market-neutral strategy achieves 6.81% weekly returns versus 5.97% for EG2SLS on the Bitmex exchange, with reasonably low maximum drawdown."
   },
   {
+    "title": "Finding Arbitrage Opportunities",
+    "authors": "Quant Arb (The Quant Stack)",
+    "publication_year": 2025,
+    "download_page": "https://www.algos.org/p/finding-arbitrage-opportunities",
+    "source_file": "statistical-arbitrage.rst",
+    "included_in_index_at": "2026-12-24",
+    "filename": null,
+    "downloaded_at": null,
+    "download_failure_reason": "paywall",
+    "short_description": "A guide to choosing exchanges and products when searching for arbitrage. It explains how fake volume and in-house market makers create false opportunities, and why new or hard-to-access venues can be more promising. The evidence is anecdotal and dated to 2025."
+  },
+  {
     "title": "Finding Moving-Band Statistical Arbitrages via Convex-Concave Optimization",
     "authors": "Kasper Johansson, Thomas Schmelzer, and Stephen Boyd",
     "publication_year": null,
@@ -11904,6 +12588,18 @@
     "short_description": "This paper proposes a convex-concave optimization method for finding statistical arbitrage portfolios with more than two assets, formulating the problem as maximizing portfolio volatility subject to its price remaining within a band and a leverage constraint. The sequential convex programming approach generalizes to moving-band statistical arbitrages where the band midpoint varies over time."
   },
   {
+    "title": "Geographic Arbitrage",
+    "authors": "Quant Arb (The Quant Stack)",
+    "publication_year": 2024,
+    "download_page": "https://www.algos.org/p/geographic-arbitrage",
+    "source_file": "statistical-arbitrage.rst",
+    "included_in_index_at": "2026-12-24",
+    "filename": null,
+    "downloaded_at": null,
+    "download_failure_reason": "paywall",
+    "short_description": "An explanation of why crypto trades at a premium in countries with restricted capital flows, using the Turkish lira as the main example. The edge is operational and the legal risks are serious. Simulated results are shown without costs or assumptions."
+  },
+  {
     "title": "Graph Learning for Foreign Exchange Rate Prediction and Statistical Arbitrage",
     "authors": null,
     "publication_year": null,
@@ -11914,6 +12610,30 @@
     "downloaded_at": "2026-06-05",
     "download_failure_reason": null,
     "short_description": "This paper proposes a two-step graph learning approach for FX rate prediction and statistical arbitrage, modeling multi-currency relationships as a spatiotemporal graph with currencies as nodes and FX rates as edges. The FXRP graph learning method yields statistically significant MSE improvements, and the FXSA method achieves a 61.89% higher information ratio and 45.51% higher Sortino ratio than the benchmark."
+  },
+  {
+    "title": "Greedy Method for SMRPs",
+    "authors": "Quant Arb (The Quant Stack)",
+    "publication_year": 2023,
+    "download_page": "https://www.algos.org/p/greedy-method-for-smrps",
+    "source_file": "statistical-arbitrage.rst",
+    "included_in_index_at": "2026-12-24",
+    "filename": null,
+    "downloaded_at": null,
+    "download_failure_reason": "paywall",
+    "short_description": "Explains the greedy method, which builds a small mean-reverting basket one asset at a time. Its main lesson is that universe size matters: larger pools of shares looked excellent in sample but decayed out of sample. The comparisons are visual, with no backtest or costs."
+  },
+  {
+    "title": "Greedy Method for SMRPs (PART 2)",
+    "authors": "Quant Arb (The Quant Stack)",
+    "publication_year": 2023,
+    "download_page": "https://www.algos.org/p/greedy-method-for-smrps-part-2",
+    "source_file": "statistical-arbitrage.rst",
+    "included_in_index_at": "2026-12-24",
+    "filename": null,
+    "downloaded_at": null,
+    "download_failure_reason": "paywall",
+    "short_description": "Extends the greedy portfolio search with two other mean-reversion scores: Box-Tiao predictability and the crossing statistic. Both work in sample and slow down out of sample. The author prefers the earlier portmanteau score, or a mix of all three, but bases this on experience rather than a test in the article."
   },
   {
     "title": "Harnessing Deep Q-Learning for Enhanced Statistical Arbitrage in High-Frequency Trading",
@@ -11940,6 +12660,18 @@
     "short_description": "This Erasmus University master's thesis applies cointegration-based pairs trading to cryptocurrency exchange rates using the Engle-Granger two-step (EG2SLS) and Johansen methods to form high-frequency trading portfolios. The Johansen-assisted strategy achieves 6.81% weekly returns versus 5.97% for EG2SLS over 16 weeks of cryptocurrency data, with lagging exchange rates identified as more likely to be cointegrated via Granger causality."
   },
   {
+    "title": "How to level up your arb game",
+    "authors": "Quant Arb (The Quant Stack)",
+    "publication_year": 2024,
+    "download_page": "https://www.algos.org/p/how-to-level-up-your-arb-game",
+    "source_file": "statistical-arbitrage.rst",
+    "included_in_index_at": "2026-12-24",
+    "filename": null,
+    "downloaded_at": null,
+    "download_failure_reason": "paywall",
+    "short_description": "A framework for improving an existing arbitrage strategy as competition increases. It covers execution, persistence modelling, exposure, market coverage, latency, costs and leverage, with applications to funding, triangular and spot trades. No performance data is given."
+  },
+  {
     "title": "LLMs for Time Series: an Application for Single Stocks and Statistical Arbitrage",
     "authors": "Valeyre and Aboura",
     "publication_year": null,
@@ -11964,6 +12696,18 @@
     "short_description": "Builds a directed network of pairwise lead-lag scores (cross-correlation, distance correlation or second-order path signature areas) and clusters it with Hermitian spectral methods to find leading and lagging groups of time series. On 434 liquid NYSE stocks (2000-2019) the clusters are statistically significant and not explained by industry, volume or size, and a signal forecasting lagging clusters from leading ones earns an out-of-sample Sharpe of 0.62 before costs with 0.04 market correlation."
   },
   {
+    "title": "Monte-Carlo Minimization for Synthetic Portfolios",
+    "authors": "Quant Arb (The Quant Stack)",
+    "publication_year": 2023,
+    "download_page": "https://www.algos.org/p/monte-carlo-minimization-for-synthetic",
+    "source_file": "statistical-arbitrage.rst",
+    "included_in_index_at": "2026-12-24",
+    "filename": null,
+    "downloaded_at": null,
+    "download_failure_reason": "not_attempted",
+    "short_description": "Uses basin-hopping, a global optimiser from chemical physics, to find crypto portfolios that revert to their mean. An eight-coin, five-minute example stays mean-reverting out of sample but clearly decays. It is a portfolio-building method only: no trading strategy, costs or returns are tested."
+  },
+  {
     "title": "Neural Augmented Kalman Filtering with Bollinger Bands for Pairs Trading (KBPT)",
     "authors": "Amit Milstein, Haoran Deng, Guy Revach, Hai Morgenstern, Nir Shlezinger",
     "publication_year": 2024,
@@ -11974,6 +12718,18 @@
     "downloaded_at": "2026-06-12",
     "download_failure_reason": null,
     "short_description": "Hybrid model-based deep learning for pairs trading: frames Kalman-filter + Bollinger Bands (KF-BB) as the model-based baseline, then proposes KBPT, an extended partial-cointegration state-space model augmented with a KalmanNet neural network. Reported to beat both classic KF-BB and a DDQN deep-RL benchmark across FX/ETF pairs (IEEE TSP 2024)."
+  },
+  {
+    "title": "Non-Sparse Synthetic Portfolios",
+    "authors": "Quant Arb (The Quant Stack)",
+    "publication_year": 2023,
+    "download_page": "https://www.algos.org/p/non-sparse-synthetic-portfolios",
+    "source_file": "statistical-arbitrage.rst",
+    "included_in_index_at": "2026-12-24",
+    "filename": null,
+    "downloaded_at": null,
+    "download_failure_reason": "not_attempted",
+    "short_description": "A Python tutorial that finds the most mean-reverting weights for a fixed group of assets by solving a generalised eigenvalue problem. The electric utilities example reverts in the short term but drifts out of sample. No backtest is included; it is groundwork for the sparse methods in later articles."
   },
   {
     "title": "On Statistical Arbitrage Under a Conditional Factor Model of Equity Returns",
@@ -12034,6 +12790,30 @@
     "downloaded_at": null,
     "download_failure_reason": "publisher_paywall",
     "short_description": null
+  },
+  {
+    "title": "Pairs Trading Framework & Process",
+    "authors": "Quant Arb (The Quant Stack)",
+    "publication_year": 2023,
+    "download_page": "https://www.algos.org/p/pairs-trading-framework-and-process",
+    "source_file": "statistical-arbitrage.rst",
+    "included_in_index_at": "2026-12-24",
+    "filename": null,
+    "downloaded_at": null,
+    "download_failure_reason": "not_attempted",
+    "short_description": "A broad guide that frames pairs trading as a trade-off between predictable mean reversion, trading costs and stability. It explains why fast and slow strategies need different models, data and validation. The author calls it largely anecdotal, and it gives no performance figures."
+  },
+  {
+    "title": "Pairs Trading Papers - Review",
+    "authors": "Quant Arb (The Quant Stack)",
+    "publication_year": 2023,
+    "download_page": "https://www.algos.org/p/pairs-trading-papers-review",
+    "source_file": "statistical-arbitrage.rst",
+    "included_in_index_at": "2026-12-24",
+    "filename": null,
+    "downloaded_at": null,
+    "download_failure_reason": "not_attempted",
+    "short_description": "An annotated list of roughly 100 papers and books on pairs trading, grouped by method, from copulas and cointegration to high-frequency trading. The author adds brief opinions on which areas are crowded, too rigid or still promising. It is a literature guide without test results."
   },
   {
     "title": "Pairs Trading and Statistical Arbitrage Across Top Cryptocurrencies",
@@ -12108,6 +12888,18 @@
     "short_description": null
   },
   {
+    "title": "Semi-Definite Programming For SMRPs",
+    "authors": "Quant Arb (The Quant Stack)",
+    "publication_year": 2023,
+    "download_page": "https://www.algos.org/p/semi-definite-programming-for-mrps",
+    "source_file": "statistical-arbitrage.rst",
+    "included_in_index_at": "2026-12-24",
+    "filename": null,
+    "downloaded_at": null,
+    "download_failure_reason": "not_attempted",
+    "short_description": "Builds a sparse, sufficiently volatile mean-reverting basket of S&P 500 shares with semi-definite programming and sparse PCA, then trades it with Bollinger Bands. The out-of-sample chart for early 2018 is positive. It covers one portfolio, a few months and few trades, and does not report costs."
+  },
+  {
     "title": "Short Scamtrash / Long Distinguished Crypto",
     "authors": "Robot James",
     "publication_year": null,
@@ -12118,6 +12910,54 @@
     "downloaded_at": null,
     "download_failure_reason": "requires_browser",
     "short_description": null
+  },
+  {
+    "title": "Small Trader Alpha #2 - Advanced Approaches",
+    "authors": "Quant Arb (The Quant Stack)",
+    "publication_year": 2023,
+    "download_page": "https://www.algos.org/p/small-trader-alpha-2-advanced-arbitrage",
+    "source_file": "statistical-arbitrage.rst",
+    "included_in_index_at": "2026-12-24",
+    "filename": null,
+    "downloaded_at": null,
+    "download_failure_reason": "paywall",
+    "short_description": "Five refinements to small-token spot arbitrage, covering deeper order placement, queue competition, two-sided quoting, detection of large sliced orders and trading gaps while withdrawals are frozen. The reasoning is detailed, but no performance figures are given."
+  },
+  {
+    "title": "Small Trader Alpha #3 - Triangles",
+    "authors": "Quant Arb (The Quant Stack)",
+    "publication_year": 2023,
+    "download_page": "https://www.algos.org/p/small-trader-alpha-3-triangles",
+    "source_file": "statistical-arbitrage.rst",
+    "included_in_index_at": "2026-12-24",
+    "filename": null,
+    "downloaded_at": null,
+    "download_failure_reason": "paywall",
+    "short_description": "A guide to triangular arbitrage that favours resting limit orders in illiquid pairs over racing to take quotes. A simulation on one Binance token shows high monthly returns, but on a few thousand dollars of capital and in-sample."
+  },
+  {
+    "title": "Small Trader Alpha #6: Perpetual Arbitrage",
+    "authors": "Quant Arb (The Quant Stack)",
+    "publication_year": 2024,
+    "download_page": "https://www.algos.org/p/small-trader-alpha-6-perpetual-arbitrage",
+    "source_file": "statistical-arbitrage.rst",
+    "included_in_index_at": "2026-12-24",
+    "filename": null,
+    "downloaded_at": null,
+    "download_failure_reason": "paywall",
+    "short_description": "A code-heavy guide to trading price gaps between perpetual contracts on different exchanges, from data preparation to lead-lag modelling. The two-day example is illustrative only, and in our reading the published backtest code contains accounting errors."
+  },
+  {
+    "title": "Small Trader Alpha - Another Real Strategy",
+    "authors": "Quant Arb (The Quant Stack)",
+    "publication_year": 2023,
+    "download_page": "https://www.algos.org/p/small-trader-alpha-another-real-strategy",
+    "source_file": "statistical-arbitrage.rst",
+    "included_in_index_at": "2026-12-24",
+    "filename": null,
+    "downloaded_at": null,
+    "download_failure_reason": "paywall",
+    "short_description": "A detailed look at spot arbitrage in small tokens between a liquid and an illiquid exchange. It focuses on wide spreads, fixed transfer costs and the many risks of holding inventory. A 2023 snapshot of price gaps is shown, but no trading record."
   },
   {
     "title": "Statistical Arbitrage Pairs Trading Strategies: Review and Outlook",
@@ -12228,6 +13068,30 @@
     "short_description": null
   },
   {
+    "title": "Strategy Discussion: Lead Lag",
+    "authors": "Quant Arb (The Quant Stack)",
+    "publication_year": 2023,
+    "download_page": "https://www.algos.org/p/strategy-discussion-lead-lag",
+    "source_file": "statistical-arbitrage.rst",
+    "included_in_index_at": "2026-12-24",
+    "filename": null,
+    "downloaded_at": null,
+    "download_failure_reason": "paywall",
+    "short_description": "A survey of lead-lag trading, where one asset's move helps to predict another's. It covers simple regression, volume, event-driven and slower variants, baskets and causality tests. It is a discussion of research ideas, with no backtests."
+  },
+  {
+    "title": "Thinking about stationarity the right way",
+    "authors": "Quant Arb (The Quant Stack)",
+    "publication_year": 2023,
+    "download_page": "https://www.algos.org/p/thinking-about-stationarity-the-right",
+    "source_file": "statistical-arbitrage.rst",
+    "included_in_index_at": "2026-12-24",
+    "filename": null,
+    "downloaded_at": null,
+    "download_failure_reason": "paywall",
+    "short_description": "Argues that stationarity tests such as ADF make a poor main objective when building pairs portfolios. The author would optimise for mean reversion and volatility first, then use stationarity as a filter. The article is conceptual and offers diagrams and experience rather than test results."
+  },
+  {
     "title": "Trading and Arbitrage in Cryptocurrency Markets",
     "authors": null,
     "publication_year": null,
@@ -12238,6 +13102,30 @@
     "downloaded_at": "2026-03-13",
     "download_failure_reason": null,
     "short_description": null
+  },
+  {
+    "title": "Truncation Method for SMRPs",
+    "authors": "Quant Arb (The Quant Stack)",
+    "publication_year": 2023,
+    "download_page": "https://www.algos.org/p/truncation-method-for-smrps",
+    "source_file": "statistical-arbitrage.rst",
+    "included_in_index_at": "2026-12-24",
+    "filename": null,
+    "downloaded_at": null,
+    "download_failure_reason": "not_attempted",
+    "short_description": "Shows how to shrink a mean-reverting basket by keeping only the assets that carry most of the traded value, on the grounds that small weights are mostly noise. In one utilities example, the shortened basket looked steadier out of sample. The evidence is a visual comparison, with no backtest."
+  },
+  {
+    "title": "Ultimate Crypto Arbitrage Guide",
+    "authors": "Quant Arb (The Quant Stack)",
+    "publication_year": 2025,
+    "download_page": "https://www.algos.org/p/ultimate-crypto-arbitrage-guide",
+    "source_file": "statistical-arbitrage.rst",
+    "included_in_index_at": "2026-12-24",
+    "filename": null,
+    "downloaded_at": null,
+    "download_failure_reason": "paywall",
+    "short_description": "An overview of six crypto arbitrage families, from funding and spot to triangular and geographic trades. It covers where small traders may find an edge, when to hedge, and how execution, fees and failed legs decide the outcome. No backtest is provided."
   },
   {
     "title": "A Simple S&P 100 Breakout System from the RealTest Examples File",
@@ -12624,6 +13512,18 @@
     "short_description": null
   },
   {
+    "title": "Automating Charting - Slightly Less Degen",
+    "authors": "Quant Arb (The Quant Stack)",
+    "publication_year": 2023,
+    "download_page": "https://www.algos.org/p/automating-charting-slightly-less",
+    "source_file": "technical-indicators.rst",
+    "included_in_index_at": "2026-12-24",
+    "filename": null,
+    "downloaded_at": null,
+    "download_failure_reason": "paywall",
+    "short_description": "A paid coding article that turns support and resistance, a popular chart-reading idea, into measurable rules. One method uses recent traded volume by price and the other fits lines through turning points. Neither method is backtested in the article."
+  },
+  {
     "title": "Do Crypto Calendar Effects Actually Work?",
     "authors": "dima (@dima_quant)",
     "publication_year": 2026,
@@ -12852,6 +13752,18 @@
     "short_description": null
   },
   {
+    "title": "Election Cycle Seasonality Effects",
+    "authors": "Quant Arb (The Quant Stack)",
+    "publication_year": 2023,
+    "download_page": "https://www.algos.org/p/election-cycle-seasonality-effects",
+    "source_file": "time-series.rst",
+    "included_in_index_at": "2026-12-24",
+    "filename": null,
+    "downloaded_at": null,
+    "download_failure_reason": "not_attempted",
+    "short_description": "A free research walkthrough, with Python code, testing whether country stock markets earn extra returns in election months. Across 44 elections the average one-month ETF return was 3.07%, against a 0.61% weighted benchmark. No costs, statistical tests or equity curve are included."
+  },
+  {
     "title": "Forecasting with Hyper-Trees",
     "authors": "Alexander März, Kashif Rasul",
     "publication_year": 2024,
@@ -12898,6 +13810,42 @@
     "downloaded_at": null,
     "download_failure_reason": "ssrn_paywall",
     "short_description": null
+  },
+  {
+    "title": "Seasonal Alpha in Small Caps",
+    "authors": "Quant Arb (The Quant Stack)",
+    "publication_year": 2024,
+    "download_page": "https://www.algos.org/p/seasonal-alpha-in-small-caps",
+    "source_file": "time-series.rst",
+    "included_in_index_at": "2026-12-24",
+    "filename": null,
+    "downloaded_at": null,
+    "download_failure_reason": "paywall",
+    "short_description": "A paid article, with code, that applies a general regression-based seasonality model to daily returns of about 20 cryptocurrencies. Long-only portfolios gained roughly 16-22% from early 2020 to early 2023 in the charts, using optimistic trading costs. Adding short positions made results worse."
+  },
+  {
+    "title": "Seasonality - A Comprehensive Overview",
+    "authors": "Quant Arb (The Quant Stack)",
+    "publication_year": 2023,
+    "download_page": "https://www.algos.org/p/seasonality-a-comprehensive-overview",
+    "source_file": "time-series.rst",
+    "included_in_index_at": "2026-12-24",
+    "filename": null,
+    "downloaded_at": null,
+    "download_failure_reason": "paywall",
+    "short_description": "A paid survey of 15 calendar effects in equities and crypto, many of them tested by the author. Most fail or give weak Sharpe ratios after costs. Turn-of-month and election effects look better, and very short intraday patterns are mainly useful for timing execution."
+  },
+  {
+    "title": "Seasonality in Commodities Markets",
+    "authors": "Quant Arb (The Quant Stack)",
+    "publication_year": 2023,
+    "download_page": "https://www.algos.org/p/seasonality-in-commodities-markets",
+    "source_file": "time-series.rst",
+    "included_in_index_at": "2026-12-24",
+    "filename": null,
+    "downloaded_at": null,
+    "download_failure_reason": "not_attempted",
+    "short_description": "A free introduction to a joint paper with HangukQuant on finding seasonal patterns in commodity futures. It compares a classical calendar-month approach with a general regression method and shares Python code. The results are in the attached paper, not in the post."
   },
   {
     "title": "The Fokker-Planck Equation: The Deterministic Twin of a Stochastic Process",
@@ -13776,6 +14724,18 @@
     "short_description": "Models market-making desks as stochastic gradient descent on quote distances, giving Dean-Kawasaki order book dynamics and self-exciting order flow with power-law memory from distinct lookback horizons, which leads to rough volatility. On six months of Binance BTC, ETH and SOL spot and perp data (about 790 million orders), activity and realised variance are rough with Hurst parameter 0.07-0.09."
   },
   {
+    "title": "Alpha in reading the contract specs",
+    "authors": "Quant Arb (The Quant Stack)",
+    "publication_year": 2025,
+    "download_page": "https://www.algos.org/p/alpha-in-reading-the-contract-specs",
+    "source_file": "volatility.rst",
+    "included_in_index_at": "2026-12-24",
+    "filename": null,
+    "downloaded_at": null,
+    "download_failure_reason": "not_attempted",
+    "short_description": "A free, short example of how contract details can reveal mispriced options. Crypto options settle to an average price, which lowers their effective volatility close to expiry, yet the author finds that many quotes ignore this. The trade is small, illiquid and requires selling risky options."
+  },
+  {
     "title": "Assessing the Risk of Bitcoin Futures Market: New Evidence",
     "authors": null,
     "publication_year": null,
@@ -13786,6 +14746,18 @@
     "downloaded_at": null,
     "download_failure_reason": "not_attempted",
     "short_description": null
+  },
+  {
+    "title": "Calculating Implied Volatility... Fast",
+    "authors": "Quant Arb (The Quant Stack)",
+    "publication_year": 2024,
+    "download_page": "https://www.algos.org/p/calculating-implied-volatility-fast",
+    "source_file": "volatility.rst",
+    "included_in_index_at": "2026-12-24",
+    "filename": null,
+    "downloaded_at": null,
+    "download_failure_reason": "paywall",
+    "short_description": "A comparison of methods for calculating implied volatility quickly in Python and Rust, with benchmarks. A compiled Newton solver with a cheap starting guess performs best on average. The tests only cover at-the-money options with one year to expiry."
   },
   {
     "title": "Comparing Deep Learning Models for the Task of Volatility Prediction Using Multivariate Data",
@@ -13870,6 +14842,18 @@
     "downloaded_at": null,
     "download_failure_reason": "publisher_paywall",
     "short_description": "Applies hierarchical forecast reconciliation across a wavelet decomposition hierarchy so scale-level forecasts aggregate coherently to the total. Addresses the missing piece when forecasting each scale band separately and summing, where band forecasts can silently contradict the aggregate. Catalogued from the bibliographic record; author list and results unverified."
+  },
+  {
+    "title": "Equity Option Mispricing Effects",
+    "authors": "Quant Arb (The Quant Stack)",
+    "publication_year": 2023,
+    "download_page": "https://www.algos.org/p/equity-option-mispricing-effects",
+    "source_file": "volatility.rst",
+    "included_in_index_at": "2026-12-24",
+    "filename": null,
+    "downloaded_at": null,
+    "download_failure_reason": "paywall",
+    "short_description": "A short survey of reported pricing patterns in equity options, including earnings effects, lottery-like calls and option momentum. The author cites high Sharpe ratios for momentum but shows no tests of their own."
   },
   {
     "title": "Euan Sinclair's Interview",
@@ -14136,6 +15120,18 @@
     "short_description": null
   },
   {
+    "title": "Options / Volatility Quant Resources",
+    "authors": "Quant Arb (The Quant Stack)",
+    "publication_year": 2024,
+    "download_page": "https://www.algos.org/p/options-volatility-quant-resources",
+    "source_file": "volatility.rst",
+    "included_in_index_at": "2026-12-24",
+    "filename": null,
+    "downloaded_at": null,
+    "download_failure_reason": "not_attempted",
+    "short_description": "A free library of around 250 PDF files on options and volatility, sorted into 15 topics from delta hedging to rough volatility. It has no commentary or reading order, so it works best as a reference list."
+  },
+  {
     "title": "Realized Volatility Forecasting with Neural Networks",
     "authors": "Andrea Bucci",
     "publication_year": null,
@@ -14170,6 +15166,18 @@
     "downloaded_at": "2026-07-29",
     "download_failure_reason": null,
     "short_description": "A realized-variance estimator using smooth wavelets and MODWT inside the two-scale realized variance framework, using all ticks and remaining feasible under microstructure noise while simultaneously isolating jumps and splitting realized variation into arbitrary horizons. Validated in simulation across noise/jump/long-memory settings and applied to forex-futures volatility through the crisis; the most rigorous recipe for scale-decomposed realized variance, transplantable to perp vol."
+  },
+  {
+    "title": "Small Trader Alpha #5 - Market Making in Binary Markets",
+    "authors": "Quant Arb (The Quant Stack)",
+    "publication_year": 2024,
+    "download_page": "https://www.algos.org/p/small-trader-alpha-5-market-making",
+    "source_file": "volatility.rst",
+    "included_in_index_at": "2026-12-24",
+    "filename": null,
+    "downloaded_at": null,
+    "download_failure_reason": "paywall",
+    "short_description": "An explanation of how listed option prices can be used to value yes/no contracts on event markets such as Kalshi, giving a small market maker a reference price. It includes pricing code but no trading results."
   },
   {
     "title": "Stochastic Volatility Models",
@@ -14410,6 +15418,18 @@
     "downloaded_at": "2026-06-05",
     "download_failure_reason": null,
     "short_description": "This paper shows that managed portfolios which scale down risk exposure when recent volatility is high produce large alphas and substantially increase Sharpe ratios across market, value, momentum, profitability, return on equity, and investment factors as well as the currency carry trade. The finding that volatility timing improves performance even while taking less risk in recessions and crises challenges both conventional wisdom and structural models of time-varying expected returns."
+  },
+  {
+    "title": "Where will crypto go?",
+    "authors": "Quant Arb (The Quant Stack)",
+    "publication_year": 2024,
+    "download_page": "https://www.algos.org/p/where-will-crypto-go",
+    "source_file": "volatility.rst",
+    "included_in_index_at": "2026-12-24",
+    "filename": null,
+    "downloaded_at": null,
+    "download_failure_reason": "not_attempted",
+    "short_description": "A short, free look at how option prices can be turned into a probability distribution for future Bitcoin and Ether prices. It is a snapshot from April 2024 and a demonstration of the method, not a forecast to trade on."
   },
   {
     "title": "Why Your Volatility Forecast Matters More Than You Think",

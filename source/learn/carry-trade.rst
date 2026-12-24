@@ -480,3 +480,18 @@ The practical lesson is about the metric. The Sharpe ratio is meant to measure r
 By `Jeff Grift (@weaponizedFOMO) <https://x.com/weaponizedFOMO>`__, December 24, 2026.
 
 `Read the post <https://x.com/weaponizedFOMO/status/2136048380514341116>`__.
+
+Small Trader Alpha #4 - Funding Arbitrage
+-----------------------------------------
+
+This article explains funding arbitrage, which collects the periodic payments between long and short holders of a :term:`perpetual future <Perpetual future>` while hedging price exposure. It targets smaller traders who can use niche centralised and decentralised exchanges, and includes a short Python example.
+
+Our summary: the trade pairs a perpetual with spot, or with another perpetual that has a different :term:`funding rate <Funding rate>`. In rising markets, the usual form is long spot and short perpetual, which is cheap to hold. In falling markets the direction often flips, and the need to borrow and short spot reduces the profit. The author treats the trade as a forecasting problem: entry and exit costs are fairly well known, but how long the funding will last is not. Other topics are using temporary price spikes to enter or exit, limiting :term:`price impact <Price impact>`, and recognising when high funding is payment for a risky exchange or token. Funding differences across venues may already be reflected in prices, so the apparent income can be lost when the payment is made.
+
+The largest danger described is :term:`liquidation <Liquidation>` on one exchange while the offsetting profit is stuck on another. The author knows traders who lost heavily this way and recommends stress testing for sudden moves.
+
+The article mentions 100% returns on eight-figure sums in 2020-2021, but presents no backtest. The code only collects and annualises current rates from five exchanges, and is described as a notebook demonstration, not production software. Funding intervals and venue comments date from January 2024. Our reading: an annualised snapshot is not an expected return, as rates can change within hours.
+
+By Quant Arb, `The Quant Stack <https://www.algos.org/>`__, January 30, 2024. This is a paid post: the full text needs a subscription.
+
+`Read the blog post <https://www.algos.org/p/small-trader-alpha-4-funding-arbitrage>`__.
