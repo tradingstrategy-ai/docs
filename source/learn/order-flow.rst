@@ -407,3 +407,84 @@ By `Stat Arb (@quant_arb) <https://x.com/quant_arb>`__, December 24, 2026.
 `Read the first post, on the two interpretations <https://x.com/quant_arb/status/2136095481381945478>`__.
 
 `Read the second post, with the example charts <https://x.com/quant_arb/status/2136096242203512911>`__.
+
+Order Imbalance and Individual Stock Returns: Theory and Evidence
+-----------------------------------------------------------------
+
+Tarun Chordia and Avanidhar Subrahmanyam study how daily order imbalance, meaning buyer-initiated minus seller-initiated trades, relates to the returns of individual stocks. In their model, large traders split orders over several days and :term:`market makers <Market making>` with limited appetite for inventory absorb the flow. This makes imbalances persist from day to day and pushes prices in the same direction for a while.
+
+Our summary: the sign of the effect depends on what else is in the regression. On its own, yesterday's imbalance predicts today's return positively, because buying tends to be followed by more buying. Once today's imbalance is included, the sign on yesterday's turns negative, as part of the earlier price pressure reverses. The one-day prediction is statistically significant only for the three smaller of four size groups. Imbalances six to ten days old have a weak negative effect, so the pressure unwinds slowly. For anyone building a net volume signal, this is the classic reference on whether to follow or fade the flow. It is the stock market counterpart to the crypto example in `Net Volume in Crypto Alphas: Spot, Futures or Both Combined`_.
+
+Data and code: more than 1,100 New York Stock Exchange stocks over 1988–1998, from the ISSM and TAQ trade databases, with trades signed by the Lee and Ready algorithm. No code is released.
+
+Key metrics: a strategy that buys at the opening ask after a positive imbalance day and sells at the closing bid, or the reverse, earned 0.09% a day on average over 1993–1998. This includes the :term:`bid-ask spread` but not commissions. The average was 0.23% for the smallest quarter of firms and 0.03% for the largest, and 0.55% for small firms after extreme imbalances. The authors say commissions could wipe out the profit for individual investors. No Sharpe ratio or drawdown is reported.
+
+The saved PDF is the October 2002 working paper, so figures may differ from the version published in the Journal of Financial Economics 72(3), 2004.
+
+By Tarun Chordia and Avanidhar Subrahmanyam.
+
+`Read the paper <https://doi.org/10.1016/S0304-405X(03)00175-2>`__
+
+Order Imbalance, Liquidity, and Market Returns
+----------------------------------------------
+
+Tarun Chordia, Richard Roll and Avanidhar Subrahmanyam measure daily order imbalance for the whole New York Stock Exchange and relate it to liquidity and market returns. It is the market-wide companion to `Order Imbalance and Individual Stock Returns: Theory and Evidence`_.
+
+Our summary: imbalance explains a large part of what the market does on the same day, but very little of what it does the next day. Investors as a group are contrarian: they buy after declines and sell after rises. Large imbalances in either direction go with lower liquidity. Without knowing the current day's imbalance, the previous day's has no significant power to predict S&P 500 returns. The exception is after days with both heavy selling and large losses, which tend to be followed by a rebound. Heavy buying days show no such pattern. The lesson for signal research is that a strong same-day fit between flow and returns is not evidence of a tradable forecast.
+
+Data and code: S&P 500 stocks on the NYSE over 1988–1998, 2,778 trading days, with trades signed as buys or sells. No code is released.
+
+Key metrics: imbalance and its lag explain about 28% of daily S&P 500 return variation, and 33% with lagged returns added. When only past information is used, the figure falls to about 0.9%. For the 235 days with heavy selling and large losses, a next-day regression explains about 10%. No trading strategy is tested.
+
+By Tarun Chordia, Richard Roll and Avanidhar Subrahmanyam. Published in the Journal of Financial Economics 65 (2002).
+
+`Read the paper <https://doi.org/10.1016/S0304-405X(02)00136-8>`__
+
+Order Imbalance and the Pricing of Index Futures
+------------------------------------------------
+
+Joseph K.W. Fung asks whether order imbalance in the stocks of an index explains the gap between index futures and the index itself. The setting is Hong Kong around the Asian financial crisis, when both imbalances and the :term:`futures basis <Spot-forward basis>` moved widely. The test allows for realistic trading costs and actual dividends.
+
+Our summary: the gap between futures and their fair value moves with the imbalance in the underlying stocks. Heavy stock selling goes with futures trading below fair value, and heavy buying with futures above it. Selling has the stronger effect, and the gaps it creates last longer, because closing them means short selling stocks, which is costly and difficult. Fung concludes that index arbitrageurs supply liquidity to the futures market when the stock market is out of balance. For crypto, the useful parallel is that spot flow and the futures basis are linked through arbitrage, so flow in one market should not be read without the other.
+
+Data and code: transaction records with bid and ask quotes for Hang Seng index futures and the index stocks, May 1996 to April 1998. No code is released.
+
+Key metrics: regression evidence only, from daily and one-minute data. No trading returns are reported.
+
+The saved PDF is Hong Kong Institute for Monetary Research Working Paper 13/2006. The published version is in the Journal of Futures Markets 27(7), 2007.
+
+By Joseph K.W. Fung.
+
+`Read the paper <https://doi.org/10.1002/fut.20264>`__
+
+Order Imbalance and the Dynamics of Index and Futures Prices
+------------------------------------------------------------
+
+Joseph K.W. Fung and Philip Yu extend `Order Imbalance and the Pricing of Index Futures`_ from the size of the futures-index gap to how that gap closes. They model the two prices as pulling back towards each other and test whether stock order imbalance changes the speed.
+
+Our summary: imbalance slows the correction when it pushes the index the opposite way from arbitrage. This helps explain why an apparent arbitrage can stay open for some time: the flow that created it is still running. Stock imbalance leads index returns by about three minutes, shrinking to one minute in the crisis period. Imbalance and futures returns lead each other in both directions, with the futures lead getting stronger in the crisis. For a basis trader, the practical point is to look at current flow before assuming that a wide gap will close quickly.
+
+Data and code: one-minute data for Hang Seng index futures and the 33 index stocks, May 1996 to December 1998, excluding August 1998 because of unusual conditions. The method is a smooth transition error-correction model. No code is released.
+
+Key metrics: adding order imbalance significantly improves the model's explanatory power. No trading returns are reported.
+
+The saved PDF is Hong Kong Institute for Monetary Research Working Paper 7/2007. The published version is in the Journal of Futures Markets 27(12), 2007.
+
+By Joseph K.W. Fung and Philip Yu.
+
+`Read the paper <https://doi.org/10.1002/fut.20288>`__
+
+The Quarter-Hour Effect: Periodic Algorithmic Trading and Return Predictability in Cryptocurrency Futures
+---------------------------------------------------------------------------------------------------------
+
+Chan Kim and Peter Reinhard Hansen study the bursts of volume and volatility that occur in crypto at every minute, five minutes and quarter hour. They link the bursts to trading algorithms that run on standard time bars, and test whether trading at these moments predicts returns.
+
+Our summary: the first ten seconds of each quarter hour carry information that other moments do not. Net :term:`taker <Taker order>` volume in that window, scaled by total volume, predicts returns over the next four to twelve hours. The relation is negative over the first half hour, then turns positive and typically peaks at eight to twelve hours. Order imbalance at ordinary times, or at one-minute openings, has little predictive power. The result holds when funding settlement times are excluded. Separately, the return over those first ten seconds is itself partly predictable from earlier quarter-hour openings and technical indicators. For signal design, this suggests that when flow is measured can matter as much as how much there is, and that the sign can change with the holding period.
+
+Data and code: public Binance aggregate trades for six USDT :term:`perpetual futures <Perpetual future>` (BTC, ETH, XRP, SOL, DOGE and ADA), January 2021 to October 2024. The data can be downloaded from Binance. The authors say replication code will be made available.
+
+Key metrics: the opening-return forecast has an average out-of-sample R² of 3.4%, and gets the direction right 57% of the time. It is worth about 0.5 :term:`bps <Basis point>` per quarter hour, roughly a twentieth of a round trip at Binance's standard 5 bps taker fee, so the authors present it as an aid to execution and quoting, not a standalone strategy. The four-to-twelve-hour imbalance result comes from full-sample regressions, not an out-of-sample test, and covers futures only, without spot volume.
+
+By Chan Kim and Peter Reinhard Hansen.
+
+`Read the paper <https://arxiv.org/abs/2607.09426>`__

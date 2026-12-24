@@ -787,3 +787,52 @@ Our check: we queried the wallet on Hyperliquid's public API on 15 December 2026
 By VietnamPenguin (`@VietnamPenguin <https://x.com/VietnamPenguin>`__).
 
 `Read the post <https://x.com/VietnamPenguin/status/2132878978113581467>`__.
+
+Microstructure and Market Dynamics in Crypto Markets
+----------------------------------------------------
+
+David Easley, Maureen O'Hara, Songshan Yang and Zhibai Zhang test whether standard market microstructure measures predict short-term price behaviour in five major cryptocurrencies. The measures cover liquidity and price discovery, and include the Roll measure, which is based on serial correlation in price changes, and VPIN, a measure of order flow toxicity.
+
+Our summary: the authors train a random forest, a machine learning method, on these measures. The targets are features of the market that matter for :term:`market making`, hedging and execution, such as volatility and serial correlation, not simply the direction of price. The Roll measure and VPIN do most of the work. Bitcoin's and Ether's readings also help predict the other coins, which points to common drivers across the market. Both measures are high compared with stocks and traditional futures. The results barely change during the 2022–2023 "crypto winter". The practical use is in setting spreads, timing hedges and forecasting volatility, with BTC and ETH as inputs for smaller coins.
+
+Data and code: Binance prices and volumes for five leading cryptocurrencies, January 2021 to July 2023. No code release is mentioned in the parts we read.
+
+Key metrics: average prediction scores (AUC, where 0.50 is a coin toss) are above 0.55, and between 0.54 and 0.61 for individual targets. Skewness is the exception, at 0.50. No trading returns or costs are reported.
+
+The saved PDF is the April 2024 working paper.
+
+By David Easley, Maureen O'Hara, Songshan Yang and Zhibai Zhang.
+
+`Read the paper <https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4814346>`__
+
+Fragmentation, Price Formation, and Cross-Impact in Bitcoin Markets
+-------------------------------------------------------------------
+
+Jakob Albers, Mihai Cucuringu, Sam Howison and Alexander Y. Shestopaloff study how price moves travel between the most liquid Bitcoin markets in less than a second. They build :term:`order book` and trade flow features for each market, map which markets lead and which follow, and test whether the lag can be traded.
+
+Our summary: Binance and Huobi perpetuals and quarterly futures lead, while the Bybit and FTX perpetuals lag. Fees explain much of this. Markets with a high taker fee and a large maker rebate tend to lag, because a trader needs a bigger expected move before crossing the spread there. A lagging market is therefore easy to predict but costly to trade with market orders, so a better forecast does not automatically mean more profit. Taker strategies made money only where a market lagged more than its fees would imply. The authors then built a maker version and ran it live on Bybit with real money. The lesson is to judge a lead-lag signal after the fees of the venue where it would be traded.
+
+Data and code: order book and trade data from the largest Bitcoin markets. Models were trained on 22–27 February 2021 and tested on the following two days. No code release is mentioned in the parts we read.
+
+Key metrics: linear models explain between 10% and 37% of the variation in returns 500 milliseconds ahead. The live maker strategy filled about $1.54 million over roughly five days in July 2021. It beat a naive benchmark by about 1 :term:`bp <Basis point>` and was profitable. The test periods are short, the benchmark ran on different days, and FTX no longer exists.
+
+By Jakob Albers, Mihai Cucuringu, Sam Howison and Alexander Y. Shestopaloff.
+
+`Read the paper <https://arxiv.org/abs/2108.09750>`__
+
+Price Discovery in Bitcoin: The Impact of Unregulated Markets
+-------------------------------------------------------------
+
+Carol Alexander and Daniel F. Heck ask which Bitcoin markets move first when new information arrives. They compare 21 instruments minute by minute: spot markets, :term:`perpetual futures <Perpetual future>`, and both regulated and unregulated dated futures.
+
+Our summary: unregulated derivatives lead. Perpetuals and futures on Huobi, OKEx and BitMEX set the price, while CME futures and US spot exchanges follow. The authors point to much larger trading volume, informed crypto-native traders who have no access to CME, and possibly manipulation. Leadership also shifts with conditions: in volatile periods the share of Huobi futures falls and that of the BitMEX perpetual rises. For signal research, this suggests that flow in the leading derivatives market carries information that spot flow alone would miss, and that the leader has to be checked again over time.
+
+Data and code: minute-level data on Bitcoin spot and derivatives. No code release is mentioned in the parts we read.
+
+Key metrics: four contracts on Huobi, BitMEX and OKEx account for more than 60% of price discovery, against about 5% for CME futures. No trading strategy is tested. The study predates US spot Bitcoin ETFs and the later changes in which exchanges dominate, so the ranking should not be assumed to hold today.
+
+The saved PDF is the accepted manuscript dated July 2020. Published in the Journal of Financial Stability 50, 2020.
+
+By Carol Alexander and Daniel F. Heck.
+
+`Read the paper <https://doi.org/10.1016/j.jfs.2020.100776>`__

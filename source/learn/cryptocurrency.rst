@@ -447,3 +447,22 @@ Mentioned by `Aperiodic <https://blog.aperiodic.io/>`__ (Daniel Szemerey and Mar
 By Christoph Schlegel and Akaki Mamageishvili.
 
 `Read the paper <https://arxiv.org/abs/2611.26623>`__
+
+Anatomy of a Run: The Terra Luna Crash
+--------------------------------------
+
+Jiageng Liu, Igor Makarov and Antoinette Schoar reconstruct the collapse of the Terra ecosystem in May 2022, which wiped out about $50 billion in value in three days. They combine Terra blockchain records with exchange trading data to show who left, when and how.
+
+Our summary: the authors find a classic run, not a targeted attack by one party. Terra's :term:`stablecoin`, UST, was backed only by the right to swap it for $1 worth of the LUNA token. Demand for UST came largely from Anchor, a lending protocol that paid a subsidised 19.5% on deposits. On 7 May two large addresses withdrew 375 million UST from Anchor, and others followed. As UST fell below $1, holders swapped it for new LUNA and sold that, which pushed LUNA down and diluted it further. Because everyone could watch the withdrawals on-chain, the run sped up. Larger and more sophisticated investors left first and lost far less, while some smaller ones bought the dip.
+
+For backtesting, this is background on one of the most extreme events in crypto data. LUNA's price and volume in those days came from a collapsing swap mechanism, so a strategy result that depends on trading it says little about normal conditions. The dates match the outlier in the charts of :doc:`Net Volume in Crypto Alphas <order-flow>`, although that post does not name the cause.
+
+Data and code: Terra blockchain data and exchange trading data from Kaiko, with help from Nansen and Flipside data. No code release is mentioned in the parts we read.
+
+Key metrics: $4.65 billion of UST was swapped for LUNA between 7 and 13 May. UST fell to $0.75 on 9 May and below $0.20 by the end of 13 May. LUNA had peaked at $119.18 on 5 April. Subsidies on Anchor had reached $6 million a day by April 2022. No trading strategy is tested.
+
+The saved PDF is an NBER conference version, so details may differ from later versions.
+
+By Jiageng Liu, Igor Makarov and Antoinette Schoar.
+
+`Read the paper <https://www.nber.org/papers/w31160>`__

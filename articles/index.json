@@ -3048,6 +3048,18 @@
     "short_description": null
   },
   {
+    "title": "Anatomy of a Run: The Terra Luna Crash",
+    "authors": "Jiageng Liu, Igor Makarov, Antoinette Schoar",
+    "publication_year": 2023,
+    "download_page": "https://www.nber.org/papers/w31160",
+    "source_file": "cryptocurrency.rst",
+    "included_in_index_at": "2026-12-24",
+    "filename": "anatomy-of-a-run-the-terra-luna-crash.pdf",
+    "downloaded_at": "2026-12-24",
+    "download_failure_reason": null,
+    "short_description": "Reconstructs the May 2022 collapse of Terra and LUNA from blockchain and exchange data. The run was driven by doubts about sustainability, not a single manipulator, and larger, more sophisticated investors left first with much smaller losses."
+  },
+  {
     "title": "Bitcoin Balanced Price Explained: Zero-Parameter Formula, 5810-Day Audit & CVDD Corridor",
     "authors": "Gavin Wang, Origin Research",
     "publication_year": 2026,
@@ -5712,6 +5724,18 @@
     "short_description": "Pretrains a 300M-parameter Llama-style generative model on TradeFM-style tokenized Level-3 order flow from Bitstamp and Bitfinex, then LoRA fine-tunes it to forecast the BTC/USD microprice return and realised volatility from 200 ms to 30 s. At sub-second horizons it beats order-book imbalance (direction correlation 0.44 vs 0.23 at 200 ms), gradient boosting on order-flow features (+0.04 to +0.14 across five holdouts) and GARCH on volatility, and it transfers zero-shot to ETH and SOL. The edge disappears beyond a few seconds, and the predicted moves are below the roughly 2 bp trading cost, so its uses are in execution rather than directional alpha."
   },
   {
+    "title": "Fragmentation, Price Formation, and Cross-Impact in Bitcoin Markets",
+    "authors": "Jakob Albers, Mihai Cucuringu, Sam Howison, Alexander Y. Shestopaloff",
+    "publication_year": 2021,
+    "download_page": "https://arxiv.org/abs/2108.09750",
+    "source_file": "market-microstructure.rst",
+    "included_in_index_at": "2026-12-24",
+    "filename": "fragmentation-price-formation-and-cross-impact-in-bitcoin-markets.pdf",
+    "downloaded_at": "2026-12-24",
+    "download_failure_reason": null,
+    "short_description": "Maps which Bitcoin markets lead and lag at sub-second scale using order book and trade features. Linear models explain 10-37% of returns 500 ms ahead, but fees determine whether this can be traded; a maker version was tested live on Bybit."
+  },
+  {
     "title": "Funding Rate Effectiveness and Price Discovery in Binance Gold Perpetuals (XAU and PAXG)",
     "authors": "0xJude (@Jude_Ma_rs)",
     "publication_year": 2026,
@@ -5868,6 +5892,18 @@
     "short_description": null
   },
   {
+    "title": "Microstructure and Market Dynamics in Crypto Markets",
+    "authors": "David Easley, Maureen O'Hara, Songshan Yang, Zhibai Zhang",
+    "publication_year": 2024,
+    "download_page": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4814346",
+    "source_file": "market-microstructure.rst",
+    "included_in_index_at": "2026-12-24",
+    "filename": "microstructure-and-market-dynamics-in-crypto-markets.pdf",
+    "downloaded_at": "2026-12-24",
+    "download_failure_reason": null,
+    "short_description": "Uses random forests to test whether microstructure measures predict short-term price dynamics in five major cryptocurrencies on Binance. The Roll measure and VPIN matter most, BTC and ETH readings help predict other coins, and results are stable through the crypto winter."
+  },
+  {
     "title": "Models for the Impact of All Order Book Events",
     "authors": "Zoltán Eisler, Jean-Philippe Bouchaud, Julien Kockelkoren",
     "publication_year": 2011,
@@ -5926,6 +5962,18 @@
     "downloaded_at": "2026-07-28",
     "download_failure_reason": null,
     "short_description": "Tests Level-1 order-flow imbalance as an intraday alpha signal across twelve U.S. equity, ETF, and futures instruments using walk-forward Ridge regressions and a two-state HMM regime model. The signal has small but statistically positive out-of-sample information coefficients, yet at ten-second execution its gross edge is overwhelmed by bid-ask crossing costs. A holding-period analysis identifies 30 minutes as the minimum viable horizon under the stated cost model, while passive execution and richer order-book depth remain proposed extensions."
+  },
+  {
+    "title": "Price Discovery in Bitcoin: The Impact of Unregulated Markets",
+    "authors": "Carol Alexander, Daniel F. Heck",
+    "publication_year": 2020,
+    "download_page": "https://doi.org/10.1016/j.jfs.2020.100776",
+    "source_file": "market-microstructure.rst",
+    "included_in_index_at": "2026-12-24",
+    "filename": "price-discovery-in-bitcoin-the-impact-of-unregulated-markets.pdf",
+    "downloaded_at": "2026-12-24",
+    "download_failure_reason": null,
+    "short_description": "Compares price discovery across 21 Bitcoin spot and derivatives instruments using minute-level data. Unregulated perpetuals and futures on Huobi, OKEx and BitMEX account for more than 60% of price discovery, against about 5% for CME futures."
   },
   {
     "title": "Proportional Portfolio Adjustment and the Price Impact of Flows",
@@ -7800,6 +7848,54 @@
     "short_description": null
   },
   {
+    "title": "Order Imbalance and Individual Stock Returns: Theory and Evidence",
+    "authors": "Tarun Chordia, Avanidhar Subrahmanyam",
+    "publication_year": 2004,
+    "download_page": "https://doi.org/10.1016/S0304-405X(03)00175-2",
+    "source_file": "order-flow.rst",
+    "included_in_index_at": "2026-12-24",
+    "filename": "order-imbalance-and-individual-stock-returns-theory-and-evidence.pdf",
+    "downloaded_at": "2026-12-24",
+    "download_failure_reason": null,
+    "short_description": "Models how market makers absorb persistent order imbalances and tests it on NYSE stocks over 1988-1998. Lagged imbalance predicts next-day returns positively on its own, but the sign turns negative once current imbalance is included; a simple strategy earned 0.09% a day before commissions."
+  },
+  {
+    "title": "Order Imbalance and the Dynamics of Index and Futures Prices",
+    "authors": "Joseph K.W. Fung, Philip Yu",
+    "publication_year": 2007,
+    "download_page": "https://doi.org/10.1002/fut.20288",
+    "source_file": "order-flow.rst",
+    "included_in_index_at": "2026-12-24",
+    "filename": "order-imbalance-and-the-dynamics-of-index-and-futures-prices.pdf",
+    "downloaded_at": "2026-12-24",
+    "download_failure_reason": null,
+    "short_description": "Models how Hang Seng index and futures prices converge and how stock order imbalance affects it. Imbalance slows the correction when it works against arbitrage, which helps explain why apparent arbitrage opportunities persist."
+  },
+  {
+    "title": "Order Imbalance and the Pricing of Index Futures",
+    "authors": "Joseph K.W. Fung",
+    "publication_year": 2007,
+    "download_page": "https://doi.org/10.1002/fut.20264",
+    "source_file": "order-flow.rst",
+    "included_in_index_at": "2026-12-24",
+    "filename": "order-imbalance-and-the-pricing-of-index-futures.pdf",
+    "downloaded_at": "2026-12-24",
+    "download_failure_reason": null,
+    "short_description": "Tests whether stock order imbalance explains the gap between Hang Seng index futures and the index around the Asian financial crisis. The gap moves with the imbalance, and selling pressure has the stronger effect because short stock arbitrage is costly."
+  },
+  {
+    "title": "Order Imbalance, Liquidity, and Market Returns",
+    "authors": "Tarun Chordia, Richard Roll, Avanidhar Subrahmanyam",
+    "publication_year": 2002,
+    "download_page": "https://doi.org/10.1016/S0304-405X(02)00136-8",
+    "source_file": "order-flow.rst",
+    "included_in_index_at": "2026-12-24",
+    "filename": "order-imbalance-liquidity-and-market-returns.pdf",
+    "downloaded_at": "2026-12-24",
+    "download_failure_reason": null,
+    "short_description": "Measures market-wide daily order imbalance on the NYSE over 1988-1998. Imbalance strongly explains same-day S&P 500 returns but has little power to predict the next day, except for rebounds after days of heavy selling and large losses."
+  },
+  {
     "title": "Queue Imbalance as a One-Tick-Ahead Price Predictor in a Limit Order Book",
     "authors": null,
     "publication_year": null,
@@ -7834,6 +7930,18 @@
     "downloaded_at": "2026-04-10",
     "download_failure_reason": null,
     "short_description": null
+  },
+  {
+    "title": "The Quarter-Hour Effect: Periodic Algorithmic Trading and Return Predictability in Cryptocurrency Futures",
+    "authors": "Chan Kim, Peter Reinhard Hansen",
+    "publication_year": 2026,
+    "download_page": "https://arxiv.org/abs/2607.09426",
+    "source_file": "order-flow.rst",
+    "included_in_index_at": "2026-12-24",
+    "filename": "the-quarter-hour-effect-periodic-algorithmic-trading-and-return-predictability-in-cryptocurrency-futures.pdf",
+    "downloaded_at": "2026-12-24",
+    "download_failure_reason": null,
+    "short_description": "Studies trading bursts at quarter-hour marks in six Binance perpetuals over 2021-2024. Order imbalance in the first ten seconds of a quarter hour predicts returns four to twelve hours ahead, while the predictable opening return is far smaller than trading fees."
   },
   {
     "title": "(I Can't Get No) Diversification: Why Twenty Stocks Are Not Enough",
