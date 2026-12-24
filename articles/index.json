@@ -7704,6 +7704,18 @@
     "short_description": null
   },
   {
+    "title": "Net Volume in Crypto Alphas: Spot, Futures or Both Combined",
+    "authors": "Stat Arb (@quant_arb)",
+    "publication_year": 2026,
+    "download_page": "https://x.com/quant_arb/status/2136096242203512911",
+    "source_file": "order-flow.rst",
+    "included_in_index_at": "2026-12-24",
+    "filename": "net-volume-in-crypto-alphas-spot-futures-or-both-combined.pdf",
+    "downloaded_at": "2026-12-24",
+    "download_failure_reason": null,
+    "short_description": "Two linked X posts explaining that futures or spot net volume alone picks up basis trades, while spot plus futures cancels them and measures directional demand. A cross-sectional crypto example for 2022-2024 shows gross Sharpe ratios of -0.08 (spot), 0.79 (futures) and 1.99 (combined), with most of the gap coming from one event in May 2022."
+  },
+  {
     "title": "Nowcasting Bitcoin's Crash Risk with Order Imbalance",
     "authors": "Dimitrios Koutmos and Wang Chun Wei",
     "publication_year": null,

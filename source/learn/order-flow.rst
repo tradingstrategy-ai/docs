@@ -341,3 +341,69 @@ The post is a discretionary market view. Its figures come from the Alphractal an
 By 0xFadistan.eth (`@0xFadistan <https://x.com/0xFadistan>`__), published December 21, 2026.
 
 `Read the post <https://x.com/0xFadistan/status/2134987498631618671>`__.
+
+Net Volume in Crypto Alphas: Spot, Futures or Both Combined
+-----------------------------------------------------------
+
+Two linked X posts by Stat Arb (@quant_arb) on a common mistake in crypto :term:`alpha signals <Alpha signal>` built from net volume, usually defined as aggressive buying minus aggressive selling. The title above is ours.
+
+The first post says that net volume has two very different meanings, depending on whether spot and futures are added together or one is used alone. In small coins, futures net volume alone shows huge spikes when :term:`basis trades <Cash and carry>` are opened or closed, and these vanish in spot plus futures. Modelling futures effects on their own is fine, the author says, but leaving out spot changes what the alpha measures. The second post quotes the first and adds an example: the same net volume alpha built from spot, futures and both combined. Each market alone has a huge spike from extreme values, and the combined version has very little.
+
+**Why the two versions differ.** A basis trader buys spot and sells the same amount of :term:`perpetual futures <Perpetual future>` to collect the premium or the :term:`funding rate`. Futures data alone shows heavy selling, and spot data alone shows heavy buying. Neither is a view on the coin's price, and in the sum they cancel. Spot plus futures therefore approximates net directional demand for the coin. Futures alone mixes that demand with hedging and basis flow. Small coins suffer most, because one basis trade can be large next to their normal volume.
+
+**What the charts show.** All three backtests cover 2022–2024 on the same coins and hours ("Top 200 matched") and are before costs. Profit is additive, not compounded.
+
+.. list-table::
+   :header-rows: 1
+
+   * - Net volume from
+     - Sharpe 2022–2024
+     - Profit 2022–2024
+     - Sharpe 2022
+     - Sharpe 2023
+     - Sharpe 2024
+   * - Spot only
+     - -0.08
+     - -11.36%
+     - -0.28
+     - 0.31
+     - 1.17
+   * - Futures only
+     - 0.79
+     - +143.49%
+     - 0.71
+     - 5.58
+     - 1.38
+   * - Spot + futures
+     - 1.99
+     - +73.28%
+     - 0.61
+     - 5.26
+     - 1.35
+
+Most of the gap comes from one event around 11–12 May 2022, which matches the collapse of Terra's LUNA, although the author does not name it. Reading from the charts, the futures version jumped from about +7% to +116% and settled near +72%. The spot version fell from about +8% to -76% and settled near -27%. The combined version spiked from about +8% to +19% and came straight back. The futures version has the larger profit, but close to half of it is this single event, which is luck rather than a repeatable edge.
+
+Our reading adds a caution. Outside that event, combining made little difference: in 2023 and 2024 the futures-only :term:`Sharpe` was slightly higher than the combined one. These charts show that combining removes a dangerous outlier. They do not show that it predicts better in normal conditions.
+
+**What kind of strategy this is.** It is :term:`cross-sectional <Cross-sectional analysis>` :term:`statistical arbitrage` at medium frequency, driven by order flow. Coins are compared with each other each hour and held long or short by relative signal strength, rather than traded one at a time on a market forecast. The posts do not say whether the signal follows the flow or bets against it. The methods visible in the charts are:
+
+- **Specific return targets.** "Spec 0–1h" is the coin's own return over the next hour, normally what remains after market and other common factors are removed (:term:`residualisation`). The signal is then not rewarded for simply being long Bitcoin's direction.
+- **Normalisation, then decay.** The raw flow is scaled first. Its effect then fades with an 8-hour decay and is dropped after 24 hours. This spreads trading over time and lowers turnover.
+- **Matched samples.** The three versions use identical coin-hours, so the difference comes from the data definition and not from different coins.
+- **A labelled selection sample.** The charts say "not untouched OOS": this period was used to choose the signal, so the results are not a clean :term:`out-of-sample <Out-of-sample testing>` test.
+
+**What it means for strategy development.** These points are ours:
+
+- Decide what a feature should measure before testing it. Use spot plus futures for directional demand. Futures flow alone, or futures minus spot, suits models of the basis, funding, crowding or liquidations.
+- Add spot and futures in the same unit, such as dollars, before normalising. If each is scaled separately first, equal and opposite trades no longer cancel.
+- Cancellation is only as good as the data. The two legs may trade on different exchanges, against different quote currencies or at different times.
+- Plot the profit curve and check how much comes from the best and worst few days. The futures version's +143% looks better in a summary table than it is. Capping extreme signal values and position sizes is a second line of defence.
+- Check costs early. The combined version earned about 0.28 :term:`bps <Basis point>` per hour on average, and about 0.14 in 2024. The posts give neither turnover nor the size of the book, so whether it survives :term:`transaction costs <Transaction cost>` is unknown. The fall in Sharpe from 5.26 in 2023 to 1.35 in 2024 may also mean the edge is fading.
+
+The posts do not define "MONV", the signal's label in the charts, or give its formula, data source or code, so the results cannot be reproduced from them.
+
+By `Stat Arb (@quant_arb) <https://x.com/quant_arb>`__, December 24, 2026.
+
+`Read the first post, on the two interpretations <https://x.com/quant_arb/status/2136095481381945478>`__.
+
+`Read the second post, with the example charts <https://x.com/quant_arb/status/2136096242203512911>`__.
