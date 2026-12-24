@@ -984,3 +984,31 @@ The author reports that tree-based models usually win at five minutes and below,
 By Quant Arb, `The Quant Stack <https://www.algos.org/>`__, June 2, 2026. This is a paid post: the full text needs a subscription.
 
 `Read the blog post <https://www.algos.org/p/hft-alpha-research-101>`__.
+
+The Overnight Drift
+-------------------
+
+Nina Boyarchenko (New York Fed), Lars C. Larsen and Paul Whelan (both Copenhagen Business School) study when, during the 24-hour trading day, S&P 500 futures earn their returns. The largest positive returns come between 2:00 and 3:00 a.m. New York time, as European markets open. That single hour averaged 3.7% a year between 1998 and 2020, against 5.9% for holding the contract around the clock. The authors call this the overnight drift. It was positive in 20 of the 23 years.
+
+Our summary: the paper explains the pattern through the inventory risk carried by :term:`market makers <Market making>`. When investors sell heavily into the US close, market makers end the day holding contracts they do not want. Overnight trading is thin, so they often cannot pass this inventory on until European traders arrive, and they earn a price recovery for carrying the risk. The effect is lopsided: selling at the close is followed by a strong overnight rebound, while buying at the close is followed by a much weaker reversal. This is why the average drift is positive. The rebound is also larger when the VIX is high. As a test, the authors use the fact that Japan does not change its clocks for summer time, and find that the return pattern around the Tokyo open moves by an hour in New York time, as the explanation predicts. Scheduled macroeconomic news and earnings releases do not explain the drift.
+
+For strategy development, the main lesson is that a statistically strong pattern can still be untradeable. The drift is worth about 1.5 :term:`basis points <Basis point>` a day, which is less than the cost of crossing the :term:`bid-ask spread <Bid-Ask Spread>` twice. Conditioning on :term:`order flow imbalance` at the previous close helps because it skips about half of the days and keeps the better ones. The authors also suggest that investors who must trade anyway can use the pattern to time their orders.
+
+Data and code: the paper uses tick-by-tick trades and quotes for the CME e-mini S&P 500 contract (ES) from Refinitiv, supplemented with CME data, from January 1998 to December 2020. These are commercial datasets, and the paper does not link to any code. The simple hourly pattern can be checked with intraday ES bars, but the order flow signal needs trades matched to quotes.
+
+Key metrics, annualised, for January 2004 to December 2020. Costs here mean the quoted bid-ask spread only, without commissions or market impact:
+
+- Buy and hold: 8.95% return, :term:`Sharpe` ratio 0.42
+- 2:00 to 3:00 every day: 3.75% and Sharpe 1.10 before costs, -0.59% and Sharpe -0.54 after costs
+- 1:30 to 3:30 every day: 6.21% and Sharpe 1.30 before costs, 1.91% and Sharpe 0.26 after costs
+- 1:30 to 3:30 only after net selling at the previous close: 6.07% and Sharpe 1.78 before costs, 4.04% and Sharpe 1.10 after costs
+
+The last strategy turned $1 into about $1.9 after costs, less than buy and hold, but without large losses in downturns. The paper gives no maximum drawdown or win rate. Our reading: the profitable version was tested on the same data that revealed the pattern, so these figures should not be read as a forecast.
+
+The pattern has since faded. In a July 2026 follow-up, `The Disappearing Overnight Drift <https://libertystreeteconomics.newyorkfed.org/2026/07/the-disappearing-overnight-drift/>`__, the same authors report that the 2:00 to 3:00 return averaged close to zero from 2021 to 2025, and that Nasdaq-100 and Dow futures show the same. They link this mainly to smaller order imbalances at the US close, whose spread has more than halved, while volatility and overnight liquidity changed little. Two exchange-traded funds launched in 2022 to capture overnight returns closed fourteen months later.
+
+`Mentioned by AEY Capital in this discussion <https://x.com/AEY_Capital/status/2136008993466360127>`__. The post contrasts the 1.1 Sharpe ratio before costs with -0.5 after the spread. It then reports the author's own backtest of a longer hold in QQQ, from the evening to the European morning, assuming costs of 2 basis points. The average result was -0.7 basis points a night from 2007 to April 2018 and +3.6 since then. After a down day the figures were -1.0 and +6.4. The author concludes that the effect is real, but that what is left depends on the spread and on the year the backtest starts. The post does not mention the paper's order flow version, which stayed profitable after the spread, and it does not explain why the sample is split at April 2018. Its stronger recent result is for a much longer holding period, so it does not contradict the authors' finding that the 2:00 to 3:00 hour has faded.
+
+First published in February 2020 and revised in August 2022. The final version appeared in The Review of Financial Studies in 2023.
+
+`Read the paper <https://www.newyorkfed.org/research/staff_reports/sr917.html>`__.

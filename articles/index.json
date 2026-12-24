@@ -6552,6 +6552,18 @@
     "short_description": null
   },
   {
+    "title": "The Overnight Drift",
+    "authors": "Nina Boyarchenko, Lars C. Larsen, Paul Whelan",
+    "publication_year": 2020,
+    "download_page": "https://www.newyorkfed.org/research/staff_reports/sr917.html",
+    "source_file": "market-microstructure.rst",
+    "included_in_index_at": "2026-12-24",
+    "filename": "the-overnight-drift.pdf",
+    "downloaded_at": "2026-12-24",
+    "download_failure_reason": null,
+    "short_description": "Uses tick data on S&P 500 e-mini futures from 1998 to 2020 to show that returns concentrate between 2:00 and 3:00 a.m. New York time, when European markets open, and links this to market makers unloading inventory after selling pressure at the previous US close. Buying only that hour has a Sharpe ratio of 1.10 before the bid-ask spread and -0.54 after it, while a 1:30 to 3:30 trade taken only after net selling at the close keeps a Sharpe ratio of 1.10 after the spread. A 2026 follow-up by the authors finds the 2:00 to 3:00 return close to zero from 2021 to 2025."
+  },
+  {
     "title": "The Two-Tiered Structure of Cryptocurrency Funding Rate Markets",
     "authors": null,
     "publication_year": null,
