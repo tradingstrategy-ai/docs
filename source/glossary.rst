@@ -1118,7 +1118,7 @@ and algorithmic trading.
 
     USDC
 
-        USDC (USD Coin) is a :term:`stablecoin`, meaning it is a cryptocurrency that is pegged to the value of the US Dollar. It is designed to maintain a value of 1 USDC = 1 USD, and its value is backed by US dollars held in reserve. USDC is used for a variety of purposes in the cryptocurrency space, including as a unit of account for trading, for remittances and as a medium of exchange. It operates on the Ethereum blockchain and is a popular choice for traders looking for a stable store of value in the cryptocurrency markets.
+        USDC (USD Coin) is a :term:`stablecoin`, meaning it is a cryptocurrency that is pegged to the value of the US Dollar. It is designed to maintain a value of ``1 USDC = 1 USD``, and its value is backed by US dollars held in reserve. USDC is used for a variety of purposes in the cryptocurrency space, including as a unit of account for trading, for remittances and as a medium of exchange. It operates on the Ethereum blockchain and is a popular choice for traders looking for a stable store of value in the cryptocurrency markets.
 
         `Read more <https://www.circle.com/en/usdc>`__.\
 
@@ -1207,12 +1207,12 @@ and algorithmic trading.
 
     XY liquidity model
 
-        XY liquidity model, as known as XYK, is a :term:`bonding curve` model where the price of an asset follows the equation:
+        XY liquidity model, as known as XYK, is a :term:`bonding curve` model where the price of an asset follows the equation::
 
-        :math:`x*y=k_{market\_maker}`
+            x × y = k_market_maker
 
         This model was popularised by :term:`Uniswap` version 2 :term:`decentralised exchange`.
-        Anyone can buy or sell coins by essentially shifting the market maker's, also known as a liquidity provider, position on the ``x*y=k`` curve.
+        Anyone can buy or sell coins by essentially shifting the market maker's, also known as a liquidity provider, position on the ``x × y = k`` curve.
 
         On Trading Strategy, the available liquidity is usually expressed as the US dollar amount of one side of the pair. For example adding 100 BNB + 5000 USD to the liquidity
         is presented as 5000 USD available liquidity.
@@ -1291,7 +1291,7 @@ and algorithmic trading.
 
         The mid price, in the context of AMM, is the price that reflects the ratio of reserves in one or more pairs. There are three ways we can think about this price. Perhaps most simply, it defines the relative value of one token in terms of the other. It also represents the price at which you could theoretically trade an infinitesimal amount (ε) of one token for the other. Finally, it can be interpreted as the current market-clearing or fair value price of the assets.
 
-        The mid price, in the context of an :term:`order book`-based exchange is :math:`(best bid + best ask) / 2`,
+        The mid price, in the context of an :term:`order book`-based exchange is ``(best bid + best ask) / 2``,
         i.e. the price between the best sell offer and the best buy offer.
 
         `More information about the mid price on Uniswap documentation <https://docs.uniswap.org/sdk/2.0.0/guides/pricing>`_.
@@ -1523,9 +1523,11 @@ and algorithmic trading.
 
     Barra factors
 
-        Barra factors are the common explanatory variables in a Barra-style multi-factor risk model, the approach developed by Barr Rosenberg and the firm Barra, which is now part of MSCI. The model writes each asset's return over a period as its exposures to a set of factors multiplied by those factors' returns, plus a specific return the factors do not explain: :math:`r_i = \sum_k X_{ik} f_k + u_i`.
+        Barra factors are the common explanatory variables in a Barra-style multi-factor risk model, the approach developed by Barr Rosenberg and the firm Barra, which is now part of MSCI. The model writes each asset's return over a period as its exposures to a set of factors multiplied by those factors' returns, plus a specific return the factors do not explain::
 
-        The factor set usually includes a market or country factor, industry or sector factors, and style factors such as size, :term:`beta`, :term:`momentum`, short-term reversal, volatility, liquidity and value; crypto versions add funding-rate carry. Exposures :math:`X_{ik}` are characteristics observed at each date and standardised across assets, and the factor returns :math:`f_k` are estimated each period by a cross-sectional regression of asset returns on those exposures, often weighted by the square root of market capitalisation. This differs from the Fama-French approach, where factors are returns of long-short portfolios built from sorts and each asset's exposures are estimated by time-series regression.
+            r_i = sum over k of (X_ik × f_k) + u_i
+
+        The factor set usually includes a market or country factor, industry or sector factors, and style factors such as size, :term:`beta`, :term:`momentum`, short-term reversal, volatility, liquidity and value; crypto versions add funding-rate carry. Exposures ``X_ik`` are characteristics observed at each date and standardised across assets, and the factor returns ``f_k`` are estimated each period by a cross-sectional regression of asset returns on those exposures, often weighted by the square root of market capitalisation. This differs from the Fama-French approach, where factors are returns of long-short portfolios built from sorts and each asset's exposures are estimated by time-series regression.
 
         The model is used to forecast a covariance matrix from a small factor covariance matrix plus specific variances, to decompose portfolio risk and attribute performance, to neutralise a portfolio or signal against known exposures, and to isolate the specific return in which any asset-specific edge has to be found. The results depend on the chosen factors and on measuring exposures as :term:`point-in-time data`. A factor's return series describes a gross, idealised portfolio, not a strategy that can be traded after costs.
 
@@ -2452,7 +2454,7 @@ and algorithmic trading.
         It is is distinct from annualized return which measures the rate of return over a given period of time.
 
         Cumulative return is calculated by taking the gain (or loss) of the investment over a certain time period and dividing it by the principal value of that investment.
-        It can also be calculated using the standard returns of each period, where Rc = (1 + R1)(1 + R2) - 1.
+        It can also be calculated using the standard returns of each period, where ``Rc = (1 + R1)(1 + R2) - 1``.
 
     Aggregate return
 
@@ -3866,9 +3868,7 @@ and algorithmic trading.
         on every day or that beta captures all of its risk.
 
         For observations over the same dates and at the same frequency, beta is
-        commonly estimated as the slope of a regression or as:
-
-        .. code-block:: text
+        commonly estimated as the slope of a regression or as::
 
             Beta = covariance(asset returns, benchmark returns) / variance(benchmark returns)
 
@@ -4002,9 +4002,7 @@ and algorithmic trading.
         Tracking error, also called *active risk*, measures how much a portfolio's
         returns vary relative to a chosen :term:`benchmark`. It is the
         :term:`standard deviation` of the period-by-period differences between portfolio and
-        benchmark returns, often annualised for reporting:
-
-        .. code-block:: text
+        benchmark returns, often annualised for reporting::
 
             Tracking error = standard deviation(portfolio return - benchmark return)
 
@@ -4425,9 +4423,9 @@ and algorithmic trading.
 
         Sharpe, or The Sharpe Ratio, is a widely used financial metric that measures the :term:`risk-adjusted return` of an investment. It was developed by Nobel laureate William F. Sharpe in 1966.
 
-        The Sharpe ratio is calculated by subtracting the :term:`risk-free rate` (such as the yield on a Treasury bond) from the return of the investment, and then dividing the result by the :term:`standard deviation` of the investment's returns. The formula is:
+        The Sharpe ratio is calculated by subtracting the :term:`risk-free rate` (such as the yield on a Treasury bond) from the return of the investment, and then dividing the result by the :term:`standard deviation` of the investment's returns. The formula is::
 
-        `Sharpe Ratio = (Return of investment - Risk-free rate) / Standard deviation of investment's returns`
+            Sharpe Ratio = (Return of investment - Risk-free rate) / Standard deviation of investment's returns
 
         The Sharpe ratio helps investors evaluate an investment's return in relation to the risk taken to achieve that return. A higher Sharpe ratio indicates that an investment has generated higher returns relative to the amount of risk taken, while a lower Sharpe ratio indicates the opposite.
 
@@ -4463,21 +4461,18 @@ and algorithmic trading.
         For positive portfolio values ``V_t``, construct the logarithm of cumulative
         wealth and fit an ordinary least-squares regression with an intercept against
         consecutive, equally spaced observation numbers ``t``. Kestner's 2013
-        version is:
+        version is::
 
-        .. math::
+            y_t = log(V_t / V_0) = a + b × t + ε_t
+            K_2013 = (b_hat / SE_OLS(b_hat)) × (sqrt(m) / n)
 
-            y_t = \log(V_t / V_0) = a + bt + \epsilon_t
-
-            K_{2013} = \frac{\hat b}{SE_{\mathrm{OLS}}(\hat b)}
-                       \frac{\sqrt{m}}{n}
-
-        Here ``n`` is the number of period-end observations fitted, ``m`` is the
-        expected number of observations per calendar year, and ``SE`` is the
-        *standard error of the regression slope*, not the standard deviation of
-        period returns or the residual standard deviation alone. For monthly data,
-        ``m = 12``; daily equity-market data often use ``m = 252``, while daily
-        cryptocurrency data covering every calendar day use ``m = 365``.
+        Here ``b_hat`` is the estimate of slope ``b``, ``n`` is the number of period-end
+        observations fitted, ``m`` is the expected number of observations per
+        calendar year, and ``SE_OLS(b_hat)`` is the *standard error of the regression
+        slope*, not the standard deviation of period returns or the residual
+        standard deviation alone. For monthly data, ``m = 12``; daily equity-market
+        data often use ``m = 252``, while daily cryptocurrency data covering every
+        calendar day use ``m = 365``.
 
         The Zephyr K-Ratio uses the unadjusted slope-to-standard-error ratio,
         ``b / SE(b)``; earlier Kestner formulas also use different adjustments.
@@ -4714,15 +4709,15 @@ and algorithmic trading.
 
         **Formulas**
 
-        The formula for calculating the Sortino ratio is as follows:
+        The formula for calculating the Sortino ratio is as follows::
 
-        `Sortino ratio = (Rp - Rf) / downside deviation`
+            Sortino ratio = (Rp - Rf) / downside deviation
 
-        Where:
+        Where::
 
-        `Rp = portfolio return`
-        `Rf = risk-free rate of return`
-        `Downside deviation = standard deviation of negative returns`
+            Rp = portfolio return
+            Rf = risk-free rate of return
+            Downside deviation = standard deviation of negative returns
 
         See also:
 
@@ -4742,9 +4737,9 @@ and algorithmic trading.
 
         The Calmar ratio is a :term:`risk-adjusted return` measure that evaluates the performance of an investment relative to its :term:`maximum drawdown` risk. It was created by Terry W. Young and first published in 1991 in his newsletter *Calmar Report* (the name "Calmar" is derived from his company's name, California Managed Accounts Reports).
 
-        The Calmar ratio is calculated by dividing the :term:`Compound Annual Growth Rate (CAGR)` by the absolute value of the maximum drawdown over the same period. The standard measurement window is 36 months (3 years). The formula is:
+        The Calmar ratio is calculated by dividing the :term:`Compound Annual Growth Rate (CAGR)` by the absolute value of the maximum drawdown over the same period. The standard measurement window is 36 months (3 years). The formula is::
 
-        `Calmar Ratio = CAGR / |Maximum Drawdown|`
+            Calmar Ratio = CAGR / |Maximum Drawdown|
 
         For example, if a strategy has a CAGR of 15% and a maximum drawdown of -10%, the Calmar ratio is 1.5. A higher Calmar ratio indicates better risk-adjusted performance. As a rough guide, a Calmar ratio above 1.0 is considered acceptable, above 2.0 is good, and above 3.0 is excellent.
 
@@ -5583,9 +5578,9 @@ and algorithmic trading.
             - Undercollateralised loans
 
         If a strategy is closed and all assets can be sold without :term:`price impact` and :term:`slippage`,
-        each investor will get:
+        each investor will get::
 
-        `investor shares * total equity / total shares`
+            investor shares * total equity / total shares
 
         :term:`Equity curve` shows how total equity has grown over time. Total equity can grow by trading profits
         and new deposits, and decrease by redemptions and trading losses.
@@ -5677,11 +5672,9 @@ and algorithmic trading.
 
         Maximum drawdown is one of the most widely used risk metrics in strategy evaluation and fund due diligence because it directly answers the question: *"How much money could I have lost?"* It is a concrete, intuitive number that does not require statistical assumptions about return distributions.
 
-        Maximum drawdown is typically expressed as a percentage of the portfolio's value. It can be calculated using the following formula:
+        Maximum drawdown is typically expressed as a percentage of the portfolio's value. It can be calculated using the following formula::
 
-        .. math::
-
-            MDD = \frac{P - T}{P}
+            MDD = (P - T) / P
 
         where P is the peak value of the portfolio and T is the trough value. The drawdown at any point in time is the decline from the running maximum (high-water mark) to the current value. The maximum drawdown is the largest such decline observed over the entire period.
 
@@ -6006,7 +5999,7 @@ and algorithmic trading.
 
         The median is a measure of central tendency that separates a data set into two equal halves. It is the middle value when all data points are arranged in ascending or descending order. In the case of an even number of observations, the median is the average of the two middle numbers.
 
-        Example: For the data set [1, 3, 3, 6, 7, 8, 9], the median is 6. If the data set were [1, 3, 3, 6, 7, 8], the median would be (3+6)/2 = 4.5
+        Example: For the data set [1, 3, 3, 6, 7, 8, 9], the median is 6. If the data set were [1, 3, 3, 6, 7, 8], the median would be ``(3+6)/2 = 4.5``
 
         Usage: The median is often used in statistical analyses to provide a measure of the "typical" value in a distribution, particularly when the data set may contain outliers that could heavily influence the mean. It is also used to calculate the median absolute deviation (MAD), which is a measure of dispersion that is less sensitive to outliers than the standard deviation.
 
@@ -6022,7 +6015,7 @@ and algorithmic trading.
 
         The mean is a measure of central tendency that represents the average value of a data set. It is calculated by dividing the sum of all values by the number of values in the data set. It is also known as the arithmetic mean or average.
 
-        Example: For the data set [1, 3, 3, 6, 7, 8, 9], the mean is (1+3+3+6+7+8+9)/7 = 5.14
+        Example: For the data set [1, 3, 3, 6, 7, 8, 9], the mean is ``(1+3+3+6+7+8+9)/7 = 5.14``
 
         Usage: The average is widely used in various fields for summarizing data sets, comparing different groups, or tracking changes over time. However, it can be susceptible to the influence of outliers.
 
@@ -6152,10 +6145,10 @@ and algorithmic trading.
         metric for various risk vs. rewards calculations. :term:`Delta neutral` :term:`trading strategy` is a strategy that is immune to volatility: no matter which direction the price
         moves, the strategy makes profit. A :term:`volatility basket` trading strategy construct a basket of assets based on their volatility.
 
-        Volatility is calculated as `returns / standard deviation of return`. Returns can be binned daily, weekly, hourly, etc.
+        Volatility is calculated as ``returns / standard deviation of return``. Returns can be binned daily, weekly, hourly, etc.
         The period of returns can be trailing months, years, or the whole duration of an asset. Volatility always expressed as a positive number because it measures the magnitude of fluctuations around an average return, regardless of whether those fluctuations are positive or negative. In other words, volatility is a measure of risk or uncertainty, not direction.
 
-        :term:`Sharpe` ratio is the derivation of volatility: `returns / volatility`.
+        :term:`Sharpe` ratio is the derivation of volatility: ``returns / volatility``.
 
         See also
 
@@ -7333,10 +7326,10 @@ and algorithmic trading.
 
         The calculation of the Money Flow Index involves several steps:
 
-        - **Typical Price (TP)**: This is the average of the high, low, and closing prices for each period. It's calculated as (High + Low + Close) / 3.
+        - **Typical Price (TP)**: This is the average of the high, low, and closing prices for each period. It's calculated as ``(High + Low + Close) / 3``.
         - **Money Flow (MF)**: This is the product of the Typical Price and the volume traded for each period. If the Typical Price is higher than the previous period's Typical Price, it's considered positive money flow, and if it's lower, it's considered negative money flow.
-        - **Money Flow Ratio (MFR)**: This is the ratio of positive money flow to negative money flow over a specific period (usually 14 periods). It's calculated as (14-period Positive Money Flow) / (14-period Negative Money Flow).
-        - **Money Flow Index (MFI)**: Finally, the Money Flow Index is calculated using the formula 100 - (100 / (1 + MFR)). It ranges from 0 to 100. A high MFI value suggests that the security is overbought, indicating a potential reversal, while a low MFI value suggests that the security is oversold, indicating a potential buying opportunity.
+        - **Money Flow Ratio (MFR)**: This is the ratio of positive money flow to negative money flow over a specific period (usually 14 periods). It's calculated as ``(14-period Positive Money Flow) / (14-period Negative Money Flow)``.
+        - **Money Flow Index (MFI)**: Finally, the Money Flow Index is calculated using the formula ``100 - (100 / (1 + MFR))``. It ranges from 0 to 100. A high MFI value suggests that the security is overbought, indicating a potential reversal, while a low MFI value suggests that the security is oversold, indicating a potential buying opportunity.
 
         See also
 
@@ -7950,26 +7943,26 @@ and algorithmic trading.
         Volatility-Based Position Sizing (VBPS) in :term:`quantitative finance` is a risk management technique used to determine the size of a trading position based on the :term:`volatility` of the asset being traded. The core idea is to adjust the position size inversely to the level of volatility: when volatility is high, the position size is reduced to limit risk exposure, and when volatility is low, the position size can be increased to take advantage of potentially more stable conditions. This approach aims to normalize risk across trades and maintain consistent risk exposure regardless of market conditions.
 
         VBPS typically uses a measure of volatility—such as historical volatility, implied volatility, or the Average True Range (ATR)—to scale the position size. The goal is to ensure that the potential loss (or risk) per trade remains proportional to a predefined risk tolerance, often expressed as a percentage of the trading capital.
-        The basic formula for volatility-based position sizing can be expressed as:
+        The basic formula for volatility-based position sizing can be expressed as::
 
-        `position size = risk amount / (volatility measure * price)`
+            position size = risk amount / (volatility measure * price)
 
         Where:
-        - *Risk Amount*: The dollar amount or percentage of capital the trader is willing to risk (e.g., 1% of a $100,000 portfolio = $1,000).
+        - *Risk Amount*: The dollar amount or percentage of capital the trader is willing to risk (e.g., ``1% of a $100,000 portfolio = $1,000``).
         - *Volatility Measure*: A metric like ATR or standard deviation of price returns, representing the asset’s typical price movement.
         - *Price*: The current price of the asset.
 
         Example: Suppose a trader has a $100,000 portfolio and is willing to risk 1% ($1,000) per trade. They’re trading a stock priced at $50, and the ATR (a common volatility measure) over the last 14 days is $2, indicating the stock’s typical daily price range.
 
-        `Risk per share = $2 (ATR).`
+        ``Risk per share = $2 (ATR)``.
 
-        `Position size = $1,000 / $2 = 500 shares.`
+        ``Position size = $1,000 / $2 = 500 shares``.
 
         So, the trader would buy 500 shares, ensuring the potential loss (based on volatility) aligns with their risk tolerance.
 
         If the same stock’s ATR increases to $4 due to higher volatility, the position size adjusts:
 
-        `Position size = $1,000 / $4 = 250 shares.`
+        ``Position size = $1,000 / $4 = 250 shares``.
 
         This reduces exposure as volatility rises.
 
@@ -9372,7 +9365,7 @@ and algorithmic trading.
 
         The Kelly criterion is a :term:`position sizing` formula that gives the fraction of capital to risk on each bet or trade in order to maximise the long-run growth rate of the capital. John L. Kelly Jr. derived it at Bell Labs in 1956, and Edward O. Thorp applied it to blackjack and then to investing.
 
-        For a bet that wins with probability p and pays b units per unit staked, the Kelly fraction is f* = p − (1 − p) / b. With a 55% chance of winning an even-money bet (b = 1), f* = 0.55 − 0.45 = 0.10, so the bet is 10% of current capital. For a trading strategy with normally distributed returns, the equivalent is f* = μ / σ², the expected excess return divided by the :term:`variance` of returns, which is the optimal :term:`leverage`. With no edge the formula gives zero: do not bet.
+        For a bet that wins with probability p and pays b units per unit staked, the Kelly fraction is ``f* = p − (1 − p) / b``. With a 55% chance of winning an even-money bet (``b = 1``), ``f* = 0.55 − 0.45 = 0.10``, so the bet is 10% of current capital. For a trading strategy with normally distributed returns, the equivalent is ``f* = μ / σ²``, the expected excess return divided by the :term:`variance` of returns, which is the optimal :term:`leverage`. With no edge the formula gives zero: do not bet.
 
         Because the stake is a fraction of current capital, it shrinks after losses and grows after gains. Kelly sizing is therefore an :term:`anti-martingale strategy`, and under its assumptions it never loses the whole capital, unlike a :term:`martingale strategy`. Betting more than Kelly lowers long-run growth and raises :term:`drawdowns <drawdown>`; betting twice the Kelly fraction reduces the growth rate to about zero.
 
@@ -9413,8 +9406,8 @@ and algorithmic trading.
         1. **Triggering ADL**: When a position is liquidated but cannot be closed at or better than its bankruptcy price (the price at which the position's value equals zero after accounting for margin and fees), the exchange's insurance fund steps in to cover the difference. If multiple such events deplete the fund below a certain threshold (e.g., when the fund's balance plus the liquidated position's unrealized P&L and margin ≤ 0), ADL is activated as a last resort to restore the fund.
 
         2. **Ranking and Selection**: Profitable positions on the opposite side of the liquidated trade (e.g., longs if a short is bankrupt, or vice versa) are ranked for deleveraging. Ranking is typically based on a combination of profit percentage and leverage, prioritizing the most profitable and highly leveraged positions. For example:
-           - On some platforms, it's calculated as Leveraged Returns = Position P&L (%) × Position Margin Rate (for isolated margin positions in profit).
-           - On others, it's Leverage PnL% = Position's PnL% × Effective Leverage, with higher positive values deleveraged first.
+           - On some platforms, it's calculated as ``Leveraged Returns = Position P&L (%) × Position Margin Rate`` (for isolated margin positions in profit).
+           - On others, it's ``Leverage PnL% = Position's PnL% × Effective Leverage``, with higher positive values deleveraged first.
            Exchanges often display an ADL indicator (e.g., 1-5 lights) to warn users of their risk level based on this ranking.
 
         3. **Execution**: Selected positions are partially or fully closed at the bankruptcy price of the liquidated position, with the proceeds contributing to the insurance fund. This offsets the losses without the exchange bearing them. Active orders on affected positions are canceled, and traders are notified via email or app. Fees may apply, such as maker fees for the deleveraged trader.
@@ -9596,7 +9589,7 @@ and algorithmic trading.
 
         **Formula**
 
-        .. code-block:: text
+        ::
 
             D_i = 100 × (P_i / max(P_{i-N+1}, ..., P_i) - 1)
             UI_N = sqrt((D_{i-N+1}² + ... + D_i²) / N)
@@ -9667,7 +9660,7 @@ and algorithmic trading.
 
         **Formula**
 
-        .. code-block:: text
+        ::
 
             Martin ratio = (R_p - R_f) / UI
 
@@ -9721,7 +9714,7 @@ and algorithmic trading.
 
         **Formula**
 
-        .. code-block:: text
+        ::
 
             ES_α = -(1 / (1-α)) × ∫ from α to 1 of VaR_γ dγ
 
@@ -9775,7 +9768,7 @@ and algorithmic trading.
 
         **Formula**
 
-        .. code-block:: text
+        ::
 
             PSR(SR*) = Φ( (SR̂ - SR*) / σ̂(SR̂) )
 
@@ -9905,7 +9898,7 @@ and algorithmic trading.
 
         **Formula**
 
-        .. code-block:: text
+        ::
 
             Exposure-Adjusted CAGR = CAGR / Exposure
 
@@ -9949,7 +9942,7 @@ and algorithmic trading.
 
         **Formula**
 
-        .. code-block:: text
+        ::
 
             One-sided Turnover = (1/2) × Σ |w_i,t - w_i,t-1|
 
@@ -10766,9 +10759,7 @@ and algorithmic trading.
 
         For matched return observations over a stated look-back window, BTC beta is
         conventionally estimated either as the slope of a regression on BTC returns
-        or as:
-
-        .. code-block:: text
+        or as::
 
             BTC beta = Covariance(asset returns, BTC returns) / Variance(BTC returns)
 
@@ -10930,7 +10921,7 @@ and algorithmic trading.
     Weighted average cost
 
         Weighted average cost (WAC) is the acquisition cost per unit still held under average-cost accounting.
-        Buying 30 units at 40 USD and 10 at 60 USD gives a WAC of (1,200 + 600) / 40 = 45 USD before fees.
+        Buying 30 units at 40 USD and 10 at 60 USD gives a WAC of ``(1,200 + 600) / 40 = 45 USD`` before fees.
         Selling 10 units at 50 USD books 50 USD of :term:`realised profit and loss` and leaves the other 30 with the same 45 USD unit cost.
         A later purchase changes that average. Include acquisition fees consistently when comparing it with a sale price.
 
@@ -11250,7 +11241,7 @@ and algorithmic trading.
 
         A dollar-neutral portfolio has equal long and short market values in the reporting currency at the time of measurement.
         With 60,000 USD on each side, net dollar exposure is zero and gross exposure is 120,000 USD.
-        If the longs have :term:`beta` of 1.4 and the shorts 0.8, a 1% market rise implies an estimated gain of 840 − 480 = 360 USD from market exposure alone.
+        If the longs have :term:`beta` of 1.4 and the shorts 0.8, a 1% market rise implies an estimated gain of ``840 − 480 = 360 USD`` from market exposure alone.
         A :term:`market neutral strategy` targeting zero beta would need to adjust its holdings or :term:`hedge ratio`.
 
         Frazzini and Pedersen illustrate a different construction. Their betting-against-beta factor scales the dollar sizes of its low- and high-beta legs so that each has the same estimated beta exposure.
