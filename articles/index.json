@@ -6996,6 +6996,18 @@
     "short_description": null
   },
   {
+    "title": "Market Intraday Momentum",
+    "authors": "Lei Gao, Yufeng Han, Sophia Zhengzi Li, Guofu Zhou",
+    "publication_year": 2018,
+    "download_page": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2440866",
+    "source_file": "momentum.rst",
+    "included_in_index_at": "2026-12-24",
+    "filename": "market-intraday-momentum.pdf",
+    "downloaded_at": "2026-12-24",
+    "download_failure_reason": null,
+    "short_description": "Using SPY high-frequency data from 1993–2013, shows that the first half-hour return predicts the last half-hour return (R² 1.6%, 2.6% with the second-to-last half-hour), with stronger predictability on volatile, high-volume, recession and macro-news days. A timing strategy trading the last half-hour in the first half-hour's direction earns 6.67% a year at a Sharpe of 1.08, and the pattern holds in ten other ETFs."
+  },
+  {
     "title": "Momentum Earns More the Smaller the Stocks",
     "authors": "Ivan Blanco",
     "publication_year": 2026,
@@ -13918,6 +13930,18 @@
     "downloaded_at": "2026-04-14",
     "download_failure_reason": null,
     "short_description": null
+  },
+  {
+    "title": "The Price of Correlation Risk: Evidence from Equity Options",
+    "authors": "Joost Driessen, Pascal J. Maenhout, Grigory Vilkov",
+    "publication_year": 2009,
+    "download_page": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=673425",
+    "source_file": "volatility.rst",
+    "included_in_index_at": "2026-12-24",
+    "filename": "the-price-of-correlation-risk-evidence-from-equity-options.pdf",
+    "downloaded_at": "2026-12-24",
+    "download_failure_reason": null,
+    "short_description": "Using S&P 100 index and component options from 1996–2003, shows that index options carry a large negative variance risk premium while individual options do not, which implies market-wide correlation risk is priced. A strategy selling index straddles and buying component straddles earns over 10% per month with a Sharpe 77% above the index, but transaction costs and margin requirements make it hard to exploit."
   },
   {
     "title": "The VIX-Derived Volatility Model: A VIX-first Joint SPX-VIX Framework",

@@ -848,3 +848,25 @@ Cited in `this YRT Capital note <https://yrtcapital.xyz/research/layered-book.ht
 By Peter Carr and Liuren Wu. Published in *The Review of Financial Studies* 22(3), 2009.
 
 `Read the paper <https://doi.org/10.1093/rfs/hhn038>`__
+
+The Price of Correlation Risk: Evidence from Equity Options
+-----------------------------------------------------------
+
+The first paper to show that market-wide correlation risk carries a large premium. When stock correlations rise, :term:`diversification <Diversification>` benefits shrink and market volatility rises, so assets that pay off in high-correlation states should be expensive. Index options are such an asset. The authors test this with S&P 100 index options, options on every index component, and the underlying stocks.
+
+Our summary: the paper explains why index options carry a large negative variance risk premium while options on the individual stocks in the index carry none. Index variance changes when either individual variances or correlations change. Since individual variance risk is not priced, the index premium must come from correlation risk. Index options are expensive because they hedge against correlations rising and diversification failing. The paper supports this in three ways: the decomposition of index variance risk, a trading strategy, and a cross-sectional test in which exposure to correlation risk explains 70% of the variation in the CAPM residuals of index and individual option returns. This gives a source for the :term:`volatility risk premium <Volatility risk premium>` that index option sellers collect. The premium is hard to capture in practice: with realistic bid-ask spreads on individual options, the strategy's Sharpe ratio no longer beats the stock market's, and margin requirements make it infeasible for risky positions. The authors read this as a limit to arbitrage that lets the high price of correlation risk persist.
+
+Data and code: OptionMetrics data on S&P 100 index options and options on all S&P 100 component stocks, plus the underlying stock prices, January 1996 – December 2003. No code is provided.
+
+Key metrics:
+
+- The correlation strategy sells index straddles and buys straddles and stock on the components to hedge individual variance and market risk. It earns 10.37% per month, an annualised :term:`Sharpe` ratio of 0.73, compared with 0.41 for the S&P 100 index, which is 77% higher.
+- Its CAPM beta is 0.028 and its CAPM alpha is 10.59% per month (t-statistic 1.96), and the alpha stays above 10% per month after adding further risk factors.
+- The estimated correlation risk premium from the cross-section of option returns is 17.5% per month (t-statistic 2.56).
+- After transaction costs, the strategy's Sharpe ratio falls below the equity Sharpe ratio and its optimal portfolio weight becomes statistically insignificant.
+
+Cited in `this YRT Capital note <https://yrtcapital.xyz/research/layered-book.html>`__, alongside Carr and Wu, to explain why it sells index volatility rather than single-stock volatility in its volatility-selling leg.
+
+By Joost Driessen, Pascal J. Maenhout and Grigory Vilkov. Published in *The Journal of Finance* 64(3), 2009.
+
+`Read the paper <https://papers.ssrn.com/sol3/papers.cfm?abstract_id=673425>`__

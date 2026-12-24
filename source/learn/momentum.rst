@@ -760,3 +760,25 @@ The futures result varies a lot between training runs, with a standard deviation
 By Wee Ling Tan, Stephen Roberts, and Stefan Zohren.
 
 `Read the paper <https://arxiv.org/abs/2302.10175>`__
+
+Market Intraday Momentum
+------------------------
+
+The paper that documented intraday :term:`momentum <Momentum>` in the US stock market. Using high-frequency data on the S&P 500 ETF (SPY), the authors show that the first half-hour return, measured from the previous day's close to 10:00, predicts the return of the last half-hour of the trading day. The effect is statistically and economically significant and holds out of sample.
+
+Our summary: the first half-hour is when overnight news is absorbed, with high volume and volatility. Activity then quiets down until the last half-hour, when volume and volatility rise again. The return of the second-to-last half-hour adds independent predictive power, and the two predictors together roughly double the fit. Predictability is stronger on days when the first half-hour is volatile, on high-volume days, in recessions, during the 2008–2009 financial crisis, and on days with major macroeconomic news releases. The authors offer two explanations. Institutions that rebalance infrequently may trade in both the first and last half-hours in the same direction. Investors who learn the morning's information late may trade it near the close to avoid overnight risk. The pattern also appears in ten other heavily traded ETFs covering the Dow, Nasdaq, Russell 2000, financials, real estate, bonds and international equities, and is often stronger in the less liquid ones.
+
+Data and code: trade and quote data for SPY from February 1993 to December 2013, excluding days with fewer than 500 trades, plus ten other ETFs. Macroeconomic release dates come from public sources. Results also hold for S&P 500 futures. No code is provided.
+
+Key metrics:
+
+- Predictive R² of the first half-hour return on the last half-hour return: 1.6%, rising to 2.6% with the second-to-last half-hour added. Out-of-sample R² is 1.4% and 2.0%.
+- On high-volatility days, the combined R² rises to 3.3%. During the financial crisis (December 2007 – June 2009) the first-half-hour predictor alone reaches 4.1% and the combined R² 6.9%.
+- A timing strategy that trades the last half-hour in the direction of the first half-hour returns 6.67% a year with 6.19% volatility, a :term:`Sharpe` ratio of 1.08. Buy-and-hold over the same period returns 6.04% with 20.57% volatility, a Sharpe of 0.29.
+- For a mean-variance investor with a risk aversion of 5, the certainty-equivalent gain is 6.02% a year, or 6.18% with both predictors. The outperformance stays significant after reasonable transaction costs.
+
+Cited in `this YRT Capital note <https://yrtcapital.xyz/research/layered-book.html>`__ as the source of the edge in its QQQ 5-minute strategy, which trades in the direction of the opening move.
+
+By Lei Gao, Yufeng Han, Sophia Zhengzi Li and Guofu Zhou. Published in the *Journal of Financial Economics* 129(2), 2018.
+
+`Read the paper <https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2440866>`__
