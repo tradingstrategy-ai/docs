@@ -7776,6 +7776,18 @@
     "short_description": "Trains networks to output portfolio weights directly for a chosen objective, with short selling, position limits, leverage and cardinality built into the output layers. On 735 US stocks over 2001-2021 the LSTM has a Sharpe ratio of 2.60 before costs and 1.69 at 2 basis points."
   },
   {
+    "title": "Adding Crypto Trend to the 5-Minute Strategy Raised the Backtest Sharpe from 1.91 to 2.41 at the Same Risk",
+    "authors": "YRT Capital",
+    "publication_year": 2026,
+    "download_page": "https://yrtcapital.xyz/research/layered-book.html",
+    "source_file": "portfolio-construction.rst",
+    "included_in_index_at": "2026-12-24",
+    "filename": "adding-crypto-trend-to-the-5-minute-strategy-raised-the-backtest-sharpe-from-1-91-to-2-41-at-the-same-risk.pdf",
+    "downloaded_at": "2026-12-24",
+    "download_failure_reason": null,
+    "short_description": "Research note combining a QQQ 5-minute intraday momentum strategy with a long-only BTC/ETH trend-following strategy, sized by trailing inverse volatility with no hindsight. Thanks to a −0.24 correlation, the combined backtest Sharpe rose from 1.91 to 2.41 and annual return from 57% to 88% over 2019–mid 2026, matching the two-leg formula (S₁ + S₂) ÷ √(2 + 2ρ). The note proposes a side-by-side paper-trading test and lists what could break it, including crypto trend's fading holdout Sharpe."
+  },
+  {
     "title": "Admissible Portfolio Optimization: Information Constraints, Conditional Efficient Frontiers and the Price of Causal Identification",
     "authors": "Alejandro Rodriguez Dominguez",
     "publication_year": 2026,

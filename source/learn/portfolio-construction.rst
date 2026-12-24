@@ -1093,3 +1093,28 @@ The second result is the practical lesson: optimising on one backtest gives resu
 By Alexei Chekhlov, Stanislav Uryasev, and Michael Zabarankin.
 
 `Read the paper <https://papers.ssrn.com/sol3/papers.cfm?abstract_id=544742>`__
+
+Adding Crypto Trend to the 5-Minute Strategy Raised the Backtest Sharpe from 1.91 to 2.41 at the Same Risk
+----------------------------------------------------------------------------------------------------------
+
+A research note from YRT Capital on combining two strategies with low correlation into one book. The first leg is an intraday :term:`momentum <Momentum>` strategy on QQQ that trades in the direction of the first 5-minute candle and is flat every night. The second is a long-only BTC/ETH :term:`trend-following <Trend-following>` strategy that holds each coin above its 140-day average and moves to cash otherwise. The note backtests the two legs alone and combined, with every weight set from past data only, and proposes a side-by-side paper-trading test before any real money.
+
+Our summary: the gain comes from the correlation between the two legs, −0.24, not from either strategy getting better. The note uses the two-leg formula, Sharpe = (S₁ + S₂) ÷ √(2 + 2ρ) for equal-risk legs, to predict the combined :term:`Sharpe` ratio of 2.4 before checking it against the backtest. The legs lose in different months: in crypto trend's five worst months, the QQQ strategy made money in four. Each month the legs are sized by 1 ÷ their trailing 24-month :term:`volatility <Volatility>` (equal risk contribution), and the whole book is then scaled to the QQQ strategy's own trailing risk, so no weight uses future data. The capital works twice: the QQQ leg uses margin during market hours, while the unlevered crypto :term:`sleeve <Sleeve>` sits in the same account around the clock. The note sets a break-even: if the QQQ leg runs at a Sharpe of 1.6 live, crypto trend needs a Sharpe above about 0.37 to improve the book.
+
+Two more legs were tested and kept out. QQQ volatility selling, a delta-hedged short straddle that harvests the :term:`volatility risk premium <Volatility risk premium>`, needs about 7.5× leverage to match the other legs' risk, and it pushed the combined :term:`drawdown <Drawdown>` to −22.5%. A sector-aligned breakout rule was found by slicing a failed test, so it waits for a fresh :term:`holdout <Holdout set>`. The note is candid about the limits. Crypto trend's Sharpe fell from 1.14 over the full sample to 0.53 on the 2022–2026 holdout and about zero in 2025–2026. March 2020 was the one month both legs lost. With about 90 months of data, the Sharpe estimate carries roughly ±0.6, so the gap between 1.91 and 2.41 is suggestive, not proven.
+
+Key metrics, January 2019 – June 2026, monthly returns, both books scaled to the same risk:
+
+- QQQ 5-minute strategy alone: 57.3% annual return, −16.2% worst drawdown, Sharpe 1.91, 72% of months up.
+- QQQ + crypto trend: 88.0% annual return, −12.7% worst drawdown, Sharpe 2.41, 78% of months up. The combination beat the QQQ strategy alone in 5 of 8 years. Its worst year, 2022, was still +30%.
+- Adding volatility selling: 102.1% annual return, −22.5% drawdown, Sharpe 2.40.
+- All four legs: 123.3% annual return, −11.2% drawdown, Sharpe 2.81, but two of the legs are not validated.
+- On its own daily backtest over 2016–2026, the QQQ strategy made 55.4% a year with a −21.7% drawdown and a Sharpe of 2.02. Its drawdowns on daily data run about a third deeper than the monthly figures above.
+
+The results are hypothetical backtests. The paper test runs account A (the QQQ strategy alone) against account B (the layered book at 0.83× and 0.62× sizing) from the same start date, judged at 3 and 6 months.
+
+Mentioned by David Hu-Liu in `this LinkedIn discussion <https://www.linkedin.com/posts/d-huliu_quantitativefinance-systematictrading-portfolioconstruction-ugcPost-7541721947374665728-C2pa/>`__. The post lists the research behind the combination and what the authors are not claiming. One commenter noted that six months of paper trading cannot separate a Sharpe of 1.91 from 2.41 given an error of ±0.6, and that the live correlation between the legs may give an answer sooner.
+
+By YRT Capital.
+
+`Read the article <https://yrtcapital.xyz/research/layered-book.html>`__.
