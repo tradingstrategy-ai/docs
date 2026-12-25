@@ -1012,3 +1012,25 @@ The pattern has since faded. In a July 2026 follow-up, `The Disappearing Overnig
 First published in February 2020 and revised in August 2022. The final version appeared in The Review of Financial Studies in 2023.
 
 `Read the paper <https://www.newyorkfed.org/research/staff_reports/sr917.html>`__.
+
+Gotobi Strategy Explained
+-------------------------
+
+A short X post by Quantom (@thequantom_) on a calendar effect in the USD/JPY exchange rate. *Gotobi* is the Japanese name for dates divisible by five: the 5th, 10th, 15th, 20th, 25th and 30th. Japanese companies often settle payments on these days, so importers need to buy US dollars. Banks set their reference rate for the day at 9:55 a.m. Tokyo time, known as the Tokyo fix. The strategy buys USD/JPY at 3:00 a.m. Tokyo time and sells at 9:55. The post reports 60% winning trades on Gotobi days in 2018-2020, against 41% for the same trade on other days.
+
+Our summary: the post does not name its source, but the figures match `Forex Trading Strategy That Might Be Executed Due to the Popularity of Gotobi Anomaly <https://arxiv.org/abs/2301.13204>`__ by Hiroki Bessho, Takanari Sugimoto and Tomoya Suzuki (2023). The paper explains the effect through one-sided demand. Banks know importers' dollar orders in advance and buy ahead of the fix, which pushes the rate up, while exporters have no matching custom of selling dollars on those days. The rate tends to fall back just after 9:55, so the authors also test a short position from 9:55 to noon, taken only if the morning trade was in profit at 9:00.
+
+Key metrics from the paper, for Gotobi days in 2018-2020, after the :term:`bid-ask spread <Bid-Ask Spread>`:
+
+- Buy at 3:00, sell at 9:55: 185 trades, 60% win rate, profit factor 1.46
+- The same trade on non-Gotobi days: 185 trades, 41% win rate, profit factor 0.51
+- Buy only if the 25-minute :term:`moving average <Moving average>` crosses above the 100-minute one between 2:30 and 3:00: 65 trades, 68% win rate, profit factor 2.62
+- Long and short trades combined: 167 trades, 63% win rate, profit factor 2.60
+
+The chart attached to the post shows a different :term:`backtest <Backtest>`: 2,329 long and short trades from 2018 to 2026, with a 53.2% win rate, a profit factor of 1.80 and a maximum drawdown of 4.6%. The post does not give its rules or say whether costs are included. There are only about 70 Gotobi dates a year, so this cannot be the simple one-trade-per-Gotobi-day strategy described in the text, and the chart should not be read as evidence for it.
+
+Our reading: the paper's sample is small, and the rules were chosen and tested on the same three years, so the results need :term:`out-of-sample testing <Out-of-sample testing>`. The paper reports no Sharpe ratio or drawdown. The authors themselves treat the effect as an arbitrage opportunity that exists only while companies keep the payment custom.
+
+By Quantom (`@thequantom_ <https://x.com/thequantom_>`__), December 24, 2026.
+
+`Read the post <https://x.com/thequantom_/status/2136181599448260818>`__.

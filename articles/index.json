@@ -6180,6 +6180,18 @@
     "short_description": "Simplified Chinese working paper shared as page screenshots on X (the PDF adds an English translation of the abstract). Using 2026 one-minute data for Binance's XAU and PAXG gold perpetuals, it reverse-engineers all 1,636 funding settlements, showing a ±0.05% dead band where funding is a fixed interest payment, and finds that basis deviations mean-revert with a 2.6–3.0 hour half-life. Spot does most of the correcting: the XAU perpetual takes only 16% of the 4-hour adjustment (PAXG 40%), funding acts mostly as a pre-settlement repositioning effect, and the XAU perpetual's weekend move explains the Monday FX opening gap with R² = 0.72."
   },
   {
+    "title": "Gotobi Strategy Explained",
+    "authors": "Quantom (@thequantom_)",
+    "publication_year": 2026,
+    "download_page": "https://x.com/thequantom_/status/2136181599448260818",
+    "source_file": "market-microstructure.rst",
+    "included_in_index_at": "2026-12-25",
+    "filename": "gotobi-strategy-explained.pdf",
+    "downloaded_at": "2026-12-25",
+    "download_failure_reason": null,
+    "short_description": "X post on a USD/JPY calendar effect: Japanese importers buy dollars on dates divisible by five, which tends to lift the rate into the 9:55 a.m. Tokyo fix. Buying at 3:00 and selling at 9:55 won 60% of trades on those days in 2018-2020, against 41% on other days; the figures match a 2023 paper by Bessho, Sugimoto and Suzuki (arXiv:2301.13204). The attached 2018-2026 backtest chart covers a different, unexplained set of 2,329 long and short trades."
+  },
+  {
     "title": "HFT Alpha Research 101",
     "authors": "Quant Arb (The Quant Stack)",
     "publication_year": 2026,
