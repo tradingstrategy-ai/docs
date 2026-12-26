@@ -496,3 +496,82 @@ These are peak conditions, not typical returns. Offsetting positions still carry
 By Quant Arb, `The Quant Stack <https://www.algos.org/>`__, May 19, 2025. This is a paid post: the full text needs a subscription.
 
 `Read the blog post <https://www.algos.org/p/easy-alpha-portfolio-5-strategies>`__.
+
+Distilling Hyperliquid Wallets: Top 20 Weekend Strategy Variants by Sharpe
+--------------------------------------------------------------------------
+
+An X post by kirua (@aquipongoalgo2) with one bar chart and no explanation of its labels. The title above is ours. In the replies, kirua describes the project as finding systematic trading wallets on :term:`Hyperliquid` that do not depend on VIP fee tiers, and working out how they trade. The chart, "Top 20 by Sharpe (shipped research dumps)", ranks 20 variants of what looks like one strategy, with :term:`Sharpe` ratios from about 6.5 to 7.7. The trades are "mainly weekend trades" and, kirua says, not high-frequency.
+
+Our summary: the labels suggest a trade on how far each market moves over the weekend, mostly measured relative to a stock index. XYZ100 is trade.xyz's :term:`perpetual future <Perpetual future>` on an index similar to the Nasdaq-100, which trades on Hyperliquid through the weekend. The traded markets may therefore be stock perpetuals, but the post does not list them. The type of strategy is also not stated. It could bet on weekend moves reversing or continuing, and it could be market-neutral or directional.
+
+The author's history gives little help. kirua's X posts are mostly about crypto market data, trading infrastructure and market making, and we found no earlier post on this strategy or its labels. The strategies also belong to the wallet owners, not to kirua, who says they discussed details with one of them.
+
+**What the labels likely mean.** The author does not define any of the labels. The meanings below are our interpretation, based on the chart and on a small results table kirua posted in a reply. The last column is how confident we are in each.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 20 65 15
+
+   * - Label
+     - Likely meaning
+     - Confidence
+   * - W
+     - The weekend move of a market, used as the raw signal. kirua says these are "mainly weekend trades", and the turnover fits about one round trip per weekend. The letter itself is not explained.
+     - Medium
+   * - Wres
+     - The residual of W: the part of the move left after removing the index's own move (see :term:`residualisation`). The top label spells this out as "Residual signal vs XYZ100".
+     - High
+   * - XYZ100
+     - trade.xyz's perpetual future on an index similar to the Nasdaq-100. It is used both to calculate the residual and as the hedge.
+     - High
+   * - k2, k3, k5, k10
+     - Trade only the k markets with the strongest signals. In the reply table, the number of legs divided by :term:`turnover` is exactly 2, 5 and 10 for the k2, k5 and k10 rows. This fits k markets with entry and exit counted as separate legs, but also k longs plus k shorts, so it does not show whether the trade is market-neutral.
+     - High
+   * - hedged / unhedged
+     - With or without an offsetting XYZ100 position.
+     - High
+   * - 5bp
+     - A flat trading cost of 5 :term:`basis points <Basis point>`.
+     - High
+   * - liquid, sp<=10bp
+     - Only liquid markets, with a bid-ask spread of at most 10 basis points.
+     - High
+   * - z
+     - All markets, weighted by z-score, instead of a fixed number of names. These rows have the most legs, 1,990.
+     - Medium
+   * - WF
+     - :term:`Walk-forward analysis`.
+     - Medium
+   * - res_h
+     - "Residual, hedged". The chart cuts this label off. The reply table shows it as "\|Wres\|≥50", so it probably trades only when the residual is at least 50 basis points.
+     - Medium
+   * - impact, impact-spread costs
+     - Costs based on the :term:`price impact <Price impact>` of a realistic order size instead of a flat 5 basis points.
+     - Medium
+   * - +2h
+     - A two-hour delay or shift in the trade time. The reference time is not given.
+     - Medium
+   * - MAIN
+     - The main test setup, as opposed to the "robustness" variants.
+     - Medium
+   * - J4
+     - Unknown. It may be an internal name for another setup.
+     - Low
+
+Key metrics from the reply table:
+
+- res_h hedged, \|Wres\|≥50: Sharpe 7.69, turnover 108.2x, 1,016 legs
+- WF +2h hedged Wres, k10: Sharpe 7.48, turnover 90x, 900 legs
+- WF +2h unhedged Wres, z: Sharpe 7.44, turnover 106x, 1,990 legs
+- WF +2h hedged Wres, z: Sharpe 7.38, turnover 106x, 1,990 legs
+- WF +2h hedged Wres, k5: Sharpe 7.02, turnover 104x, 520 legs
+- WF +2h unhedged W, z: Sharpe 6.64, turnover 106x, 1,990 legs
+- WF +2h hedged Wres, k2: Sharpe 6.58, turnover 108x, 216 legs
+
+Residual signals fill the top seven places and 15 of the 20. The index hedge changes little for the z version (7.38 with it, 7.44 without) but more for k10 (7.48 against about 6.6). Eight "robustness" variants, with different cost and liquidity settings, score about 6.5 to 6.9, but any that did worse would not appear in a top-20 chart.
+
+Our reading: treat the numbers with caution. kirua says the turnover covers the whole period and that weekend turnover is typically about 2x. If that is per weekend, a total of 90x to 108x implies only about 45 to 54 weekends, or roughly one year. With so few observations, the gaps between the 20 variants are well within noise. The chart shows only the best 20 of an unstated number of tests, and the wallets were presumably picked because they did well, which adds :term:`survivorship bias <Survivorship bias>`. kirua also says these are the wallets' "live sharpes not my sims", but labels such as walk-forward, flat 5bp costs and hedged versus unhedged look like backtest settings. The post does not explain the difference. It gives no returns, drawdowns, capacity, wallet addresses or code.
+
+By kirua (`@aquipongoalgo2 <https://x.com/aquipongoalgo2>`__), December 25, 2026.
+
+`Read the post <https://x.com/aquipongoalgo2/status/2136570626576208342>`__.

@@ -3432,6 +3432,18 @@
     "short_description": null
   },
   {
+    "title": "Distilling Hyperliquid Wallets: Top 20 Weekend Strategy Variants by Sharpe",
+    "authors": "kirua (@aquipongoalgo2)",
+    "publication_year": 2026,
+    "download_page": "https://x.com/aquipongoalgo2/status/2136570626576208342",
+    "source_file": "cryptocurrency.rst",
+    "included_in_index_at": "2026-12-26",
+    "filename": "distilling-hyperliquid-wallets-top-20-weekend-strategy-variants-by-sharpe.pdf",
+    "downloaded_at": "2026-12-26",
+    "download_failure_reason": null,
+    "short_description": "X post with a bar chart ranking 20 variants of a weekend trading strategy inferred from systematic Hyperliquid wallets, with Sharpe ratios of about 6.5 to 7.7. The labels suggest signals based on each market's weekend move, mostly after removing the move of the XYZ100 index perpetual, but the post does not say whether the strategy is reversal or continuation, or market-neutral or directional. The entry interprets the unexplained labels and notes that turnover implies only about one year of weekends."
+  },
+  {
     "title": "Diversification Evidence of Bitcoin and Gold from Wavelet Analysis",
     "authors": "Md Fahim Bhuiyan (Bhuiyan, Husain, Zhang)",
     "publication_year": 2023,
@@ -12550,18 +12562,6 @@
     "downloaded_at": "2026-05-18",
     "download_failure_reason": null,
     "short_description": null
-  },
-  {
-    "title": "Distilling Hyperliquid Wallets: Top 20 Weekend Strategy Variants by Sharpe",
-    "authors": "kirua (@aquipongoalgo2)",
-    "publication_year": 2026,
-    "download_page": "https://x.com/aquipongoalgo2/status/2136570626576208342",
-    "source_file": "statistical-arbitrage.rst",
-    "included_in_index_at": "2026-12-26",
-    "filename": "distilling-hyperliquid-wallets-top-20-weekend-strategy-variants-by-sharpe.pdf",
-    "downloaded_at": "2026-12-26",
-    "download_failure_reason": null,
-    "short_description": "X post with a bar chart ranking 20 variants of a weekend long-short strategy inferred from systematic Hyperliquid wallets, with Sharpe ratios of about 6.5 to 7.7. The labels suggest signals based on each market's weekend move, mostly after removing the move of the XYZ100 index perpetual. The entry interprets the unexplained labels and notes that turnover implies only about one year of weekends."
   },
   {
     "title": "Diversified Statistical Arbitrage: Dynamically Combining Mean Reversion and Momentum Strategies",
