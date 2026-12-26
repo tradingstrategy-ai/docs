@@ -504,7 +504,7 @@ An X post by kirua (@aquipongoalgo2) with one bar chart and no explanation of it
 
 Our summary: the labels suggest a trade on how far each market moves over the weekend, mostly measured relative to a stock index. XYZ100 is trade.xyz's :term:`perpetual future <Perpetual future>` on an index similar to the Nasdaq-100, which trades on Hyperliquid through the weekend. The traded markets may therefore be stock perpetuals, but the post does not list them. The type of strategy is also not stated. It could bet on weekend moves reversing or continuing, and it could be market-neutral or directional.
 
-The author's history gives little help. kirua's X posts are mostly about crypto market data, trading infrastructure and market making, and we found no earlier post on this strategy or its labels. The strategies also belong to the wallet owners, not to kirua, who says they discussed details with one of them.
+The author's history gives little help. Keyword searches of kirua's X posts turned up casual chat and some posts on crypto market data, trading infrastructure and market making, but no earlier post on this strategy or its labels. The strategies also belong to the wallet owners, not to kirua, who says they discussed details with one of them.
 
 **What the labels likely mean.** The author does not define any of the labels. The meanings below are our interpretation, based on the chart and on a small results table kirua posted in a reply. The last column is how confident we are in each.
 
