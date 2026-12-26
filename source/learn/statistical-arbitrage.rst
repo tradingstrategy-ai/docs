@@ -844,21 +844,57 @@ An X post by kirua (@aquipongoalgo2) with one bar chart and no explanation of it
 
 Our summary: the labels suggest a long-short trade on how far each market moves over the weekend compared with a stock index. XYZ100 is trade.xyz's :term:`perpetual future <Perpetual future>` on an index similar to the Nasdaq-100, which trades on Hyperliquid through the weekend. This suggests that the traded markets are mostly stock perpetuals. Neither the post nor the replies we read say whether the strategy bets on weekend moves reversing or continuing, or give the entry and exit times.
 
-The label meanings below are our interpretation, not the author's definitions. The first five are well supported by the chart and by a small results table kirua posted in a reply:
+**What the labels likely mean.** The author does not define any of the labels. The meanings below are our interpretation, based on the chart and on a small results table kirua posted in a reply. The last column is how confident we are in each.
 
-- **W**: the weekend move of a market, used as the raw signal.
-- **Wres**: the weekend residual, meaning the part of the move left after removing the index's own move (see :term:`residualisation`). The top label spells this out as "Residual signal vs XYZ100".
-- **k2, k3, k5, k10**: hold the k markets with the strongest signals on each side, long and short. In the reply table, the number of legs divided by :term:`turnover` is exactly 2, 5 and 10 for the k2, k5 and k10 rows, which fits k longs and k shorts opened and closed once per weekend.
-- **hedged / unhedged**: with or without an offsetting XYZ100 position.
-- **5bp**: a flat trading cost of 5 :term:`basis points <Basis point>`.
-- **z**: probably all markets, weighted by z-score, instead of a fixed number of names. These rows have the most legs, 1,990.
-- **WF**: probably :term:`walk-forward analysis <Walk-forward analysis>`.
-- **res_h**: probably "residual, hedged". The chart cuts this label off; the reply table shows it as "\|Wres\|≥50", so it probably trades only when the residual is at least 50 basis points.
-- **impact-spread costs**: probably costs based on the :term:`price impact <Price impact>` of a realistic order size instead of a flat 5 basis points.
-- **liquid, sp<=10bp**: only liquid markets, with a bid-ask spread of at most 10 basis points.
-- **+2h**: probably a two-hour delay or shift in the trade time. The reference time is not given.
-- **MAIN**: probably the main test setup, as opposed to the "robustness" variants.
-- **J4**: unknown. It may be an internal name for another setup.
+.. list-table::
+   :header-rows: 1
+   :widths: 20 65 15
+
+   * - Label
+     - Likely meaning
+     - Confidence
+   * - W
+     - The weekend move of a market, used as the raw signal. kirua says these are "mainly weekend trades".
+     - High
+   * - Wres
+     - The weekend residual: the part of the move left after removing the index's own move (see :term:`residualisation`). The top label spells this out as "Residual signal vs XYZ100".
+     - High
+   * - XYZ100
+     - trade.xyz's perpetual future on an index similar to the Nasdaq-100. It is used both to calculate the residual and as the hedge.
+     - High
+   * - k2, k3, k5, k10
+     - Hold the k markets with the strongest signals on each side, long and short. In the reply table, the number of legs divided by :term:`turnover` is exactly 2, 5 and 10 for the k2, k5 and k10 rows, which fits k longs and k shorts opened and closed once per weekend.
+     - High
+   * - hedged / unhedged
+     - With or without an offsetting XYZ100 position.
+     - High
+   * - 5bp
+     - A flat trading cost of 5 :term:`basis points <Basis point>`.
+     - High
+   * - liquid, sp<=10bp
+     - Only liquid markets, with a bid-ask spread of at most 10 basis points.
+     - High
+   * - z
+     - All markets, weighted by z-score, instead of a fixed number of names. These rows have the most legs, 1,990.
+     - Medium
+   * - WF
+     - :term:`Walk-forward analysis`.
+     - Medium
+   * - res_h
+     - "Residual, hedged". The chart cuts this label off. The reply table shows it as "\|Wres\|≥50", so it probably trades only when the residual is at least 50 basis points.
+     - Medium
+   * - impact, impact-spread costs
+     - Costs based on the :term:`price impact <Price impact>` of a realistic order size instead of a flat 5 basis points.
+     - Medium
+   * - +2h
+     - A two-hour delay or shift in the trade time. The reference time is not given.
+     - Medium
+   * - MAIN
+     - The main test setup, as opposed to the "robustness" variants.
+     - Medium
+   * - J4
+     - Unknown. It may be an internal name for another setup.
+     - Low
 
 Key metrics from the reply table:
 
