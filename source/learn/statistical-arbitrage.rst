@@ -836,3 +836,44 @@ The evidence is anecdotal. The author mentions a former firm earning six figures
 By Quant Arb, `The Quant Stack <https://www.algos.org/>`__, September 22, 2025. This is a paid post: the full text needs a subscription.
 
 `Read the blog post <https://www.algos.org/p/finding-arbitrage-opportunities>`__.
+
+Distilling Hyperliquid Wallets: Top 20 Weekend Strategy Variants by Sharpe
+--------------------------------------------------------------------------
+
+An X post by kirua (@aquipongoalgo2) with one bar chart and no explanation of its labels. The title above is ours. In the replies, kirua describes the project as finding systematic trading wallets on :term:`Hyperliquid` that do not depend on VIP fee tiers, and working out how they trade. The chart, "Top 20 by Sharpe (shipped research dumps)", ranks 20 variants of what looks like one strategy, with :term:`Sharpe` ratios from about 6.5 to 7.7. The trades are "mainly weekend trades" and, kirua says, not high-frequency.
+
+Our summary: the labels suggest a long-short trade on how far each market moves over the weekend compared with a stock index. XYZ100 is trade.xyz's :term:`perpetual future <Perpetual future>` on an index similar to the Nasdaq-100, which trades on Hyperliquid through the weekend. This suggests that the traded markets are mostly stock perpetuals. Neither the post nor the replies we read say whether the strategy bets on weekend moves reversing or continuing, or give the entry and exit times.
+
+The label meanings below are our interpretation, not the author's definitions. The first five are well supported by the chart and by a small results table kirua posted in a reply:
+
+- **W**: the weekend move of a market, used as the raw signal.
+- **Wres**: the weekend residual, meaning the part of the move left after removing the index's own move (see :term:`residualisation`). The top label spells this out as "Residual signal vs XYZ100".
+- **k2, k3, k5, k10**: hold the k markets with the strongest signals on each side, long and short. In the reply table, the number of legs divided by :term:`turnover` is exactly 2, 5 and 10 for the k2, k5 and k10 rows, which fits k longs and k shorts opened and closed once per weekend.
+- **hedged / unhedged**: with or without an offsetting XYZ100 position.
+- **5bp**: a flat trading cost of 5 :term:`basis points <Basis point>`.
+- **z**: probably all markets, weighted by z-score, instead of a fixed number of names. These rows have the most legs, 1,990.
+- **WF**: probably :term:`walk-forward analysis <Walk-forward analysis>`.
+- **res_h**: probably "residual, hedged". The chart cuts this label off; the reply table shows it as "\|Wres\|≥50", so it probably trades only when the residual is at least 50 basis points.
+- **impact-spread costs**: probably costs based on the :term:`price impact <Price impact>` of a realistic order size instead of a flat 5 basis points.
+- **liquid, sp<=10bp**: only liquid markets, with a bid-ask spread of at most 10 basis points.
+- **+2h**: probably a two-hour delay or shift in the trade time. The reference time is not given.
+- **MAIN**: probably the main test setup, as opposed to the "robustness" variants.
+- **J4**: unknown. It may be an internal name for another setup.
+
+Key metrics from the reply table:
+
+- res_h hedged, \|Wres\|≥50: Sharpe 7.69, turnover 108.2x, 1,016 legs
+- WF +2h hedged Wres, k10: Sharpe 7.48, turnover 90x, 900 legs
+- WF +2h unhedged Wres, z: Sharpe 7.44, turnover 106x, 1,990 legs
+- WF +2h hedged Wres, z: Sharpe 7.38, turnover 106x, 1,990 legs
+- WF +2h hedged Wres, k5: Sharpe 7.02, turnover 104x, 520 legs
+- WF +2h unhedged W, z: Sharpe 6.64, turnover 106x, 1,990 legs
+- WF +2h hedged Wres, k2: Sharpe 6.58, turnover 108x, 216 legs
+
+Residual signals fill the top seven places and 15 of the 20. The index hedge changes little for the z version (7.38 with it, 7.44 without) but more for k10 (7.48 against about 6.6). Eight "robustness" variants, with different cost and liquidity settings, score about 6.5 to 6.9, but any that did worse would not appear in a top-20 chart.
+
+Our reading: treat the numbers with caution. kirua says a weekend's turnover is typically about 2x, so a total of 90x to 108x implies only about 45 to 54 weekends, or roughly one year. With so few observations, the gaps between the 20 variants are well within noise. The chart shows only the best 20 of an unstated number of tests, and the wallets were presumably picked because they did well, which adds :term:`survivorship bias <Survivorship bias>`. kirua also says these are the wallets' "live sharpes not my sims", but labels such as walk-forward, flat 5bp costs and hedged versus unhedged look like backtest settings. The post does not explain the difference. It gives no returns, drawdowns, capacity, wallet addresses or code.
+
+By kirua (`@aquipongoalgo2 <https://x.com/aquipongoalgo2>`__), December 25, 2026.
+
+`Read the post <https://x.com/aquipongoalgo2/status/2136570626576208342>`__.
