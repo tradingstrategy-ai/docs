@@ -1836,6 +1836,18 @@
     "short_description": "Rob Carver argues that even careful walk-forward backtests remain contaminated by tacit fitting (only testing ideas you already know work) and implicit fitting (killing ideas after seeing results). His True Backtesting protocol makes backtests symmetric, flipping the sign of rules that lost money before optimisation, and write-only, so rules are never removed and only reweighted. An S&P 500 futures example with 28 EWMAC pairs and carry shows mean reversion being learnt at fast speeds and carry being kept at a small weight instead of dropped."
   },
   {
+    "title": "Model Market Impact with Measured Data (Aperiodic)",
+    "authors": "NautilusTrader (Nautech Systems)",
+    "publication_year": null,
+    "download_page": "https://nautilustrader.io/docs/latest/tutorials/backtest_measured_impact_aperiodic/",
+    "source_file": "backtesting.rst",
+    "included_in_index_at": "2026-12-28",
+    "filename": "model-market-impact-with-measured-data-aperiodic.pdf",
+    "downloaded_at": "2026-12-28",
+    "download_failure_reason": null,
+    "short_description": "NautilusTrader tutorial that builds a custom market-order fill model from hourly Aperiodic impact and slippage measurements for Binance’s tokenized Tesla perpetual. On identical orders, modeled impact rises from 1.04 to 31.79 basis points across the tested sizes while default fills stay near one tick. The largest order exceeds median hourly traded volume and illustrates the risk of extrapolating the model."
+  },
+  {
     "title": "Monday NQ Shorts When Friday's High Holds",
     "authors": "Jan - Algo Trader (@algojan)",
     "publication_year": 2026,

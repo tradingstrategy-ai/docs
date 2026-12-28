@@ -497,3 +497,14 @@ The article gives no performance figures or measurements of how large each error
 By Quant Arb, `The Quant Stack <https://www.algos.org/>`__, March 22, 2025. This is a paid post: the full text needs a subscription.
 
 `Read the blog post <https://www.algos.org/p/why-is-my-backtest-wrong>`__.
+
+Model Market Impact with Measured Data (Aperiodic)
+--------------------------------------------------
+
+This NautilusTrader tutorial uses three months of hourly Aperiodic data to model :term:`price impact <Price impact>` in a :term:`backtest <Backtest>` of Binance's tokenized Tesla :term:`perpetual <Perpetual future>`. The custom fill model starts at the recorded best bid or ask. It multiplies a measured price-impact slope by order quantity and uses observed slippage as a floor. It uses only completed hours and compares the same orders against NautilusTrader's default top-of-book fills.
+
+At order sizes of 10,000, 100,000 and 1,000,000 USDT, the custom model produces average impact of 1.04, 3.44 and 31.79 basis points beyond the best quote. Default fills stay between 0.24 and 0.28 basis points. The largest order exceeds median hourly traded volume, so that result illustrates extrapolation risk. The replay assumes immediate fills, leaves historical quotes unchanged and omits perpetual funding.
+
+By NautilusTrader (Nautech Systems).
+
+`Read the tutorial <https://nautilustrader.io/docs/nightly/tutorials/backtest_measured_impact_aperiodic/>`__.
