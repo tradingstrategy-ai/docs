@@ -4824,6 +4824,18 @@
     "short_description": "Continuous-time Stackelberg equilibrium between a monopolist market maker and an informed trader who knows the asset's drift, solved numerically with neural-network FBSDE methods. Inventory skew partly substitutes for buying the signal, because informed trades move the market maker's inventory and thus her quotes. Quoting on the signal leaks it to a noisily informed trader, so its value can fall to zero."
   },
   {
+    "title": "Market-Making Bot Fully Exposed: Polymarket Bitcoin and Ethereum Strike Ladders",
+    "authors": "财经老王 (@linda6248130564), Matys (@herman_m8)",
+    "publication_year": 2026,
+    "download_page": "https://x.com/linda6248130564/status/2137107475614843233",
+    "source_file": "liquidity-provision.rst",
+    "included_in_index_at": "2026-12-28",
+    "filename": "market-making-bot-fully-exposed-polymarket-strike-ladders.pdf",
+    "downloaded_at": "2026-12-28",
+    "download_failure_reason": null,
+    "short_description": "X post on a reverse-engineered Polymarket bot that quotes both sides of Bitcoin and Ethereum strike markets and made about $248,000 after fees in 23 months. Public wallet data confirms the totals, but the quoted $63M volume counts contracts, not dollars. By our arithmetic, over half of the position profit came from markets where only one side was filled, not from locked Yes/No pairs."
+  },
+  {
     "title": "Opportunity Costs and Profitability: Insights into LP Behavior",
     "authors": null,
     "publication_year": null,

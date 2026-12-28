@@ -328,3 +328,58 @@ The advice draws on the author's experience. No data, backtest or performance fi
 By Quant Arb, `The Quant Stack <https://www.algos.org/>`__, November 18, 2025. This is a paid post: the full text needs a subscription.
 
 `Read the blog post <https://www.algos.org/p/advanced-options-market-making>`__.
+
+Market-Making Bot Fully Exposed: Polymarket Bitcoin and Ethereum Strike Ladders
+-------------------------------------------------------------------------------
+
+A Chinese-language X post by 财经老王 (@linda6248130564) from 27 December 2026 on a reverse-engineered :term:`market making <Market making>` bot. The bot trades Polymarket's Bitcoin and Ethereum price markets, such as "Bitcoin above $88,000 on this date". The post says it made $247,900 after fees in 23 months, with 22 of them profitable, and credits most of the profit to very cheap contracts. It warns that copying the published logic does not guarantee a profit, because unsold inventory and sharp price moves can consume it. X's automatic translation calls these "daily futures", which is wrong: they are yes/no contracts that pay $1 or nothing.
+
+The two attached images are in English. They are a strategy specification and a replication guide first posted by `Matys (@herman_m8) <https://x.com/herman_m8/status/2136137635621896343>`__ on 24 December, whom the Chinese post does not name. An `earlier thread by Matys <https://x.com/herman_m8/status/2136030476871581718>`__ has a third page with more detail. The quoting rules are Matys's reconstruction from public trades, not the operator's code.
+
+**Strategy logic**
+
+1. **List the ladder.** Each day has many markets on the same coin at different strike prices. The bot trades 14,667 markets across 2,119 such ladders.
+2. **Price each strike.** Yes is valued as a digital :term:`option <Options>`: the probability N(d2) that the price ends above the strike, given the spot price, recent volatility and time left.
+3. **Bid on both sides.** The bot bids for Yes and for No around that value. One of the two always pays $1, so an equal number of each bought for 99 cents in total earns 1 cent wherever Bitcoin goes.
+4. **Manage inventory.** The guide suggests shifting both quotes against the current position (Avellaneda-Stoikov), pulling quotes when spot moves more than 0.3% in 60 seconds, and risking at most 1% of the bankroll per strike. These settings are suggestions, not observed behaviour.
+5. **Repeat in small size.** The median position is $184, over 585,866 fills.
+
+**What the images show**
+
+- **Profit**: $276,849 from trading, minus $58,634 in fees, plus $29,635 in rebates and rewards, gives $247,851 to 22 December 2026.
+- **By entry price**: contracts bought under 5 cents cost $118,000 and made $499,500. Contracts bought at 95 cents or more cost $14.0 million and lost $284,800. In between, the result was close to zero. The $499,500 is profit, not money returned as the Chinese post puts it.
+- **By pair cost**: the bot held both sides in 9,215 markets at a median cost of 99.2 cents. Pairs under $1 made $174,500. The 3,523 pairs that cost $1 or more lost $77,300.
+- **Losses**: the only losing month was June 2026 (-$6,700). The :term:`maximum drawdown <Maximum Drawdown>` was $21,100, in one day, on 19-20 August 2026. The largest loss on a single position was only $3,309.
+
+Our summary: "buy both sides for less than $1" explains less than half of the profit.
+
+- **One-sided markets matter more.** Matys's tables add up to about $202,600 of position profit, of which markets with both sides held made $97,200. By subtraction, about $105,400 came from the 5,452 markets where only one side was filled. Those are directional positions, not a locked spread.
+- **Cheap contracts are not a strategy on their own.** They are often the other half of an expensive position. In the worked example, Yes bought at 94.75 cents lost $2,413 while No bought at 0.22 cents made $3,079. Prices that far apart suggest the two sides were filled at different times, as Bitcoin moved towards the strike.
+- **Many cheap contracts were probably sold early.** 44.7% of them were profitable, far more than a price under 5 cents implies if they were all held to the end.
+- **The main danger is a fast move.** Quicker traders hit the stale quotes. All strikes depend on the same coin, so many small positions can lose together, which fits a $21,100 daily loss when no single position lost more than $3,309.
+
+**Checked against public data**
+
+We compared the claims with Polymarket's public data for `the wallet <https://polymarket.com/@0xdb5>`__ on 28 December 2026. The profit after fees ($250,600 by then), the 22 profitable months, the June loss and the August drawdown all match. The breakdowns by entry price and pair cost are Matys's, and we did not recompute them. Two points need correcting or adding:
+
+- **The "$63.0M volume" counts contracts, not dollars.** The dollar volume is about $36.5 million, so the bot kept about 0.69 cents per dollar traded, not 0.39.
+- **The profit is recent.** All of 2025 made about $35,500, while November and December 2026 made about $73,000, or 29% of the total.
+
+**Comments**
+
+- 0x moss (@Y00_Y71) argues that strategies which win every month often just postpone tail risk, and asks about the losing month and the drawdown. `黄东尼 (@donnywongbtc) <https://x.com/donnywongbtc/status/2137118843403153698>`__ also finds the losses more interesting than the gains. The second image answers the question of size: the August loss was about 13% of the profit made up to then.
+- One reply calls the post fake without giving a reason. The wallet and its totals are real.
+- Under Matys's thread, Jacob (@_Aletheion) asks what happens if the bot skips the 95-cent side and keeps only the cheap one. We saw no answer, and the images do not test it.
+- EagleVision (@EagleVisions) asks how the bot survives a crash or a rally without pullbacks. The images offer only the suggested quote-pulling rule.
+
+Our caveats:
+
+- The bot's capital is not disclosed, so there is no percentage return or :term:`Sharpe` ratio, and the drawdown cannot be compared with the money at risk.
+- The guide recommends :term:`maker orders <Maker order>` only, but the bot paid $58,600 in fees that the guide says only :term:`takers <Taker order>` pay. The real bot therefore crosses the spread at times, and a maker-only copy is a different strategy.
+- The N(d2) formula fits "above" markets. "Reach" and "dip" markets pay if the price touches a level at any time, which is more likely than ending beyond it, so they need a different formula.
+- One wallet with a good record was picked after the fact, and the edge depends on speed and queue position that the images do not measure.
+- The author's replies under the post include referral links to Polymarket and other trading services, marked as paid partnerships.
+
+By 财经老王 (`@linda6248130564 <https://x.com/linda6248130564>`__). Original analysis by Matys (`@herman_m8 <https://x.com/herman_m8>`__).
+
+`Read the post <https://x.com/linda6248130564/status/2137107475614843233>`__.
