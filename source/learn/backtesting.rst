@@ -508,3 +508,44 @@ At order sizes of 10,000, 100,000 and 1,000,000 USDT, the custom model produces 
 By NautilusTrader (Nautech Systems).
 
 `Read the tutorial <https://nautilustrader.io/docs/nightly/tutorials/backtest_measured_impact_aperiodic/>`__.
+
+Five Statistical Tests to Run Before Trusting a Backtest Sharpe Ratio
+---------------------------------------------------------------------
+
+An X post by 0xQuant (@0xQuantropic) from 28 December 2026 arguing that a high :term:`Sharpe` ratio in a :term:`backtest` means little on its own. If you try 100 strategy variants on historical Hyperliquid, Binance or Polymarket data, the post says, pure noise can produce a Sharpe above 3. It lists five checks to run before deploying a bot. The post has no title; the heading here is ours.
+
+1. **Probabilistic Sharpe ratio (PSR).** The :term:`probability that the true Sharpe exceeds a benchmark <Probabilistic Sharpe ratio>`, given the sample size, skewness and kurtosis of the returns.
+2. **Deflated Sharpe ratio (DSR).** :term:`PSR with a higher hurdle <Deflated Sharpe ratio>` that rises with the number of variants tried. The post says a Sharpe of 2.8 picked from 200 variants is often indistinguishable from noise.
+3. **Probability of backtest overfitting (PBO).** Split the history into blocks with :term:`combinatorially symmetric cross-validation` and count how often the in-sample winner ranks below the median out of sample. The post treats a :term:`PBO <Probability of backtest overfitting>` above 30-50% as a sign of curve fitting.
+4. **Minimum track record length (MinTRL).** The number of observations needed to conclude, at 95% confidence, that the Sharpe is above zero. The post contrasts this with adding capital after a three-week hot streak.
+5. **Stationary bootstrap and White's Reality Check.** Resample the history in blocks of random length, so that volatility clustering is not destroyed as it is by plain shuffling, then test whether the best model is better than luck given everything that was searched.
+
+Our summary: this is a useful checklist, but it contains no code, data or worked example. The five tests answer two different questions. PSR and MinTRL ask whether one track record is long enough. DSR, PBO and the Reality Check ask whether the winner was simply the luckiest of many attempts. A strategy found by a parameter sweep needs the second group, because passing PSR alone says nothing about :term:`overfitting`.
+
+**Checking the numbers**
+
+We calculated how often skill-free strategies look good, assuming independent variants and normally distributed returns:
+
+- **100 variants**: the chance that the best one shows an annualised Sharpe of 3 or more is about 82% with six months of data, 13% with one year and 0.1% with two years. The post's claim therefore holds for short histories, not in general.
+- **200 variants**: the best one reaches 2.8 about 40% of the time with one year of data, but less than 1% of the time with two years.
+- **Track record length**: with daily returns, confirming a positive Sharpe at 95% confidence takes about 2.7 years if the measured Sharpe is 1, and about 3 months if it is 3.5. Changing to skewed, fat-tailed returns (skewness -1, kurtosis 10) adds only about 6% and 22%. The need for years of data comes mostly from a modest Sharpe, not from fat tails.
+
+**Comments**
+
+- Eddie Hopkins (@EdFH1992) prefers block bootstrapping with varied block lengths, and calls the deflated Sharpe more academic.
+- quant_rick (@quant_rick\_) considers any Sharpe substantially above 1 to be a temporary fit to the market regime.
+- 0xQuant agrees in a reply that a sustained live Sharpe of 3 is rare.
+
+Our caveats:
+
+- The Reality Check compares the best model with a benchmark, such as holding cash, while accounting for all the models tried. It does not show that the best model beats every alternative, as the post words it.
+- DSR and the Reality Check are only as honest as the list of trials. Discarded variants must be counted, and similar variants should be reduced to an :term:`effective number of independent trials`.
+- A PBO of 50% is roughly what choosing at random would give. The 30% threshold is the post's own rule of thumb. PBO is also relative: a low value does not mean the strategy makes money.
+- None of these tests detects look-ahead bias, missing trading costs or unrealistic fills. They complement :term:`walk-forward analysis` rather than replace it.
+- The post gives no source for its statement that quant desks run these five tests.
+
+Original papers: `The Deflated Sharpe Ratio <https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2460551>`__ and `The Probability of Backtest Overfitting <https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2326253>`__, both also covered on this page, `The Stationary Bootstrap <https://doi.org/10.1080/01621459.1994.10476870>`__ by Politis and Romano, and `A Reality Check for Data Snooping <https://doi.org/10.1111/1468-0262.00152>`__ by White.
+
+By 0xQuant (`@0xQuantropic <https://x.com/0xQuantropic>`__).
+
+`Read the post <https://x.com/0xQuantropic/status/2137571642788450789>`__.

@@ -1752,6 +1752,18 @@
     "short_description": null
   },
   {
+    "title": "Five Statistical Tests to Run Before Trusting a Backtest Sharpe Ratio",
+    "authors": "0xQuant (@0xQuantropic)",
+    "publication_year": 2026,
+    "download_page": "https://x.com/0xQuantropic/status/2137571642788450789",
+    "source_file": "backtesting.rst",
+    "included_in_index_at": "2026-12-29",
+    "filename": "five-statistical-tests-to-run-before-trusting-a-backtest-sharpe-ratio.pdf",
+    "downloaded_at": "2026-12-29",
+    "download_failure_reason": null,
+    "short_description": "X post listing five checks to run before trusting a backtest Sharpe ratio: probabilistic Sharpe, deflated Sharpe, probability of backtest overfitting, minimum track record length, and the stationary bootstrap with White's Reality Check. By our calculation, the best of 100 skill-free variants reaches a Sharpe of 3 about 82% of the time on six months of data, but only 0.1% on two years."
+  },
+  {
     "title": "Fooled by Randomness, Over-fitting And Selection Bias",
     "authors": "Michael Harris",
     "publication_year": 2012,
