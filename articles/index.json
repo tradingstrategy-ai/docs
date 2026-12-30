@@ -14628,6 +14628,18 @@
     "short_description": null
   },
   {
+    "title": "USDJPY Bollinger Band Breakouts: 15-Year Backtest",
+    "authors": "Roberto Danilo Riccio (@RobertoDRiccio)",
+    "publication_year": 2026,
+    "download_page": "https://x.com/RobertoDRiccio/status/2138291310003978318",
+    "source_file": "trend-following.rst",
+    "included_in_index_at": "2026-12-31",
+    "filename": "usdjpy-bollinger-band-breakouts-15-year-backtest.pdf",
+    "downloaded_at": "2026-12-31",
+    "download_failure_reason": null,
+    "short_description": "X post with full entry and exit rules for a long-only USD/JPY breakout strategy on 15-minute bars, using a 190-bar Bollinger band and a 140-day moving average filter: 604 trades, profit factor 1.74, +270% return and 14.31% maximum drawdown since 2010. An independent rebuild in the replies gives a profit factor of 1.52 for the same years but 0.92 for 2002-2009, so the edge appears to depend on the market regime."
+  },
+  {
     "title": "Using Lower-Timeframe Exits to Improve Trend-Following Risk Management",
     "authors": "Pedma",
     "publication_year": null,

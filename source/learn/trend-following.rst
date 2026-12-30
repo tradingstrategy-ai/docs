@@ -738,3 +738,47 @@ Pavel cites `McLean and Pontiff (2016) <https://doi.org/10.1111/jofi.12365>`__, 
 By Lucas Joly.
 
 `Read more <https://lucas-joly-gh.github.io/trends-research/index.html>`__.
+
+USDJPY Bollinger Band Breakouts: 15-Year Backtest
+-------------------------------------------------
+
+An X post by Roberto Danilo Riccio (@RobertoDRiccio) with complete entry and exit rules for a long-only :term:`breakout <Breakout trading>` strategy on the USD/JPY exchange rate, and a :term:`backtest` from January 2010 to early 2026. The post reports a 270% return with a 14.31% :term:`maximum drawdown <Maximum Drawdown>`. In the replies, another trader rebuilds the strategy, gets similar results for the same years, and finds that it lost money from 2002 to 2009. The post has no title; the heading here is ours.
+
+**Strategy rules**
+
+1. Use 15-minute bars and trade the long side only.
+2. Buy when a bar closes above the upper :term:`Bollinger band <Bollinger bands>` (190 bars, 2 standard deviations) and above the 140-day simple :term:`moving average <Moving average>`.
+3. Exit when a bar closes below the middle band, which is the 190-bar average, or about two trading days of prices.
+4. Set the :term:`position size <Position sizing>` from the 14-day :term:`Average True Range <Average True Range (ATR)>`, so that positions are smaller when the market is volatile. The post does not give the risk per trade.
+
+Our summary: this is a simple :term:`trend-following` system. It waits for an unusually strong move in the direction of the long-term trend and holds until the move fades. Most trades lose, and the profit comes from winners that are on average 2.3 times as large as the losers. The equity curve shows this clearly: long flat stretches are interrupted by a few sharp jumps.
+
+**Key metrics**
+
+- 604 trades, about 38 a year
+- Win rate 43.54%, profit factor 1.74. These agree with the stated 2.3 ratio of average win to average loss
+- Return +269.90%, or about 8.5% a year by our calculation
+- Maximum equity drawdown 14.31%
+- :term:`Sharpe` ratio 2.56 as shown on the chart, which we would not rely on. A return of 8.5% a year with a Sharpe of 2.56 implies yearly volatility of only about 3.3%, which is hard to reconcile with a 14% drawdown. The post does not say how it was calculated
+
+**Insights from the discussion**
+
+- **The result can be approximately reproduced.** `Rules Before Data (@RulesBeforeData) <https://x.com/RulesBeforeData/status/2138348287954387150>`__ rebuilt the rules on separate data and got 671 trades and a profit factor of 1.52 since 2010, while having to guess the sizing and costs. This suggests that the rules are described honestly, but with a thinner margin than the post shows.
+- **It failed on earlier data.** The same rebuild gives a profit factor of 0.92 for 2002 to 2009, which is a loss. This is the most useful information in the thread, because those years played no part in the design.
+- **How the rules were developed.** The author `replies <https://x.com/RobertoDRiccio/status/2138349955727134898>`__ that 2010 to 2017 was the :term:`in-sample <In-sample testing>` period and everything later was :term:`out-of-sample <Out-of-sample testing>`. The original post does not mention this split. Reading the chart, the account roughly doubled after 2017, so the later years were no weaker than the design period.
+- **Whether old data matters.** The author considers 15 years enough because markets have changed. Rules Before Data answers that the losing years show what can happen if those conditions return. Both points are fair: old data may not describe today's market, but it does show how the strategy fails.
+- **Replace rather than perfect.** The author `argues <https://x.com/RobertoDRiccio/status/2138357549288092099>`__ that strategies surviving every :term:`market regime <Market regime>` are very rare, so it is better to monitor each one and replace it when it leaves its expected range. This only works if the limits are fixed before trading starts, and the thread does not give them.
+- **Why this pair.** Bakytzhan A. (@aigelovB) calls USD/JPY one of the best pairs for breakouts. The author agrees, for forex, because it is directional enough. Neither offers data for other pairs.
+
+Our reading of the 2002 to 2009 result: a long-only rule depends on the direction of the market. USD/JPY fell overall during those years, and rose strongly overall from 2010 to 2024. The long-only choice therefore suited the test period, and part of the profit may come from the yen's decline rather than from the breakout signal. Testing the mirrored short rule and other currency pairs, and comparing with simply holding USD/JPY above its 140-day average, would help to separate the two.
+
+Our caveats:
+
+- The post does not say whether spread, commission, slippage or overnight :term:`swap <Swap>` payments are included. Swaps matter here, because positions can be held for days and the interest rate difference between the dollar and the yen changed greatly over the period.
+- The gains are uneven. On the chart, the account was roughly flat from 2017 to late 2019, and much of the total profit came between 2020 and 2022.
+- The unusual settings, 190 bars and 140 days, look like the result of :term:`optimisation <Overfitting>`. The post does not show how nearby values perform or how many were tried.
+- The rebuild was reported in a reply without code, data or an equity curve. We have not run either version ourselves.
+
+By Roberto Danilo Riccio (`@RobertoDRiccio <https://x.com/RobertoDRiccio>`__), December 30, 2026.
+
+`Read the post <https://x.com/RobertoDRiccio/status/2138291310003978318>`__.
