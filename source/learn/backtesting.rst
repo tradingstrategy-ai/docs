@@ -160,6 +160,17 @@ By Alekzz (@AIexey_Stark).
 
 `Read the article <https://x.com/AIexey_Stark/status/2026373039839936982>`__
 
+200 Published Stock Signals, Counted as 200 Tries
+-------------------------------------------------
+
+A test of 200 published US stock signals, using the Chen and Zimmermann data from 1926 to 2020. Judged one at a time over the original papers' sample years, 189 of the 200 pass a probabilistic Sharpe ratio test. Judged as 200 tries with the deflated Sharpe ratio, 9 pass.
+
+The article also follows the signals after publication. The median annual Sharpe ratio of the 9 fell from 1.93 to 0.72, and for the signals that failed it fell from 0.65 to 0.20. The Python script and links to the public data are included.
+
+By Thuztra Research.
+
+`Read the article <https://thuztra.com/research/200-published-stock-signals-200-tries>`__.
+
 Fooled by Randomness, Over-fitting And Selection Bias
 -----------------------------------------------------
 
