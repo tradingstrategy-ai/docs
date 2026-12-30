@@ -6540,6 +6540,18 @@
     "short_description": "Compares price discovery across 21 Bitcoin spot and derivatives instruments using minute-level data. Unregulated perpetuals and futures on Huobi, OKEx and BitMEX account for more than 60% of price discovery, against about 5% for CME futures."
   },
   {
+    "title": "Printed Volume vs. Resting Liquidity on GRVT",
+    "authors": "Klondike (@KlondikeFX)",
+    "publication_year": 2026,
+    "download_page": "https://x.com/KlondikeFX/status/2138271409654600112",
+    "source_file": "market-microstructure.rst",
+    "included_in_index_at": "2026-12-30",
+    "filename": "printed-volume-vs-resting-liquidity-on-grvt.pdf",
+    "downloaded_at": "2026-12-30",
+    "download_failure_reason": null,
+    "short_description": "X article testing whether reported trades on the GRVT perpetuals exchange remove resting orders from its public order book. Large trades, 96.5% of weekly volume, depleted the displayed level only 4.7% of the time, against 69.7% for small GRVT trades and 82-94% for large trades on Binance, Bybit and Lighter. The author concludes that headline volume very likely overstates tradeable liquidity, but public data cannot show who traded or why."
+  },
+  {
     "title": "Proportional Portfolio Adjustment and the Price Impact of Flows",
     "authors": "Carter Davis, Mahyar Kargar, Jiacui Li",
     "publication_year": 2026,

@@ -1034,3 +1034,41 @@ Our reading: the paper's sample is small, and the rules were chosen and tested o
 By Quantom (`@thequantom_ <https://x.com/thequantom_>`__), December 24, 2026.
 
 `Read the post <https://x.com/thequantom_/status/2136181599448260818>`__.
+
+Printed Volume vs. Resting Liquidity on GRVT
+--------------------------------------------
+
+An X article by Klondike (@KlondikeFX) that measures how much of the reported trading volume on :term:`GRVT`, a :term:`perpetual future` exchange, a :term:`market maker <Market making>` could actually trade against. GRVT was reporting over $200 million a day across BTC, ETH, SOL, HYPE, XRP and DOGE, yet the author's test quotes at the best price got almost no fills. The article asks whether each reported trade removes resting orders from the public :term:`order book`, and concludes that the headline volume very likely overstates what the visible book offers.
+
+Our summary: GRVT's trades fall into two groups that behave differently. Small trades mostly remove displayed :term:`liquidity`, as expected. Large trades make up 96.5% of the week's volume, but the book changes after them about as often as when nothing trades at all. They are also almost never split across several resting orders, and their direction is easy to predict from the running balance of earlier buys and sells. The author found the same balancing pattern on only one of the 11 other venues, SoDEX, where public account IDs show that a single pair of accounts generated 79% of BTC volume. The article says this shows what could produce the pattern, not that it is what happens on GRVT.
+
+**Method**
+
+1. **Book depletion.** For each trade at a single price, compare the quantity displayed just before it with the quantity 100 ms later. The level counts as depleted if it fell by at least 90% of what the trade should have removed.
+2. **Quiet baseline.** Repeat the measurement at 81,109 similar moments without trades, because market makers cancel and refresh quotes all the time.
+3. **Peer comparison.** Apply the same rule to Binance, Bybit and Lighter, with their feeds slowed to GRVT's 50 ms updates.
+4. **Signed flow.** Add buys and subtract sells in dollars, and test whether a rolling balance predicts the side of the next large trade.
+
+Large means at least about $80,000 for BTC, $15,000 for ETH and SOL, and $4,500 for HYPE, XRP and DOGE.
+
+**Key metrics**
+
+- **Depletion on GRVT**: 69.7% after small trades and 4.7% after large ones. For the 1,306 trades larger than the displayed quantity it was 5.1%, against 5.6% in quiet periods. The difference is not statistically significant.
+- **Depletion after large trades elsewhere**: 93.6% on Lighter, 82.9% on Bybit and 81.6% on Binance.
+- **Order splitting**: 0.2% of large GRVT trades filled against more than one order, compared with 72.5-87% on :term:`Hyperliquid`.
+- **Direction**: the rolling balance predicted the side of the next large trade 90.8% of the time on days 4-7. Always guessing the opposite of the last side scored 81.2%.
+- **Live test**: the author's quotes got no fills from 494 large trades at the quoted price, but 10 fills from 60 small ones (4 of 54 after excluding fills of exactly the author's own size).
+
+For strategy development, the article is a useful template for checking a venue before quoting on it. Reported volume is a poor guide to expected fills. Count only the trades that remove displayed quantity, and confirm the result with small live orders. The same problem affects a :term:`backtest` that assumes a passive order fills whenever a trade prints at its price: on such a venue it would show fills that never happen. The predictable direction is not a trading signal, because the author found no consistent link between large GRVT trades and Binance price moves.
+
+Our caveats:
+
+- The order book evidence covers 12 hours on one day, 28 December 2026, and the trade data one week. The peer samples are shorter, at 2 to 5 hours.
+- Public data does not show who traded. The author states that it cannot establish whether accounts are related or whether the exchange is involved, so the article is not proof of wash trading.
+- Other explanations are only partly tested. Liquidity that is not shown in the public book, or orders replaced within 50 ms, could also leave the display unchanged. The author argues against fast replacement using the peer feeds, and only 5 of 46,231 large trades were flagged as retail price improvement orders. However, 9.8% of the 12-hour volume traded inside the spread.
+- Small-trade results differ by market. Depletion was only 14% for DOGE and 22% for XRP, which the author attributes to tiny repeated trades and an imprecise size cutoff.
+- The author publishes no code or data, and we have not reproduced the figures. We found no response from GRVT in the article.
+
+By Klondike (`@KlondikeFX <https://x.com/KlondikeFX>`__), December 30, 2026.
+
+`Read the article <https://x.com/KlondikeFX/status/2138271409654600112>`__.
