@@ -2159,3 +2159,20 @@ Mentioned by KK.aWSB in `this discussion <https://x.com/KKaWSB/status/2138491865
 By Humzah Merchant and Randall Balestriero (Brown University) and Bradford Levy (University of Chicago), December 2026.
 
 `Read the paper <https://arxiv.org/abs/2612.41421>`__
+
+CryptoGAT: Are Time Series Models Effective for Cryptocurrency Forecasting?
+---------------------------------------------------------------------------
+
+Can the prices of related cryptocurrencies help predict which coins will outperform tomorrow? CryptoGAT uses a graph attention network (GAT) to combine 30 days of :term:`OHLCV` data for each coin with information from coins whose closing prices are strongly correlated with it. Each day the strategy ranks 66 Binance USDT pairs by predicted next-day return and invests 20% in each of the top five.
+
+The authors report a higher annualised :term:`Sharpe` ratio before costs for GAT (3.128) and its feature-mixing variant FGAT (3.892) than for the strongest recurrent baseline, LSTM (2.299). Table II gives the cost analysis for the base GAT. At 10 basis points per side, the authors report a **185.66% cumulative return** over 200 test days, an annualised Sharpe ratio of 2.759, a :term:`maximum drawdown <Maximum Drawdown>` of 38.98% and average daily turnover of 35.5%.
+
+The authors publish the `daily data and PyTorch code <https://github.com/FanBroWell/CryptoGAT>`__. The 999 aligned observations split chronologically into 599 training, 200 validation and 200 test days. The released data and split indices put the test period at 23 June 2025 to 8 January 2026. The public evaluator computes gross portfolio returns. Reproducing Table II requires adding trading costs.
+
+Mentioned by Capico (@fff_tt3) in `this discussion <https://x.com/fff_tt3/status/2138857996914724876>`__. Capico flags a source of :term:`look-ahead bias <Look-ahead bias>` and suggests repeating the backtest with the graph fixed from training data alone. Algorithm 1 specifies training prices, but the `released training script <https://github.com/FanBroWell/CryptoGAT/blob/00292fdda64c3f50296103d01c74bfa937e08851/src/train_gat_crypto.py#L126-L129>` passes the entire price history to the correlation calculation, including the test period.
+
+We checked the effect on the graph using the published closing prices and the code's threshold of 0.5 for absolute :term:`Pearson correlation`. Of 2,145 distinct coin pairs, **640 changed connection status**. Using all 999 days added 167 links and removed 473 compared with the training-only graph. The effect on portfolio returns remains unmeasured.
+
+By Yu Peng, Matloob Khushi and Josiah Poon, June 2026.
+
+`Read the paper <https://arxiv.org/abs/2606.27670>`__

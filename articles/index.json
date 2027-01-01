@@ -5304,6 +5304,18 @@
     "short_description": null
   },
   {
+    "title": "CryptoGAT: Are Time Series Models Effective for Cryptocurrency Forecasting?",
+    "authors": "Yu Peng, Matloob Khushi, Josiah Poon",
+    "publication_year": 2026,
+    "download_page": "https://arxiv.org/abs/2606.27670",
+    "source_file": "machine-learning.rst",
+    "included_in_index_at": "2027-01-01",
+    "filename": "cryptogat-are-time-series-models-effective-for-cryptocurrency-forecasting.pdf",
+    "downloaded_at": "2027-01-01",
+    "download_failure_reason": null,
+    "short_description": "CryptoGAT uses a graph of correlated cryptocurrencies to rank 66 Binance pairs and hold the top five each day. The authors report a cumulative return of 185.66% and an annualised Sharpe ratio of 2.759 over 200 test days at 10 basis points per side. The released code uses test-period prices to build the graph, introducing look-ahead bias."
+  },
+  {
     "title": "Data Resampling for Cryptocurrency Investment with Ensemble of Machine Learning Algorithms",
     "authors": null,
     "publication_year": null,
