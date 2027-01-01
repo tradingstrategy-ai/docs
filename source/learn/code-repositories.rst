@@ -465,3 +465,18 @@ Practical details: Python, with NumPy, SciPy, pandas and Matplotlib. Install wit
 Mentioned by Nicholas Sambelashvili, Head of Quant Research at Limex FinTech, in `this discussion <https://www.linkedin.com/posts/nicholas-sambelashvili_%F0%9D%91%87%E2%84%8E%F0%9D%91%92-%F0%9D%91%89%F0%9D%90%BC%F0%9D%91%8B-%F0%9D%90%B7%F0%9D%91%92%F0%9D%91%9F%F0%9D%91%96%F0%9D%91%A3%F0%9D%91%92%F0%9D%91%91-%F0%9D%91%89%F0%9D%91%9C%F0%9D%91%99%F0%9D%91%8E%F0%9D%91%A1%F0%9D%91%96%F0%9D%91%99%F0%9D%91%96%F0%9D%91%A1%F0%9D%91%A6-share-7540812903193485312-BtcG/>`__: the verdict is "partially reproduced", and every remaining gap traces to data, not to the method, including one unexplained 0.37-point gap in the first-expiry forward on 20 November 2026 that drives most of the stress-test deviations. The full `QCA report <https://qca.limex.pro/file/01a29730-5a1e-7613-b867-0360246a5ef3--the-vix-derived-volatility-model-a-vix-first-joint-spx-vix-framework>`__ is linked from the post.
 
 `View repository <https://github.com/QuantCodeAutomata/the-vix-derived-volatility-model-a-vix-first-joint-spx-vix-framework-20261221-060733-600459>`__
+
+.. _same-bar-execution-error-repository:
+
+same-bar-execution-error: replication of Look-Ahead Bias Has No Deflator
+------------------------------------------------------------------------
+
+Replication code for the paper :ref:`Look-Ahead Bias Has No Deflator <same-bar-execution-error-paper>` by Ronald Chan and Eric Lopes. It shows how crediting a position with returns from before its own decision inflates a :term:`backtest`. It is for anyone who writes or reviews backtesting code and wants a small, readable example of :term:`look-ahead bias`.
+
+Our summary: the most useful part is the ``arm_nets`` function in ``w1_experiment_v4.py``. It applies the same positions to each profit-and-loss ledger, so the correct and faulty versions sit side by side and differ only by an index shift. The script also covers parameter grids, :term:`purged <purged cross-validation>` walk-forward selection, a :term:`mean reversion` signal and an S&P 500 test. A second script, ``w1_repro.py``, reimplements the main experiment as a cross-check. This is research code for one paper, not a library that checks your own backtest.
+
+We recalculated the next-open and same-bar results for BTC and ETH with our own script, without running the repository's code. Final wealth, :term:`Sharpe` and :term:`maximum drawdown` all matched ``w1_results_v4.json``. Use that file rather than the README for exact numbers: the README gives the correct BTC strategy's maximum drawdown as 45.6%, while the results file and the paper's abstract give 44.7%.
+
+Practical details: Python 3.10 or later. The README says only the standard library is needed and NumPy is optional, but ``w1_experiment_v4.py`` calls NumPy without a fallback when preparing the bootstrap, so install it first. Run ``python3 w1_experiment_v4.py`` to regenerate the results, which overwrites the committed JSON file, and ``python3 make_fig1_v3.py`` to rebuild the figure. Prices come from the public Binance API, with no key needed. The S&P 500 test is skipped unless you download the index data from FRED yourself. The licence is MIT. The repository was created and last updated on 23 October 2026, and is not a fork.
+
+`View repository <https://github.com/harvard-degen/same-bar-execution-error>`__
