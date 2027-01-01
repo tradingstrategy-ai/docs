@@ -610,6 +610,127 @@ Mentioned by `Quantocracy <https://x.com/Quantocracy>`__ in `this discussion <ht
 
 `Read the blog post <https://allocatesmartly.com/david-varadis-growth-and-inflation-sector-timing-a-wildcard-strategy/>`__
 
+.. _cot-rotation-five-etfs:
+
+COT Rotation: Following Commercial Hedgers Across Five ETFs
+-----------------------------------------------------------
+
+A post by Build Alpha describing a weekly rotation between five US ETFs: SPY, QQQ, DIA, TLT and GLD. The signal comes from the `Commitments of Traders (COT) report <https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm>`__, a free weekly report from the US regulator CFTC that shows which groups hold which :term:`futures` positions. The strategy follows the commercials, the hedgers whose business is tied to the market, because they tend to buy weakness and sell strength. Each week it holds the two ETFs where commercials are most net long compared with their own last three years. If nothing qualifies, it holds Treasury bills.
+
+Our summary: the rules are simple, the data is free and the published results can be reproduced. We rebuilt the strategy and came within 0.3 percentage points of the published annual return. The advantage of the signal itself is small, however. Holding the same five ETFs in equal weights gave most of the return, and the remaining gap is not statistically significant. The clearer benefit in this test is a smaller :term:`maximum drawdown`.
+
+**How to reproduce it**
+
+1. **Get the positioning data.** Use the CFTC's `Legacy - Futures Only <https://publicreporting.cftc.gov/Commitments-of-Traders/Legacy-Futures-Only/6dca-aqww>`__ dataset, which has a free API. Select each market by its contract code from the table below.
+2. **Calculate the net position.** For every weekly report, take commercial long contracts minus commercial short contracts, and divide by total :term:`open interest`. The post does not mention this division, but the published index values only match with it.
+3. **Calculate the commercials index.** Place the latest value within its range over the last three years, from 0 (most net short) to 100 (most net long). A window of 158 weekly reports, including the latest, matches the published values.
+4. **Pick the ETFs.** Rank the five markets by index. Hold the top two at 50% each, but only those with an index above 50. Any unused half goes to Treasury bills.
+5. **Trade on the next trading day.** The report shows Tuesday's positions and is normally released on Friday at 15:30 New York time. Trade at the close of the first trading day after the release, usually Monday. Trading earlier than the release would be :term:`look-ahead bias`.
+6. **Repeat every week.** Return the holdings to 50% each. Charge 0.03% per side on every trade, use dividend-adjusted ETF prices and credit idle cash with the Treasury bill yield.
+
+The index formula, where ``net`` is the value from step 2:
+
+.. code-block:: text
+
+    index = 100 * (net - lowest net in window) / (highest net in window - lowest net in window)
+
+Use the following table to check your calculation. The index values are from the post, and our rebuild matches all ten to one decimal.
+
+.. list-table:: Contract codes and published index values
+   :header-rows: 1
+   :widths: 10 34 16 20 20
+
+   * - ETF
+     - Futures contract
+     - CFTC code
+     - 20 October 2026
+     - 8 December 2026
+   * - SPY
+     - E-mini S&P 500
+     - 13874A
+     - 70.5
+     - 42.2
+   * - QQQ
+     - E-mini Nasdaq-100
+     - 209742
+     - 2.6
+     - 25.9
+   * - DIA
+     - Dow Jones x $5
+     - 124603
+     - 27.1
+     - 43.1
+   * - TLT
+     - US Treasury bond
+     - 020601
+     - 55.6
+     - 19.7
+   * - GLD
+     - Gold
+     - 088691
+     - 19.6
+     - 48.7
+
+On the October report the strategy holds SPY and TLT. On the December report nothing is above 50, so it holds only Treasury bills.
+
+**Key metrics**
+
+.. list-table:: January 2005 to 11 December 2026, after costs
+   :header-rows: 1
+   :widths: 40 15 15 15 15
+
+   * - Strategy
+     - Annual return
+     - Maximum drawdown
+     - Sharpe
+     - $100,000 becomes
+   * - COT rotation, as published
+     - 11.6%
+     - -23%
+     - 0.80
+     - $1.12M
+   * - COT rotation, our rebuild
+     - 11.3%
+     - -23.1%
+     - 0.78
+     - $1.05M
+   * - All five ETFs, equal weight, our rebuild
+     - 10.4%
+     - -29.8%
+     - 0.75
+     - $0.88M
+   * - SPY buy and hold, as published
+     - 10.3%
+     - -55%
+     - 0.52
+     - $0.87M
+
+Our :term:`Sharpe` ratios are calculated on returns above the Treasury bill yield. We used ETF prices and the 13-week Treasury bill yield from Yahoo Finance. The post leaves some details open, such as the exact start of the three-year window, which probably explains the remaining difference.
+
+**How robust is it?**
+
+- **Small edge:** in our rebuild the rotation beats equal weights by 0.9 percentage points a year, with a t-statistic of 0.44. A value of about 2 is the usual minimum for significance.
+- **Trade timing matters:** trading at Friday's close, right after the release, gives 10.3% a year. Waiting one more week gives 10.1%. Both are slightly below equal weights.
+- **Reversing the signal hurts:** holding the two ETFs that commercials like least, when their index is below 50, returns only 4.9% a year.
+- **Settings move the result:** windows of 155 to 160 reports give 11.1% to 12.1% a year. Holding only the top ETF gives 10.1%, and the top three 9.1%.
+- **Open interest matters:** using raw contract numbers in step 2 lowers the return to 10.6% and deepens the maximum drawdown to -33%.
+- **Late reports:** our rebuild assumes that every report came out on schedule. Reports have been delayed, for example during US government shutdowns, so use actual publication dates from the `release schedule <https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm>`__ for a stricter test.
+
+**Background and related work**
+
+- Build Alpha's `guide to the COT report <https://www.buildalpha.com/commitment-of-traders-report/>`__ explains the report and tests a QQQ-only version. It says that rule was chosen after testing many variations on the same data, which is a risk of :term:`overfitting`.
+- A `later Build Alpha post <https://x.com/buildalpha/status/2137882058898731513>`__ uses a different rotation, based on four-week changes in commercial positions, as one of four combined strategies.
+- Stephen Briese described a COT index in `Commitments of Traders as a sentiment indicator <https://store.traders.com/-v08-c05-commit-pdf.html>`__ in 1990.
+- `Hedging Pressure Effects in Futures Markets <https://ideas.repec.org/a/bla/jfinan/v55y2000i3p1437-1456.html>`__ by De Roon, Nijman and Veld finds that hedgers' positions are related to returns in 20 futures markets.
+- `Smart Money: The Forecasting Ability of CFTC Large Traders in Agricultural Futures Markets <https://ideas.repec.org/a/ags/jlaare/54547.html>`__ by Sanders, Irwin and Merrin is more sceptical. It finds very little evidence that traders' positions predict returns in ten agricultural markets.
+- CXO Advisory tested `COT data on the S&P 500 <https://www.cxoadvisory.com/sentiment-indicators/cot-data-predictive-for-sp500-index/>`__ from 1995 to 2012. The full article requires an email address.
+
+Mentioned by AEY Capital (@AEY_Capital) in `this discussion <https://x.com/AEY_Capital/status/2139036427266457903>`__. They also rebuilt the strategy, with 11.7% a year against 10.4% for equal weights and a t-statistic of 0.60. The signal beat time-shifted COT data (p = 0.036) and random picks of the same ETFs (p = 0.004), but its advantage fell from 1.2 to 0.9 percentage points when late reports were traded only after their actual release. They also note that the strategy spent 52 weeks in a row in Treasury bills from June 2024 to June 2025, while SPY gained 12%. Their advice is to compare every strategy with simply holding what it trades.
+
+By Build Alpha (@buildalpha), 14 December 2026.
+
+`Read the post <https://x.com/buildalpha/status/2132447113652883590>`__.
+
 Futures Strategies
 ==================
 

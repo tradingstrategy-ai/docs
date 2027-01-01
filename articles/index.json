@@ -13380,6 +13380,18 @@
     "short_description": "An unverified daily long/short Binance-perpetual candidate: trade a coin after 70% of its 19 peers cross into aligned five-day positive or negative returns, with the coin confirming. Its card reports +41.5% return, -4.6% maximum drawdown, 1.66 profit factor, and 1.28 Sharpe from 2020 after 20 bp plus funding; the author ranked it first in an automated top-five shortlist, but explicitly says it awaits independent validation, out-of-sample testing, and stress tests. The shortlist's +105% hypothetical 10x YTD display is not compatible with the strategy's stated 2x gross-notional cap and is not a deployable result."
   },
   {
+    "title": "COT Rotation: Following Commercial Hedgers Across Five ETFs",
+    "authors": "Build Alpha (@buildalpha)",
+    "publication_year": 2026,
+    "download_page": "https://x.com/buildalpha/status/2132447113652883590",
+    "source_file": "strategy-examples.rst",
+    "included_in_index_at": "2027-01-01",
+    "filename": null,
+    "downloaded_at": null,
+    "download_failure_reason": "requires_browser",
+    "short_description": "A weekly rotation that holds the two of SPY, QQQ, DIA, TLT and GLD where commercial hedgers are most net long relative to their three-year range in the CFTC Commitments of Traders report, and Treasury bills otherwise. The published backtest shows 11.6% a year with a -23% maximum drawdown since 2005, and our rebuild gives 11.3%. Equal weights in the same ETFs returned 10.4%, so the signal's added return is small and not statistically significant."
+  },
+  {
     "title": "Combining Three Academic Factor Strategies to Compress Drawdown and Multiply Returns",
     "authors": "AI Data Lab",
     "publication_year": null,
