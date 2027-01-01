@@ -585,3 +585,18 @@ The support is anecdotal. One poorly chosen database cost $30,000 a month and wa
 By Quant Arb, `The Quant Stack <https://www.algos.org/>`__, June 29, 2026.
 
 `Read the blog post <https://www.algos.org/p/lessons-from-the-desk>`__.
+
+Building a High-Frequency Trading System from Scratch
+-----------------------------------------------------
+
+This illustrated Chinese-language report by 贤二 (Xian’er, @dominolu) reviews Ruuj’s `The Complete Guide to Building an HFT System <https://x.com/RuuOnChain/status/2137928464422613391>`__. It follows a :term:`limit order <Limit order>` from market data and fair-value estimation through submission, partial fills and cancellation. The report proposes sharing strategy logic between live trading and event-driven replay, then using live order acknowledgements, fills and latency measurements to calibrate the simulator.
+
+The practical example is a buy order that can still fill while its cancellation is in flight. A simulator that removes the order when the strategy sends the request misses that exposure. The report also separates the spread captured at execution from the subsequent price move. A positive markout measured from the fill price can coexist with an adverse move in the mid-price. The calibration table uses hypothetical figures, and the proposed models call for testing against live order and fill records.
+
+The `quant-research repository <https://github.com/dominolu/quant-research>`__ collects six strategy working papers and a mathematical note on trading expectancy, statistical evidence and risk budgets. Alongside the HFT report, the papers cover trend-based position sizing, crypto trend selection across three timeframes, fixed-weight BTC and cash rebalancing, DEX–CEX arbitrage and settlement risk, and an event-study design for Nasdaq-100 futures around the open. The first three papers include appendix checks using public Binance BTCUSDT spot data from 2021 to 2025. Those checks cover the specific strategy variants described in each appendix.
+
+By 贤二 (Xian’er, @dominolu), December 2026. The heading is an English translation of the report title.
+
+Mentioned by 贤二 in `this discussion <https://x.com/dominolu/status/2138554133489529234>`__. The author highlights the original guide’s chapters on trade economics and simulation, asking how execution and measurement can turn a small statistical edge into repeatable net profits.
+
+`Read the report <https://github.com/dominolu/quant-research/blob/main/strategies/STR-006/report.md>`__.

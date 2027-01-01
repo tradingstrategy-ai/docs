@@ -1140,6 +1140,18 @@
     "short_description": null
   },
   {
+    "title": "Building a High-Frequency Trading System from Scratch",
+    "authors": "贤二 (Xian’er, @dominolu)",
+    "publication_year": 2026,
+    "download_page": "https://github.com/dominolu/quant-research/blob/main/strategies/STR-006/report.md",
+    "source_file": "algorithmic-trading.rst",
+    "included_in_index_at": "2027-01-01",
+    "filename": "building-a-high-frequency-trading-system-from-scratch.pdf",
+    "downloaded_at": "2027-01-01",
+    "download_failure_reason": null,
+    "short_description": "Illustrated review of Ruuj’s HFT guide, covering order-book updates, fair-value estimates, fills during pending cancellations, and calibration of event-driven replay against live execution. It separates spread capture from subsequent price moves when interpreting markout. The report is one of six strategy working papers in the quant-research repository, which also includes a mathematical note on trading expectancy and evidence."
+  },
+  {
     "title": "Can Day Trading Really Be Profitable? Evidence from Opening Range Breakouts",
     "authors": null,
     "publication_year": null,
