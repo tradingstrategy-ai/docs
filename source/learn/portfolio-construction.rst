@@ -1263,3 +1263,16 @@ The article reports no comparison between the two approaches, so the size of the
 By Quant Arb, `The Quant Stack <https://www.algos.org/>`__, November 27, 2023. This is a paid post: the full text needs a subscription.
 
 `Read the blog post <https://www.algos.org/p/continuous-trading>`__.
+
+Shannon’s Demon and Fixed-Weight Rebalancing in a BTC and Cash Portfolio
+------------------------------------------------------------------------
+
+This working paper decomposes the terminal wealth of a 50/50 BTC and cash portfolio into price exposure and the effect of restoring its target weights. Its main comparator starts with the same allocation and holds the original quantities. That comparison measures the effect of rebalancing separately from the decision to hold some cash.
+
+At 10 basis points per side, monthly rebalancing grew one unit of initial wealth to 2.1860, versus 2.0286 for the static portfolio. Annualised compound returns were 16.93% and 15.20%, with maximum drawdowns of 48.52% and 53.65% respectively. The monthly rule beat static holding in 21 of 48 overlapping one-year windows. The average difference across those windows was −1.68 percentage points.
+
+The appendix uses daily opening marks from the Binance BTCUSDT spot archive from January 2021 through December 2025, with zero interest on USDT cash and mark-to-market valuation at the end. The report specifies trade dates, self-financing rules and cost assumptions for reimplementation. Its calendar sensitivity shows how much the result can change with the rebalance day.
+
+By 贤二 (Xian’er, @dominolu), December 2026. The heading is an English translation.
+
+`Read the paper <https://github.com/dominolu/quant-research/blob/main/strategies/STR-003/report.md>`__

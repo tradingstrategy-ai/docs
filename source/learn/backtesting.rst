@@ -549,3 +549,29 @@ Original papers: `The Deflated Sharpe Ratio <https://papers.ssrn.com/sol3/papers
 By 0xQuant (`@0xQuantropic <https://x.com/0xQuantropic>`__).
 
 `Read the post <https://x.com/0xQuantropic/status/2137571642788450789>`__.
+
+Reversals and Breakout Continuation After Liquidity Sweeps: An Event Study Design for NQ Opening Paths and iFVG
+---------------------------------------------------------------------------------------------------------------
+
+This working paper proposes an event study for the first hour of E-mini Nasdaq-100 futures trading after the US cash open. It fixes reference levels before 09:30 New York time and classifies a breach at the close of the second minute after the breach bar. The study compares the subsequent five-minute signed mid-price movement after a sustained break or a reclaim, with unresolved cases recorded separately.
+
+A second test compares daily net P&L on the same dates for reclaim rules with and without inverse fair value gap (iFVG) confirmation. The rules specify a one-contract position, fixed 1R target, at most two entries per day, and a baseline 250-millisecond delay. A worked example with $100 gross risk and $14 in round-trip friction gives a 57% break-even win rate if every gross outcome is exactly plus or minus $100.
+
+The proposed replay requires timestamped trades and best bid and ask quotes, with chronological holdouts and a separate 252-day forward test. The repository supplies the protocol and two synthetic price-path illustrations. The historical replay and forward test are planned.
+
+By 贤二 (Xian’er, @dominolu), December 2026. The heading is an English translation.
+
+`Read the paper <https://github.com/dominolu/quant-research/blob/main/strategies/STR-005/report.md>`__
+
+Mathematical Foundations of Quantitative Trading: From Per-Trade Expectancy to Detecting Strategy Edge
+------------------------------------------------------------------------------------------------------
+
+This working paper separates net per-trade expectancy, the chance of finishing a sample in profit, and the statistical power to detect an edge. It starts with a fixed-payoff model and follows how costs, multiple testing, correlated trades and selective fills change the interpretation of a :term:`backtest <Backtest>`.
+
+With symmetric payoffs, zero costs, a true 53% win rate and 2,500 independent trades, the expected number of wins is 1,325. The exact one-sided test against a 50% win rate at a three-sigma threshold needs at least 1,326 wins and has 49.22% power. With 4,200 trades the exact power is 81.09%. In the same model the probability of finishing 2,500 trades strictly in loss is 0.125%.
+
+These results are analytical calculations. The appendix gives the exact binomial rejection rule and probability recurrence, as well as sample-size approximations for different cost and power assumptions. Reproduction requires the stated payoff and independence assumptions and a binomial calculation.
+
+By 贤二 (Xian’er, @dominolu), December 2026. The heading is an English translation.
+
+`Read the paper <https://github.com/dominolu/quant-research/blob/main/math/MATH-001/report.md>`__

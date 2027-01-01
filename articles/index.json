@@ -1860,6 +1860,18 @@
     "short_description": "Rob Carver argues that even careful walk-forward backtests remain contaminated by tacit fitting (only testing ideas you already know work) and implicit fitting (killing ideas after seeing results). His True Backtesting protocol makes backtests symmetric, flipping the sign of rules that lost money before optimisation, and write-only, so rules are never removed and only reweighted. An S&P 500 futures example with 28 EWMAC pairs and carry shows mean reversion being learnt at fast speeds and carry being kept at a small weight instead of dropped."
   },
   {
+    "title": "Mathematical Foundations of Quantitative Trading: From Per-Trade Expectancy to Detecting Strategy Edge",
+    "authors": "贤二 (Xian’er, @dominolu)",
+    "publication_year": 2026,
+    "download_page": "https://github.com/dominolu/quant-research/blob/main/math/MATH-001/report.md",
+    "source_file": "backtesting.rst",
+    "included_in_index_at": "2027-01-01",
+    "filename": "mathematical-foundations-of-detecting-trading-edge.pdf",
+    "downloaded_at": "2027-01-01",
+    "download_failure_reason": null,
+    "short_description": "Uses a fixed-payoff model to distinguish positive expectancy, the probability of a loss and the power to detect an edge. An exact binomial test at a three-sigma one-sided threshold has 49.22% power with 2,500 independent trades and a true 53% win rate."
+  },
+  {
     "title": "Model Market Impact with Measured Data (Aperiodic)",
     "authors": "NautilusTrader (Nautech Systems)",
     "publication_year": null,
@@ -1918,6 +1930,18 @@
     "downloaded_at": null,
     "download_failure_reason": "not_attempted",
     "short_description": null
+  },
+  {
+    "title": "Reversals and Breakout Continuation After Liquidity Sweeps: An Event Study Design for NQ Opening Paths and iFVG",
+    "authors": "贤二 (Xian’er, @dominolu)",
+    "publication_year": 2026,
+    "download_page": "https://github.com/dominolu/quant-research/blob/main/strategies/STR-005/report.md",
+    "source_file": "backtesting.rst",
+    "included_in_index_at": "2027-01-01",
+    "filename": "liquidity-sweeps-and-breakout-continuation-at-the-nq-open.pdf",
+    "downloaded_at": "2027-01-01",
+    "download_failure_reason": null,
+    "short_description": "Defines an NQ opening-session event study that compares five-minute price behaviour after sustained breaks and reclaims. A second paired test asks whether inverse fair value gap confirmation adds daily net P&L after execution costs. The charts and cost example are synthetic."
   },
   {
     "title": "Robustness Testing Methods to Validate Trading Strategy Integrity",
@@ -6600,6 +6624,18 @@
     "short_description": "Game-theoretic model and empirical study of Polymarket's five-minute Bitcoin contract: settlement-time Binance spot order flow jumps about 50% after launch and reverts, and 821 manipulator wallets earned $8.2 million mostly from retail. Manipulation is absent in fifteen-minute contracts and disappeared after settlement switched to a 60-second average price."
   },
   {
+    "title": "Settlement Risk and Execution Structure in DEX–CEX Arbitrage",
+    "authors": "贤二 (Xian’er, @dominolu)",
+    "publication_year": 2026,
+    "download_page": "https://github.com/dominolu/quant-research/blob/main/strategies/STR-004/report.md",
+    "source_file": "market-microstructure.rst",
+    "included_in_index_at": "2027-01-01",
+    "filename": "settlement-risk-and-execution-structure-in-dex-cex-arbitrage.pdf",
+    "downloaded_at": "2027-01-01",
+    "download_failure_reason": null,
+    "short_description": "Compares the cash flows and settlement exposure of spot transfers, perpetual hedges, borrowed-token shorts and cross-chain DEX trades. Worked examples and a proposed replay framework show how executable prices, margin and time to settlement affect the apparent spread."
+  },
+  {
     "title": "Side, Not Price: How On-Chain Market Makers Manage Inventory, and What It Does to Prices",
     "authors": "Kethan S E",
     "publication_year": 2026,
@@ -9274,6 +9310,18 @@
     "downloaded_at": "2026-12-02",
     "download_failure_reason": null,
     "short_description": "Tests sector exposure caps in a long/short crypto portfolio. Blanket 20% caps destroy returns because crypto alpha comes from sector rotation, while a targeted cap on short memecoin exposure roughly preserves returns and shortens drawdowns."
+  },
+  {
+    "title": "Shannon’s Demon and Fixed-Weight Rebalancing in a BTC and Cash Portfolio",
+    "authors": "贤二 (Xian’er, @dominolu)",
+    "publication_year": 2026,
+    "download_page": "https://github.com/dominolu/quant-research/blob/main/strategies/STR-003/report.md",
+    "source_file": "portfolio-construction.rst",
+    "included_in_index_at": "2027-01-01",
+    "filename": "shannons-demon-and-fixed-weight-btc-cash-rebalancing.pdf",
+    "downloaded_at": "2027-01-01",
+    "download_failure_reason": null,
+    "short_description": "Decomposes the wealth of a constant-weight BTC and cash allocation against a buy-and-hold portfolio with the same starting weights. Monthly resetting improved full-sample returns and drawdown in the 2021–2025 example, but won only 21 of 48 overlapping one-year windows."
   },
   {
     "title": "Simple Dynamic Stock/Bond/Gold Portfolios",
@@ -14112,6 +14160,18 @@
     "short_description": null
   },
   {
+    "title": "Adaptive Trend Quality and Dynamic Pyramiding",
+    "authors": "贤二 (Xian’er, @dominolu)",
+    "publication_year": 2026,
+    "download_page": "https://github.com/dominolu/quant-research/blob/main/strategies/STR-001/report.md",
+    "source_file": "trend-following.rst",
+    "included_in_index_at": "2027-01-01",
+    "filename": "adaptive-trend-quality-and-dynamic-pyramiding.pdf",
+    "downloaded_at": "2027-01-01",
+    "download_failure_reason": null,
+    "short_description": "Tests whether path efficiency adds predictive information beyond momentum and volatility, and compares equal-weight and ridge-fitted trend scores on Binance BTCUSDT. The controlled coefficient has a wide interval spanning zero, and ridge scoring underperforms the equal-weight filter in the sample."
+  },
+  {
     "title": "Applying Traditional Managed Futures Trend-Following to Crypto Markets",
     "authors": "Pedma",
     "publication_year": null,
@@ -14578,6 +14638,18 @@
     "included_in_index_at": "2026-08-08",
     "downloaded_at": "2026-08-08",
     "download_failure_reason": null
+  },
+  {
+    "title": "Three-Timeframe Trend Selection and Trading at Structural Boundaries",
+    "authors": "贤二 (Xian’er, @dominolu)",
+    "publication_year": 2026,
+    "download_page": "https://github.com/dominolu/quant-research/blob/main/strategies/STR-002/report.md",
+    "source_file": "trend-following.rst",
+    "included_in_index_at": "2027-01-01",
+    "filename": "three-timeframe-trend-selection-and-structural-boundaries.pdf",
+    "downloaded_at": "2027-01-01",
+    "download_failure_reason": null,
+    "short_description": "Combines daily direction, four-hour support and resistance and hourly entry confirmation with a net reward-to-risk filter. In the BTC spot replay both entry rules lose money per fill, and the paired improvement from confirmation across all 76 windows has a confidence interval spanning zero."
   },
   {
     "title": "Trading Rob Carver's EWMAC in Crypto",

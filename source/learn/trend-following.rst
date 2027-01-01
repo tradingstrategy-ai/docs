@@ -782,3 +782,29 @@ Our caveats:
 By Roberto Danilo Riccio (`@RobertoDRiccio <https://x.com/RobertoDRiccio>`__), December 30, 2026.
 
 `Read the post <https://x.com/RobertoDRiccio/status/2138291310003978318>`__.
+
+Adaptive Trend Quality and Dynamic Pyramiding
+---------------------------------------------
+
+This working paper asks whether the path of a rising market adds information beyond its total return. The author proposes a six-factor trend-quality score and rules for adjusting :term:`pyramiding <Pyramiding>` as trend quality changes. The appendix tests a narrower question on BTC spot using path-efficiency regressions and rolling comparisons of equal, discretionary and ridge-fitted score weights.
+
+The controlled regression estimates a change of −1.66 basis points in next-day return per 0.1 increase in path efficiency across 901 upward events. Its 95% confidence interval is [−24.84, 21.52] basis points. Over 815 scoring opportunities, the equal-weight filter averaged +1.43 basis points per opportunity after costs, counting skipped trades as zero. Ridge weights averaged −2.88, a paired difference of −4.31 basis points whose interval also spans zero. Cross-asset selection and dynamic add-on sizing remain open questions.
+
+The appendix uses Binance BTCUSDT spot hourly data from 2021 through 2025 and assumes a 20-basis-point round trip on filled notional. The report provides the features, rolling training schedule, fixed-spacing entry and exit rules, and return attribution needed to reimplement the BTC tests. The repository publishes the specification in Markdown.
+
+By 贤二 (Xian’er, @dominolu), December 2026. The heading is an English translation.
+
+`Read the paper <https://github.com/dominolu/quant-research/blob/main/strategies/STR-001/report.md>`__
+
+Three-Timeframe Trend Selection and Trading at Structural Boundaries
+--------------------------------------------------------------------
+
+This working paper combines a daily trend filter, four-hour support and resistance, and an hourly entry trigger. A long trade can trigger on a touch, a close back above support, or consecutive closes above it. The entry must still offer a net reward of at least twice the planned risk. Waiting for confirmation can use up the price room to the target.
+
+At a 20-basis-point round-trip cost, the combined confirmation rule filled 13 trades, averaging −0.809R, where 1R is planned risk. Direct entry on touch filled 15 trades and averaged −0.605R. In a separate paired comparison across all 76 frozen windows, including zero returns for skipped trades, confirmation improved the point estimate by +0.0337R per window. The week-clustered interval of [−0.0217R, +0.0924R] includes zero.
+
+The replay uses 43,810 hourly Binance BTCUSDT spot records from 2021 through 2025. All 13 confirmation fills occurred between 2023 and 2025. The report specifies the timestamp, trigger, cost and exit rules for reimplementation. Its realised performance figures cover spot longs, while the short and cross-asset rules are proposals.
+
+By 贤二 (Xian’er, @dominolu), December 2026. The heading is an English translation.
+
+`Read the paper <https://github.com/dominolu/quant-research/blob/main/strategies/STR-002/report.md>`__

@@ -1072,3 +1072,16 @@ Our caveats:
 By Klondike (`@KlondikeFX <https://x.com/KlondikeFX>`__), December 30, 2026.
 
 `Read the article <https://x.com/KlondikeFX/status/2138271409654600112>`__.
+
+Settlement Risk and Execution Structure in DEX–CEX Arbitrage
+------------------------------------------------------------
+
+This working paper compares four ways to trade a gap between a :term:`decentralised exchange <Decentralised exchange>` and another venue. It follows the cash flows for a spot transfer, a spot purchase hedged with a short perpetual, a borrowed-token short covered after transfer, and a cross-chain DEX trade.
+
+The cash flows depend on which prices are fixed before settlement and how collateral is held. A short perpetual reduces directional exposure, but basis changes, :term:`funding <Funding rate>` and venue-specific margin can determine the outcome. The proposed replay uses executable quotes and account constraints to track net proceeds, tail losses and the time before capital can be reused.
+
+In the hypothetical spot example, buying 10,000 tokens at $1 and selling after settlement at $1.03 produces $235 after $65 in costs. If the executable sell price falls to $1.005, the same trade loses $15. The paper gives formulas and a proposed test design. Empirical validation would require synchronised order books and on-chain liquidity, deposit and bridge status, borrow terms and account-level margin data.
+
+By 贤二 (Xian’er, @dominolu), December 2026. The heading is an English translation.
+
+`Read the paper <https://github.com/dominolu/quant-research/blob/main/strategies/STR-004/report.md>`__
