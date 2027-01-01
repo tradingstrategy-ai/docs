@@ -2140,3 +2140,22 @@ Our reading: the published backtest loads spread data but never subtracts it, so
 By Quant Arb, `The Quant Stack <https://www.algos.org/>`__, June 4, 2025.
 
 `Read the blog post <https://www.algos.org/p/building-an-ai-agent-hedge-fund>`__.
+
+Learning to Trade Efficiently with Financial World Models
+---------------------------------------------------------
+
+Humzah Merchant, Bradford Levy and Randall Balestriero compare three ways to train a stock trading policy under a limited compute budget. Their LeJEPA-WM model first encodes 15-minute windows of quotes and trades, then trains a causal transformer to predict the next window's representation. A small policy head uses the frozen predictor to size positions and optimise :term:`Sharpe <Sharpe>` after simulated trading costs. The two baselines share the encoder. One trains a transformer to rank subsequent returns before fitting a policy head, and the other trains the transformer directly on net Sharpe.
+
+The authors use five preceding calendar years for each annual fit, tune on 2014 and test on 2015–2024. The 15-minute trades are hedged with the broad-market ETF VTI, enter with a 10-second delay and incur entry and exit spread costs calibrated to each stock-day. The model assumes its orders leave market prices unchanged. The retrospective use of newer architectures and the decline in performance over the test period limit what the absolute Sharpe ratios say about future performance.
+
+On the liquid-stock sample, the world model reports 8.55 net Sharpe on 15-minute P&L, annualised within each test year and averaged across years and runs. A minimum size based on training-year positions leaves 0.353% of stock-window decisions with a position. The world model used 3.8 × 10¹⁷ training FLOPs beyond the shared encoder. At larger evaluated budgets, the frozen-return and direct-Sharpe baselines reported 6.81 and 7.43 net Sharpe on the same measure.
+
+The separate portfolio analysis pools daily returns across ten test years. The world-model portfolio reports 14.25% annual return, 2.40% annual volatility, a 5.93 daily-return Sharpe, a worst day of −0.42% and gains in 92.5% of months. The frozen-return portfolio had a higher daily-return Sharpe of 6.84 with a 10.49% annual return. For each method and year, the return calculation divides daily P&L by the year's maximum gross stock exposure, which the authors determine after the fact.
+
+The tests use Market-1T one-second US equity quotes and trades, CRSP stock records, WRDS Intraday Indicators for spread costs and minute bars for the liquid-stock filter. The authors publish training, evaluation and portfolio-analysis code on `GitHub <https://github.com/fin-ai-lab/learning_to_trade_efficiently>`__. Reproduction requires licensed data and GPU training. The repository provides code and setup instructions.
+
+Mentioned by KK.aWSB in `this discussion <https://x.com/KKaWSB/status/2138491865397883297>`__. The post highlights the low participation rate, illustrates the VTI hedge and distinguishes the two Sharpe calculations.
+
+By Humzah Merchant and Randall Balestriero (Brown University) and Bradford Levy (University of Chicago), December 2026.
+
+`Read the paper <https://arxiv.org/abs/2612.41421>`__

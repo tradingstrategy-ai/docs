@@ -5676,6 +5676,18 @@
     "short_description": "Shows that a deep network trained to maximise the Sharpe ratio is equivalent to a very large factor model. Reusing the network's learned features with directly calculated weights raises the out-of-sample Sharpe ratio to 1.6 on mega-cap and 1.9 on large US stocks, against 1.3 and 1.6 for a random-feature benchmark."
   },
   {
+    "title": "Learning to Trade Efficiently with Financial World Models",
+    "authors": "Humzah Merchant, Bradford Levy, Randall Balestriero",
+    "publication_year": 2026,
+    "download_page": "https://arxiv.org/abs/2612.41421",
+    "source_file": "machine-learning.rst",
+    "included_in_index_at": "2027-01-01",
+    "filename": "learning-to-trade-efficiently-with-financial-world-models.pdf",
+    "downloaded_at": "2027-01-01",
+    "download_failure_reason": null,
+    "short_description": "A financial world model predicts the next 15-minute market representation and trains a separate trading policy to optimise Sharpe after simulated costs. In the 2015–2024 liquid-stock tests it reports a mean 15-minute net Sharpe of 8.55 with lower training compute than both baselines at their largest tested budgets. A separate pooled daily portfolio analysis reports a Sharpe of 5.93."
+  },
+  {
     "title": "Machine Learning vs. Economic Restrictions: Evidence from Stock Return Predictability",
     "authors": "Doron Avramov, Si Cheng, Lior Metzker",
     "publication_year": 2023,
