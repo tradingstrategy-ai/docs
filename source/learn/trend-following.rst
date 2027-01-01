@@ -808,3 +808,46 @@ The replay uses 43,810 hourly Binance BTCUSDT spot records from 2021 through 202
 By 贤二 (Xian’er, @dominolu), December 2026. The heading is an English translation.
 
 `Read the paper <https://github.com/dominolu/quant-research/blob/main/strategies/STR-002/report.md>`__
+
+Replicate Me If You Can: How to Clone Institutional Trend Following Funds
+-------------------------------------------------------------------------
+
+Concretum Research shows how to imitate large :term:`trend-following` funds using only their published daily returns. These funds are often called CTAs, short for commodity trading advisors. The method is *top-down* replication: a regression works out which :term:`futures` positions would best explain the funds' recent returns, and the replica then holds those positions. The alternative, *bottom-up* replication, tries to rebuild a manager's trading rules, as the authors did in `You Can Trade (Almost) Like Mulvaney <https://concretumgroup.substack.com/p/you-can-trade-almost-like-mulvaney>`__. The approach draws on `In Pursuit of Trend-Following Beta: The Promise and Pitfalls of Replication <https://www.pm-research.com/content/iijaltinv/27/4/22>`__ by Braun, Hoffstein and Jablecki (2024).
+
+The article is partly paywalled. The public part, summarised here, covers the idea, the results and the number of markets needed. The full technical description, and the improvements over plain regression, are for paid subscribers.
+
+**How it works**
+
+1. **Choose a target.** An equal-weighted basket of four large trend-following mutual funds, with almost $8 billion under management together. They charge an average of 1.42% a year and no performance fee, so their daily returns can be used without adjustment.
+2. **Choose the markets.** 40 futures: 11 equity indices, 10 interest rate contracts, 9 currencies and 10 commodities.
+3. **Infer positions.** Each day, regress the target's recent returns on the returns of the futures. The coefficients are the positions to hold next. Ordinary least squares is the starting point.
+4. **Trade with limits.** Orders are filled one day late, and a position is adjusted only when it is more than 25% away from its target. Costs are $10 per contract, covering commissions, fees and slippage. Spare cash earns the US federal funds rate.
+
+Our summary: individual trend funds differ widely, but a group of them mostly shares a few large positions, so a simple model can follow the group without knowing anyone's rules. The attraction is the fee. The replica earned about what the funds would have earned before management fees. Because positions are estimated from past returns, a replica always reacts late to changes, and it follows the group in bad periods as well as good ones.
+
+**Key metrics**, November 2014 to December 2026:
+
+- **Replica, after trading costs**: 5.6% a year, volatility 8.5%, :term:`Sharpe` ratio 0.68, :term:`maximum drawdown <Maximum Drawdown>` -13.0%
+- **Target funds, before fees**: 5.7% a year, volatility 9.4%, Sharpe 0.64, maximum drawdown -18.2%
+- **Target funds, as published**: 4.3% a year, volatility 9.4%, Sharpe 0.49, maximum drawdown -21.1%
+- **Similarity to the published funds**: daily correlation 0.80, :term:`beta` 0.73 and :term:`tracking error` 5.7% a year
+- **Alpha**: 2.4% a year, significant only at the 10% level
+
+**Comparison with a real product**: a 10-market version was compared with DBMF, an exchange-traded fund that uses the same idea, from May 2019 to December 2026. The replica returned 9.9% a year, against 10% for DBMF with its 0.85% fee added back. Sharpe ratios were 0.89 and 0.84, and the monthly correlation was 86%.
+
+**How many markets are needed**: tracking error fell from 10.5% with 4 markets to 6.4% with 20 and 5.9% with 28. Beyond about 30 markets it stayed near 5.6-5.7%, even with 72. The Sharpe ratio rose further, to 0.84, but the authors trace two of the jumps mainly to sugar and UK natural gas. Those markets made money themselves and did not make the copy more accurate.
+
+For strategy development, the main lessons are that a small set of liquid futures captures most of what large trend funds do, and that a copy should be judged by tracking error, not by its Sharpe ratio. A higher Sharpe ratio from adding markets can be luck rather than better replication.
+
+Our caveats:
+
+- These are simulated results. The public part does not say how long the regression window is, or whether the figures come from plain least squares or from the improved method behind the paywall. The results cannot be reproduced from the free text.
+- The four funds are not named in the public text, and appear to be chosen for their size today. Large surviving funds tend to have done well, which may flatter the target.
+- The article links the 2.4% alpha to avoided fees, but the fees average only 1.42%. The rest may come from the replica's lower beta, different positions or chance.
+- The Sharpe ratios do not subtract the interest earned on cash, so they are higher than the usual definition would give.
+- A tracking error of 5.7% is large next to a volatility of 8.5%. The replica can differ noticeably from the funds in any single year, and on the chart it ran well ahead of them from 2016 to 2020.
+- Concretum sells subscriptions to its research.
+
+By Concretum Research, December 18, 2026.
+
+`Read the blog post <https://concretumgroup.substack.com/p/replicate-me-if-you-can>`__.

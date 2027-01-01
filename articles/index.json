@@ -14508,6 +14508,18 @@
     "short_description": null
   },
   {
+    "title": "Replicate Me If You Can: How to Clone Institutional Trend Following Funds",
+    "authors": "Concretum Research",
+    "publication_year": 2026,
+    "download_page": "https://concretumgroup.substack.com/p/replicate-me-if-you-can",
+    "source_file": "trend-following.rst",
+    "included_in_index_at": "2027-01-01",
+    "filename": "replicate-me-if-you-can.pdf",
+    "downloaded_at": "2027-01-01",
+    "download_failure_reason": null,
+    "short_description": "Shows how to imitate large trend-following funds by regressing their published daily returns on futures returns and holding the implied positions. From November 2014 to December 2026 a simulated 40-market replica returned 5.6% a year after costs with a Sharpe ratio of 0.68 and a 0.80 daily correlation to the funds, and tracking stopped improving beyond about 30 markets. The implementation details are paywalled, and the PDF holds only the public part."
+  },
+  {
     "title": "Rethinking Trend Following: Optimal Regime-Dependent Allocation",
     "authors": null,
     "publication_year": null,
