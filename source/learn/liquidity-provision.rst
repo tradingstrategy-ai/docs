@@ -383,3 +383,68 @@ Our caveats:
 By 财经老王 (`@linda6248130564 <https://x.com/linda6248130564>`__). Original analysis by Matys (`@herman_m8 <https://x.com/herman_m8>`__).
 
 `Read the post <https://x.com/linda6248130564/status/2137107475614843233>`__.
+
+30 Days of Market Making
+------------------------
+
+An X article by gm (@greedymaximizer) on a first profitable month of :term:`market making <Market making>`, after several earlier attempts that only lost money. The author shares the results, the average profit per fill over time, and the lessons learned. The article does not name the exchange or the market. It links to three learning resources, whose advice is summarised below.
+
+**Results**, 15 November to 17 December 2026:
+
+- Profit of about $5,500 after fees, from starting equity of about $2,500
+- $56 million of volume in about 127,000 fills, which is about 1 :term:`basis point <Basis point>` of profit per dollar traded
+- 28 of 33 days positive, with a :term:`maximum drawdown <Maximum Drawdown>` of 2.8%
+- :term:`Sharpe` ratio of about 14, which the author calls "pointless"
+
+The article also shows *markouts*: the profit on a fill if the position is valued at the market price some time later. For 100,000 :term:`maker <Maker order>` fills, the average after fees was +2.08 basis points at the moment of the fill, +0.84 after one second, and about +1.0 from five seconds to five minutes. The early drop is *adverse selection*: the price tends to move against a market maker just after a fill, because better-informed traders choose when to trade.
+
+**The author's lessons**
+
+1. **Build a simulator first.** It should roughly match live fills and conditions on the exchange. The author calls this the most useful step, because otherwise ideas can only be tested with real money.
+2. **Track your own orders and positions.** Waiting for the exchange to confirm open orders and balances is too slow, so the bot must keep its own record, including orders still in flight.
+3. **Keep pricing simple.** Take the price from a venue that leads price discovery and quote around it.
+4. **Do not expect signals to fix execution.** :term:`Order book imbalance` had an :term:`information coefficient <Information coefficient (IC)>` of +0.14 over one second in the author's test, but better price prediction does not necessarily improve fills. Keeping a good place in the order queue matters as much.
+
+Our summary: the markout chart is the most useful part. More than half of the initial 2.08 basis points is gone within a second, and what remains is the whole business. The numbers are consistent: 0.99 basis points on $49.8 million of maker volume is about $4,900, close to the reported profit. They also show how thin the margin is. One more basis point of fees or adverse selection would have removed nearly all of the profit.
+
+**Advice from the linked resources**
+
+*Jeff Yan, founder of Hyperliquid*, in a `2023 interview on Flirting with Models <https://youtu.be/HqCksxcX49w>`__. Times refer to the video:
+
+- **Choose making or taking by the work you prefer** (from 5:52). Making depends more on infrastructure, taking more on statistical models. A taker may trade once a day and still do well. A maker that is slow 1% of the time can lose what it earned in the other 99%.
+- **Expect markouts to fall** (from 8:00). A maker's profit is highest at the moment of the fill and then decays. The aim is that it does not decay below zero, which is the shape of gm's chart.
+- **Look at the raw data** (from 10:02). Record everything the exchange sends, look for outliers, and learn what each timestamp means. One exchange once swapped the price and size fields in its feed.
+- **Use the most liquid venue as the :term:`fair value <Fair value>`, with care** (from 14:19). It is a good first approximation, but prices can separate when, for example, one exchange stops withdrawals and the gap can no longer be arbitraged.
+- **Work on the weakest part** (from 18:29). Results behave like a product of infrastructure and model quality, not a sum, so improving the smallest factor helps most.
+- **Start at either extreme** (from 20:38). Choose the largest exchange, or a small one that big firms ignore. Mid-sized venues have similar competition, less volume and fewer retail orders. Getting something small to work live teaches the whole process.
+- **Start with simple protection against manipulation** (from 30:12). His team first lost up to a day's profit in a minute to manipulated prices. Their first fix was a rule that switched the strategy off after a specific pattern of losses.
+
+*Annanay Kapila, founder of the exchange QFEX and formerly of Flow Traders and Tower Research*, in the lecture `Greed Makes Markets <https://youtu.be/iqEFMb1aKNU>`__:
+
+- **Know what you are paid for** (from 25:09). Buyers and sellers arrive at different times. The market maker holds the risk in between and earns the spread for it.
+- **Price, edge and fill rate trade off** (from 28:00). Edge is the distance between your quote and fair value. A wider quote earns more per trade but fills less often.
+- **Queue position matters** (from 29:08). Most exchanges fill the earliest order at a price first. Joining a long queue means fewer fills, while being first at a new price level earns priority but risks being wrong about fair value.
+- **You trade most when you are wrong** (from 30:06). Arbitrageurs hit quotes based on a bad fair value, so the average fill is worse than the average quote.
+- **Size by confidence** (from 41:34). Quote more where fair value is well known, as in a busy market with a deep :term:`order book <Order book>`, and less in a thin one.
+
+*yenwod*, in `How to HFT <https://x.com/yenwod_/status/2119896129794126320>`__, which gm recommends reading first. It is covered in more detail in :doc:`algorithmic-trading`:
+
+- Log every message, and make a replay of the log reproduce the live decisions exactly.
+- Separate state tracking, the desired quotes, and the code that reconciles the two.
+- Sort fills into good and bad, and study what happened around each.
+- Calibrate the simulator against real sessions, including random latency.
+- Do signal research last. A short-term price predictor is unlikely to make money alone, but it can improve fills.
+
+**Where the sources agree and differ**: gm, Jeff Yan and yenwod all advise beginners to get infrastructure and execution right before working on clever prediction. Kapila's lecture gives more weight to prediction: it says that trading firms compete by building a very good fair value model. For the starting price, gm and Jeff Yan use a leading venue, while the lecture uses the mid-price as a first estimate. gm and yenwod both recommend a simulator matched to live trading.
+
+Our caveats:
+
+- One month is a short record, and the author says that it "somehow" started working. Earlier attempts lost money, and no figures are given for them.
+- The profit cannot be assumed to scale. It came from a very small account, and both daily volume and profit growth slowed in December.
+- The chart shows almost no volume at weekends and on 26 November, which was Thanksgiving. This suggests a market tied to US trading hours, or a bot that was switched off on those days. The article does not explain it, so the results may not carry over to a market that trades around the clock.
+- The article gives no code, quoting rules, leverage or inventory limits, and we have not verified the figures.
+- Both video speakers run exchanges that benefit from more market makers. The interview dates from 2023, so its comments on specific venues may be out of date. We worked from the automatic captions.
+
+By gm (`@greedymaximizer <https://x.com/greedymaximizer>`__), January 1, 2027.
+
+`Read the article <https://x.com/greedymaximizer/status/2138791249557753988>`__.

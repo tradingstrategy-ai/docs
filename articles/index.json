@@ -4728,6 +4728,18 @@
     "short_description": "Crypto tokenomics factor that goes long low-inflation and short high-inflation tokens using protocol-level supply data; illustrative Top 40 portfolio by Unravel with the lowest turnover in its catalogue. Sharpe 1.30 on Binance since 2020 and 2.14 on Hyperliquid since October 2024."
   },
   {
+    "title": "30 Days of Market Making",
+    "authors": "gm (@greedymaximizer)",
+    "publication_year": 2027,
+    "download_page": "https://x.com/greedymaximizer/status/2138791249557753988",
+    "source_file": "liquidity-provision.rst",
+    "included_in_index_at": "2027-01-01",
+    "filename": "30-days-of-market-making.pdf",
+    "downloaded_at": "2027-01-01",
+    "download_failure_reason": null,
+    "short_description": "X article on a first profitable month of market making: about $5,500 after fees on $56 million of volume, with maker markouts falling from +2.08 basis points at the fill to about +1.0 after five seconds. The main lessons are to build a simulator that matches live fills, track orders and positions locally, and quote around the price of a leading venue. The entry also summarises advice from the linked Jeff Yan interview, Annanay Kapila lecture and How to HFT article."
+  },
+  {
     "title": "Advanced Market Making",
     "authors": "Quant Arb (The Quant Stack)",
     "publication_year": 2025,
