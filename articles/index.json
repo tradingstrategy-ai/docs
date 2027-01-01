@@ -1866,9 +1866,9 @@
     "download_page": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7654039",
     "source_file": "backtesting.rst",
     "included_in_index_at": "2027-01-01",
-    "filename": null,
-    "downloaded_at": null,
-    "download_failure_reason": "ssrn_paywall",
+    "filename": "look-ahead-bias-has-no-deflator-quantifying-the-same-bar-execution-error.pdf",
+    "downloaded_at": "2027-01-01",
+    "download_failure_reason": null,
     "short_description": "Runs identical daily crypto momentum positions through several profit-and-loss ledgers to measure the effect of crediting returns from before the trading decision. On Bitcoin from 2017 to 2026 the same-bar error raises final wealth from 14.41x to 6,094.94x and Sharpe from 1.01 to 2.81. The authors argue that no statistical correction can repair such timing errors and propose a four-test check."
   },
   {
