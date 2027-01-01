@@ -9696,6 +9696,30 @@
     "short_description": "Crosses four deep RL algorithms with four state representations and four rewards, trains each of the 64 combinations with five seeds (320 agents), and backtests them on 20 S&P 500 stocks over 2021-2022. The best agents gain 23-28% and beat a mean-variance baseline, but their out-of-sample information ratio falls to about 0.6 of the validation value and declines month by month, showing that the agents overfit to assets that won during training."
   },
   {
+    "title": "Beyond Model Capacity: An Empirical Study of PPO for Portfolio Allocation",
+    "authors": "Shun-Wen Lin, Mi-Yen Yeh, Wei-Pang Kao",
+    "publication_year": 2026,
+    "download_page": "https://arxiv.org/abs/2611.35631",
+    "source_file": "reinforcement-learning.rst",
+    "included_in_index_at": "2027-01-01",
+    "filename": "beyond-model-capacity-an-empirical-study-of-ppo-for-portfolio-allocation.pdf",
+    "downloaded_at": "2027-01-01",
+    "download_failure_reason": null,
+    "short_description": "Tests why a PPO agent allocating among 103 Taiwanese stocks loses to buy and hold, using turnover-matched random portfolios, a momentum rule and imitation learning. The agent shows no significant selection advantage over random picks at equal turnover, while the same network can profitably imitate momentum, pointing to optimisation and not model capacity as the problem."
+  },
+  {
+    "title": "Certifying Reward Alignment in Portfolio Reinforcement Learning",
+    "authors": "Matin Tavakoli, Seyedreza Tavakoli, Faezeh Salmani, Amir Amini, Mohammad Hossein Rohban, Gholamali Aminian, Ali Habibnia",
+    "publication_year": 2026,
+    "download_page": "https://arxiv.org/abs/2610.34153",
+    "source_file": "reinforcement-learning.rst",
+    "included_in_index_at": "2027-01-01",
+    "filename": "certifying-reward-alignment-in-portfolio-reinforcement-learning.pdf",
+    "downloaded_at": "2027-01-01",
+    "download_failure_reason": null,
+    "short_description": "Develops a decision audit that separates reward misspecification from learning error for mean-variance objectives. A corrected reward cuts the distance to the ideal policy by 59.2% in simulated markets, but closer alignment does not improve historical performance on US industry portfolios."
+  },
+  {
     "title": "Deep Deterministic Portfolio Optimization",
     "authors": "Ayman Chaouki, Stephen Hardiman, Christian Schmidt, Emmanuel Sérié, Joachim de Lataillade",
     "publication_year": 2020,
@@ -9730,6 +9754,18 @@
     "downloaded_at": "2026-05-15",
     "download_failure_reason": null,
     "short_description": null
+  },
+  {
+    "title": "Deep Reinforcement Learning at the Edge of the Statistical Precipice",
+    "authors": "Rishabh Agarwal, Max Schwarzer, Pablo Samuel Castro, Aaron Courville, Marc G. Bellemare",
+    "publication_year": 2021,
+    "download_page": "https://arxiv.org/abs/2108.13264",
+    "source_file": "reinforcement-learning.rst",
+    "included_in_index_at": "2027-01-01",
+    "filename": "deep-reinforcement-learning-at-the-edge-of-the-statistical-precipice.pdf",
+    "downloaded_at": "2027-01-01",
+    "download_failure_reason": null,
+    "short_description": "Shows that reinforcement learning comparisons based on a few training runs are often unreliable, using 100 runs of five algorithms on Atari 100k. Recommends bootstrap confidence intervals, performance profiles and the interquartile mean, implemented in the rliable library."
   },
   {
     "title": "Deep Reinforcement Learning for Cryptocurrency Trading: Practical Approach to Address Backtest Overfitting",
@@ -9840,6 +9876,18 @@
     "short_description": "This paper presents FinRL-Meta, an open-source library providing hundreds of gym-style market environments built via a DataOps pipeline that collects dynamic real-world market datasets and processes them for financial reinforcement learning research. The framework addresses key challenges of low signal-to-noise ratio, survivorship bias, and backtesting overfitting by providing standardized environments, reproduced benchmark papers, and community competition infrastructure."
   },
   {
+    "title": "FinRL-X: An AI-Native Modular Infrastructure for Quantitative Trading",
+    "authors": "Hongyang Yang, Boyu Zhang, Yang She, Xinyu Liao, Xiaoli Zhang",
+    "publication_year": 2026,
+    "download_page": "https://arxiv.org/abs/2603.21330",
+    "source_file": "reinforcement-learning.rst",
+    "included_in_index_at": "2027-01-01",
+    "filename": "finrl-x-an-ai-native-modular-infrastructure-for-quantitative-trading.pdf",
+    "downloaded_at": "2027-01-01",
+    "download_failure_reason": null,
+    "short_description": "Presents an open-source trading framework in which stock selection, allocation, timing and risk modules all exchange target portfolio weights, shared by backtests and broker execution. In the 2018-2025 tests, the timing module explains most of the improvement across reinforcement learning and classical allocators."
+  },
+  {
     "title": "FinRL: A Deep Reinforcement Learning Library for Automated Stock Trading in Quantitative Finance",
     "authors": "Xiao-Yang Liu, Hongyang Yang, Qian Chen, Runjia Zhang, Liuqing Yang, Bowen Xiao, Christina Dan Wang",
     "publication_year": 2020,
@@ -9900,6 +9948,18 @@
     "short_description": "Trains trading systems directly on risk-adjusted return after costs with recurrent reinforcement learning, without a forecasting model or value function. On S&P 500 and Treasury bill allocation over 1970-1994 it reaches a Sharpe ratio of 0.83, against 0.63 for Q-learning and 0.34 for buy and hold."
   },
   {
+    "title": "M3FT: Micro-Macro-Micro Reasoning for Multi-Agent Cryptocurrency Perpetual Futures Trading",
+    "authors": "Jiashun Wang, Beile Wang, Guangyan Gan, Wentao Zhang, Siguang Li, Shuo Sun, Yunbo Lu, Lin William Cong",
+    "publication_year": 2026,
+    "download_page": "https://arxiv.org/abs/2611.10586",
+    "source_file": "reinforcement-learning.rst",
+    "included_in_index_at": "2027-01-01",
+    "filename": "m3ft-micro-macro-micro-reasoning-for-multi-agent-cryptocurrency-perpetual-futures-trading.pdf",
+    "downloaded_at": "2027-01-01",
+    "download_failure_reason": null,
+    "short_description": "Combines language model interpretation of numerical market data with multi-agent reinforcement learning to trade four Binance perpetual futures in a shared margin account. All four language-conditioned versions had positive average test returns while numerical-only agents lost money, but variation across four seeds exceeds the average returns."
+  },
+  {
     "title": "Market Making via Reinforcement Learning",
     "authors": "Thomas Spooner, John Fearnley, Rahul Savani, and Andreas Koukorinis",
     "publication_year": 2018,
@@ -9948,6 +10008,30 @@
     "short_description": "ACM ICAIF 2025 paper using a hierarchical multi-agent RL framework (adversary, self-interested, zero-sum and hybrid market makers trained with PPO) to test whether competing RL market makers learn to collude. They find no collusion — herding ratio 0.000 across all heterogeneous pairings — attributing this to the exogenous price process, unlike retail-pricing settings where agents do form cartels. The zero-sum agent dominates by quoting tighter (83.6% market share) which narrows spreads but lowers combined PnL."
   },
   {
+    "title": "Offline Reinforcement Learning with Implicit Q-Learning",
+    "authors": "Ilya Kostrikov, Ashvin Nair, Sergey Levine",
+    "publication_year": 2021,
+    "download_page": "https://arxiv.org/abs/2110.06169",
+    "source_file": "reinforcement-learning.rst",
+    "included_in_index_at": "2027-01-01",
+    "filename": "offline-reinforcement-learning-with-implicit-q-learning.pdf",
+    "downloaded_at": "2027-01-01",
+    "download_failure_reason": null,
+    "short_description": "Introduces implicit Q-learning (IQL), an offline reinforcement learning method that never evaluates actions missing from the dataset and instead uses expectile regression. It scored 378.0 against 303.6 for CQL on maze tasks in the D4RL benchmark and trains about four times faster."
+  },
+  {
+    "title": "Optimizing Portfolio with Two-Sided Transactions and Lending: A Reinforcement Learning Framework",
+    "authors": "Ali Habibnia, Mahdi Soltanzadeh",
+    "publication_year": 2024,
+    "download_page": "https://arxiv.org/abs/2408.05382",
+    "source_file": "reinforcement-learning.rst",
+    "included_in_index_at": "2027-01-01",
+    "filename": "optimizing-portfolio-with-two-sided-transactions-and-lending-a-reinforcement-learning-framework.pdf",
+    "downloaded_at": "2027-01-01",
+    "download_failure_reason": null,
+    "short_description": "Trains a Soft Actor-Critic agent with a loss-averse profit and loss reward to hold long, short and cash positions in 12 Binance perpetual futures. It returned 575.6% and 145.6% in two four-month tests, with a 65.5% maximum drawdown in the first, and does not mention funding payments."
+  },
+  {
     "title": "Performance Functions and Reinforcement Learning for Trading Systems and Portfolios",
     "authors": "John Moody, Lizhong Wu, Yuansong Liao, Matthew Saffell",
     "publication_year": 1998,
@@ -9970,6 +10054,18 @@
     "downloaded_at": "2026-12-05",
     "download_failure_reason": null,
     "short_description": "Turns correlated assets into uncorrelated principal-component portfolios, uses a Sharpe-ratio UCB bandit to pick one passive and one active portfolio each period, and mixes them to minimise variance. On Fama-French 48/100 monthly portfolios and weekly ETF and large-cap stock data it beats equal-weight, value-weight, minimum-variance, OLMAR and a naive single-asset bandit on Sharpe ratio and terminal wealth, although only two of four Sharpe gains over equal weight are significant."
+  },
+  {
+    "title": "Proximal Policy Optimization Algorithms",
+    "authors": "John Schulman, Filip Wolski, Prafulla Dhariwal, Alec Radford, Oleg Klimov",
+    "publication_year": 2017,
+    "download_page": "https://arxiv.org/abs/1707.06347",
+    "source_file": "reinforcement-learning.rst",
+    "included_in_index_at": "2027-01-01",
+    "filename": "proximal-policy-optimization-algorithms.pdf",
+    "downloaded_at": "2027-01-01",
+    "download_failure_reason": null,
+    "short_description": "Introduces proximal policy optimisation (PPO), which clips policy changes so that several training passes can safely reuse the same batch of experience. It outperformed other online policy gradient methods on simulated robot tasks and learned fastest on 30 of 49 Atari games."
   },
   {
     "title": "Recent Advances in Reinforcement Learning in Finance",
@@ -10042,6 +10138,18 @@
     "downloaded_at": "2026-12-05",
     "download_failure_reason": null,
     "short_description": "Develops a model-free actor-critic RL algorithm that optimises time-consistent dynamic convex risk measures such as dynamic CVaR, using a derived policy-gradient formula and nested simulation. In simulated statistical arbitrage, option hedging under a Heston model and robot cliff-walking, risk-sensitive policies trade less aggressively and give narrower outcome distributions with fewer large losses than risk-neutral ones."
+  },
+  {
+    "title": "Reinforcement Learning with Maskable Stock Representation for Portfolio Management in Customizable Stock Pools",
+    "authors": "Wentao Zhang, Yilei Zhao, Shuo Sun, Jie Ying, Yonggang Xie, Zitao Song, Xinrun Wang, Bo An",
+    "publication_year": 2024,
+    "download_page": "https://arxiv.org/abs/2311.10801",
+    "source_file": "reinforcement-learning.rst",
+    "included_in_index_at": "2027-01-01",
+    "filename": "reinforcement-learning-with-maskable-stock-representation-for-portfolio-management-in-customizable-stock-pools.pdf",
+    "downloaded_at": "2027-01-01",
+    "download_failure_reason": null,
+    "short_description": "Presents EarnMore, which trains one agent on a large stock pool and uses learned masks to trade any subset without retraining. It reports 97.2% annual return and a Sharpe ratio of 2.03 on S&P 500 stocks, ahead of 14 baselines, with no stated trading costs."
   },
   {
     "title": "Reinforcement-Learning Based Portfolio Management with Augmented Asset Movement Prediction States",

@@ -727,3 +727,209 @@ The training test is a proof of concept. It uses one synthetic path, leaves tran
 By Reza Roshanpour, Mohammadreza Parsanejad, and Mir Saman Pishvaee.
 
 `Read the paper <https://link.springer.com/article/10.1007/s44163-026-01643-z>`__
+
+Beyond Model Capacity: An Empirical Study of PPO for Portfolio Allocation
+-------------------------------------------------------------------------
+
+The paper asks why a reinforcement learning agent that picks Taiwanese stocks loses to :term:`buy and hold`. The agent is trained with proximal policy optimisation (PPO, see `Proximal Policy Optimization Algorithms`_) and holds the top 15 of 103 stocks each day. The authors train 100 models under the same protocol and test the usual explanations one by one: too little training, features without signal, and a network that is too small.
+
+Our summary: none of these explanations holds up. Random portfolios that trade as much as the agent do about equally well, so the agent shows no clear stock-picking skill. A simple 60-day :term:`momentum` rule, built from information the network already receives, beats both. The same network can also learn to copy that rule and make money, so its size is not the limit. When PPO continues training from such a copy, results get worse, even on PPO's own training objective. The authors suspect two causes, which they have not proven: random exploration, which adds costly trading, and giving credit to 104 outputs when only 15 stocks are traded.
+
+The tests are a useful checklist for any trading agent. Compare it with random picks at the same :term:`turnover`, with a simple rule at the same cost, and with a portfolio that never trades. Then check whether training improves the objective it is meant to improve.
+
+Data and code: daily closing prices of 103 Taiwanese stocks from January 2016. Training ends in 2021, validation covers 2022-2024, and the test runs from January 2025 to July 2026. A second check uses 98 S&P 100 stocks. Trades cost 0.15% per side. The authors say the analysis code will be published. The price data has vendor restrictions.
+
+Key metrics, test period, after costs:
+
+- Buy and hold returned 240.1%, the momentum rule 308.4%, the median PPO model 189.7% and the median random portfolio with matched turnover 189.1%.
+- 29 of 100 PPO models beat buy and hold. Of the 32 networks that copied the momentum rule, 25 did, with a median return of 341.3%.
+- The stocks PPO picked earned 1.50 basis points a day more than the universe, but its trading cost 2.81.
+- In eight runs where PPO continued from a copied policy, the median return fell from 387.4% to 199.3%.
+- The copied policies had :term:`Sharpe` ratios from 1.22 to 3.31 and :term:`maximum drawdowns <Maximum Drawdown>` from 27% to 39%.
+
+Absolute returns are too optimistic. All stocks survived the whole period (:term:`survivorship bias`), the test was a strong bull market, and trades fill at the same closing price used for the decision. With a one-day delay, the momentum rule returned 214.7%, below buy and hold.
+
+By Shun-Wen Lin, Mi-Yen Yeh and Wei-Pang Kao (Academia Sinica).
+
+`Read the paper <https://arxiv.org/abs/2611.35631>`__
+
+M3FT: Micro-Macro-Micro Reasoning for Multi-Agent Cryptocurrency Perpetual Futures Trading
+------------------------------------------------------------------------------------------
+
+M3FT combines large language models (LLMs) with reinforcement learning to trade four Binance :term:`perpetual futures <perpetual future>` (BTC, ETH, BNB and DOT) from one shared margin account. The language model turns numerical market data into a written view of the market. A separate trading agent for each contract then uses both the numbers and the text to set its position.
+
+Our summary: the language model gets no news or other extra data, so the test isolates whether describing the same numbers in words helps. The agents for the four contracts exchange views and review the joint risk before trading. The LLM itself is not trained; only the trading policy learns. The account simulation is more realistic than in many crypto studies: it includes fees, signed :term:`funding <Funding rate>` payments, margin and :term:`liquidation`, and trades at the first price of the next day.
+
+Data and code: daily Binance data from January 2021 to July 2026, with the test period starting in June 2025. Fees are 0.04% per trade and positions can reach three times the account value. The paper does not link to code.
+
+Key metrics, average per 120-day test episode, with the standard deviation across four training seeds:
+
+- The best M3FT version (DeepSeek with the MADDPG learning method) returned 9.9% ± 16.2%, with a :term:`Sharpe` ratio of 0.37 and a :term:`maximum drawdown` of 29.2%.
+- The most balanced version (GPT with MATD3) returned 5.6% ± 10.9%, with a Sharpe ratio of 0.34 and a maximum drawdown of 19.4%.
+- All four agents trained on numbers alone lost money on average, from -0.9% to -9.1%.
+- Asking the language model directly for positions, without any training, returned 4.6%.
+
+The evidence is weak. The variation between seeds is larger than the average returns, and Sharpe ratios are low. The best version used 2.7 times :term:`leverage` on average and placed 81% of its positions near the limit. The six test episodes come from about 13 months of data, so they overlap. :term:`Slippage` and order book depth are not modelled.
+
+By Jiashun Wang, Beile Wang, Guangyan Gan, Wentao Zhang, Siguang Li, Shuo Sun, Yunbo Lu and Lin William Cong.
+
+`Read the paper <https://arxiv.org/abs/2611.10586>`__
+
+Certifying Reward Alignment in Portfolio Reinforcement Learning
+---------------------------------------------------------------
+
+An investor's goal has to be translated into a reward before a reinforcement learning agent can learn it. This paper shows that an agent can maximise its reward very well and still follow a different goal from the one intended. The authors build a test that separates two kinds of error: a reward that does not match the goal, and an agent that has not learned the reward properly.
+
+Our summary: the goal studied is the classic trade-off between average return and variance at the end of the investment period. A common shortcut is to reward each step's profit minus a penalty on its square. This penalises gains as well as risk, and it ignores how today's position interacts with later ones. The authors correct the reward for both effects. They also calculate an upper limit on how much the agent could gain by changing a single decision, which can serve as an acceptance test before deployment.
+
+The main lesson for practitioners is a limit. Matching the goal more closely did not improve historical investment results. A correct reward makes the agent do what was asked, but it does not fix poor return and risk estimates.
+
+Data and code: simulated markets with two regimes, and monthly US industry portfolios from Kenneth French's data library for 1990-2025 (10, 30 and 49 industries). Code, data and results are in the `Reward-alignment repository <https://github.com/DataismLab/Reward-alignment>`__.
+
+Key metrics:
+
+- In the simulated markets, the corrected reward reduced the distance to the ideal policy by 59.2%, and the possible gain from changing one decision by 81.4%.
+- The same correction inside PPO reduced them by 33.3% and 49.8%.
+- On ten industries, the corrected reward had a :term:`Sharpe` ratio of 0.570, against 0.573 for the uncorrected one. Equal weights reached 0.622 and the minimum variance portfolio 0.645.
+- The acceptance test needs a lot of data. Even with 786,432 fresh observations, an example with a strict tolerance was inconclusive.
+
+The historical test checks a one-period portfolio calculation, not the reinforcement learning agents. Maximum drawdown and annual return are not among the main reported results.
+
+By Matin Tavakoli, Seyedreza Tavakoli, Faezeh Salmani, Amir Amini, Mohammad Hossein Rohban, Gholamali Aminian and Ali Habibnia. Accepted at a workshop of ACM ICAIF 2026.
+
+`Read the paper <https://arxiv.org/abs/2610.34153>`__
+
+FinRL-X: An AI-Native Modular Infrastructure for Quantitative Trading
+---------------------------------------------------------------------
+
+FinRL-X is an open-source trading framework from the AI4Finance Foundation, the group behind FinRL. It covers data, strategy, :term:`backtesting <Backtest>` and live order execution. Its central idea is that every strategy component outputs the same thing: a list of target portfolio weights. The backtest and the broker connection both read those weights, so the strategy does not have to be rewritten for live trading.
+
+Our summary: a strategy is built in four steps: choose the stocks, allocate between them, adjust for market timing, and apply a risk limit to the whole portfolio. Each step can be a simple rule or a trained model. This makes it easy to swap one part and measure its effect. The paper's own comparison shows why that matters: most of the improvement came from the timing rule, not from reinforcement learning.
+
+Data and code: US stocks and ETFs, January 2018 to October 2025, with costs of 0.10% per side, followed by paper trading at Alpaca from October 2025 to March 2026. The code is in the `FinRL-Trading repository <https://github.com/AI4Finance-Foundation/FinRL-Trading>`__ under the Apache 2.0 licence.
+
+Key metrics, backtest:
+
+- Reinforcement learning without timing: 12% a year, :term:`Sharpe` ratio 0.55, :term:`maximum drawdown` 31%.
+- Reinforcement learning with timing: 17% a year, Sharpe ratio 0.89, maximum drawdown 27%.
+- Equal weights with the timing step: 14% a year, Sharpe ratio 0.87, maximum drawdown 23%.
+- Minimum variance with the timing step: 16% a year, Sharpe ratio 0.90, maximum drawdown 27%.
+- SPY: 14% a year with a Sharpe ratio of 0.84. QQQ: 19% a year with a Sharpe ratio of 0.95.
+- A separate weekly rotation strategy returned 22.3% a year with a Sharpe ratio of 1.10, a maximum drawdown of 21.5% and a win rate of 54.8%.
+
+In paper trading, a combined strategy gained 19.8% while SPY lost 2.5%, with a maximum drawdown of 12.2%. The period is under five months, and the authors say it is not meant as evidence of an edge. The rotation strategy comes from a separate results table, which starts at a different date and gives different figures for SPY and QQQ, so do not compare it directly with the other results.
+
+By Hongyang Yang, Boyu Zhang, Yang She, Xinyu Liao and Xiaoli Zhang (AI4Finance Foundation).
+
+`Read the paper <https://arxiv.org/abs/2603.21330>`__
+
+Optimizing Portfolio with Two-Sided Transactions and Lending: A Reinforcement Learning Framework
+------------------------------------------------------------------------------------------------
+
+The paper trains a reinforcement learning agent to manage 12 cryptocurrencies on the Binance :term:`perpetual futures <perpetual future>` market. Unlike most earlier work, the agent can go short as well as long, and it can lend or borrow USDT. It :term:`rebalances <Rebalance>` every four hours using the last 48 hours of prices.
+
+Our summary: the agent uses Soft Actor-Critic, a method suited to continuous choices such as portfolio weights. The key design choice is the reward. It counts profits and losses for each asset separately and weighs losses 25 times more than profits, with a smaller penalty on trading costs. An agent trained on plain returns did not learn a stable policy in the same setup. The way the paper writes long, short and cash weights into one action is useful for anyone building a similar agent.
+
+Data and code: hourly prices from CryptoDataDownload in two 16-month periods, each with 12 months of training and 4 months of testing. The tests cover May to September 2022 and June to October 2023. Trading fees are 0.05%, lending earns 3% a year and borrowing costs 5%. The paper does not link to code.
+
+Key metrics, after trading fees, for each four-month test:
+
+- 2022: total return 575.6%, :term:`maximum drawdown` 65.5%, :term:`Sortino` ratio 14.4, win rate 52.8%. The return-only agent made 33.6%, and the traditional portfolio methods lost 25% to 28%.
+- 2023: total return 145.6%, maximum drawdown 18.4%, Sortino ratio 5.4, win rate 51.7%. The return-only agent made 20.4%, and the traditional methods lost 1% to 5%.
+- Reported :term:`Sharpe` ratios are 10.5 and 3.6. The paper does not explain how they are scaled.
+
+Treat these returns with caution. Two short tests are little evidence, and a 65.5% drawdown would be unacceptable to most investors. The paper does not mention :term:`funding <Funding rate>` payments, which are a real cost or income on perpetual futures. It assumes that every trade fills instantly without moving the price and that loans need no collateral. `Certifying Reward Alignment in Portfolio Reinforcement Learning`_, which shares an author, later tested a restricted long-only version of this reward on US industry portfolios, where its Sharpe ratio was 0.449 against 0.622 for equal weights.
+
+By Ali Habibnia and Mahdi Soltanzadeh.
+
+`Read the paper <https://arxiv.org/abs/2408.05382>`__
+
+Reinforcement Learning with Maskable Stock Representation for Portfolio Management in Customizable Stock Pools
+--------------------------------------------------------------------------------------------------------------
+
+Most reinforcement learning agents for portfolios are trained on a fixed list of stocks and must be retrained when the list changes. This paper presents EarnMore, which is trained once on a large pool and can then trade any subset of it. Investors can add or remove stocks while it runs.
+
+Our summary: stocks outside the chosen pool are replaced with a learned "masked" placeholder, so the input keeps the same size. During training, random stocks are hidden and the model has to reconstruct their prices, which teaches it how stocks relate to each other. A final step concentrates the portfolio in the strongest candidates and pushes small weights towards zero. The idea is useful wherever the tradable universe changes over time, for example with crypto listings and delistings. One limit is that a stock must already be in the large training pool.
+
+Data and code: daily Yahoo Finance data for US stocks from 2007 to 2022, with pools of 420 S&P 500 stocks and 28 Dow Jones stocks, plus three smaller pools from each. Results average three test periods between January 2018 and June 2022, with three seeds each. The code is in the `EarnMore repository <https://github.com/DVampire/EarnMore>`__.
+
+Key metrics, full stock pools:
+
+- S&P 500: 97.2% a year, :term:`Sharpe` ratio 2.03 and :term:`maximum drawdown` 28.1%. The best competing method, DeepTrader, had 60.3%, 1.98 and 28.6%. The market had 9.3%, 0.56 and 26.2%.
+- Dow Jones: 47.3% a year, Sharpe ratio 1.45 and maximum drawdown 21.7%. DeepTrader had 32.2%, 1.34 and 21.2%.
+- On the six smaller pools, EarnMore returned 43% to 123% a year without retraining.
+
+The gain over DeepTrader on the S&P 500 is mostly higher risk: :term:`volatility` was about three quarters higher, and the Sharpe ratio rose by only 2.6%. The paper's portfolio formula has no trading cost, and we found no cost assumption in the text. Returns this high from daily trading should be tested again with costs.
+
+By Wentao Zhang, Yilei Zhao, Shuo Sun, Jie Ying, Yonggang Xie, Zitao Song, Xinrun Wang and Bo An. Published at the ACM Web Conference 2024.
+
+`Read the paper <https://arxiv.org/abs/2311.10801>`__
+
+Proximal Policy Optimization Algorithms
+---------------------------------------
+
+This is the original paper on proximal policy optimisation (PPO), one of the most widely used reinforcement learning algorithms and the basis of many trading agents on this page. PPO learns by trying actions in an environment, then adjusting its policy towards the actions that worked better than expected.
+
+Our summary: learning several times from the same batch of experience saves data, but it can change the policy too much and ruin it. PPO solves this with a simple limit, called clipping. Once an action has become about 20% more or less likely than before, the algorithm gains nothing from pushing it further. An earlier method, TRPO, had a similar aim but was harder to implement.
+
+For trading, two points matter. PPO needs fresh experience from its current policy, so in practice it learns in a market simulator. A simulator that replays history does not react to the agent's own orders, and repeated training on the same history invites :term:`overfitting`. Clipping also limits the size of each update, not the risk of the resulting portfolio. Position and loss limits still have to be added separately.
+
+Data and code: simulated robot control tasks and 49 Atari games, with no financial data. A maintained open-source version is available in `Stable-Baselines3 <https://github.com/DLR-RM/stable-baselines3>`__.
+
+Key metrics (game and control scores, not trading results):
+
+- On seven robot tasks, clipping at 20% scored 0.82 on average, where 0 is a random policy and 1 the best result. Without any limit the score was -0.39.
+- On Atari, PPO learned fastest in 30 of 49 games, against 18 for ACER and 1 for A2C.
+- By performance at the end of training, ACER won 28 games and PPO 19.
+
+By John Schulman, Filip Wolski, Prafulla Dhariwal, Alec Radford and Oleg Klimov (OpenAI).
+
+`Read the paper <https://arxiv.org/abs/1707.06347>`__
+
+Offline Reinforcement Learning with Implicit Q-Learning
+-------------------------------------------------------
+
+Offline reinforcement learning learns from a fixed record of past decisions, without trying anything new. The difficulty is that an algorithm may overestimate actions that do not appear in the record, because nothing in the data corrects it. Implicit Q-learning (IQL) avoids this by never evaluating an action that is not in the data.
+
+Our summary: IQL looks at the range of outcomes for the recorded actions in similar situations and estimates what the better ones achieve. It then copies the recorded actions, giving more weight to those that did better than expected. It can combine good parts of different mediocre records into a better overall policy. It is also simple and fast to train.
+
+For trading, the natural use is learning from logged orders or past portfolio decisions. The log must contain enough variety. If it comes from one strategy that always acts the same way, there is little to learn about alternatives. The results of actions that were never taken remain unknown.
+
+Data and code: D4RL, a standard benchmark of simulated robot tasks, with no financial data. The code is in the `implicit_q_learning repository <https://github.com/ikostrikov/implicit_q_learning>`__.
+
+Key metrics (benchmark scores, not trading results; higher is better):
+
+- Maze tasks, which require combining parts of different records: 378.0 in total, against 303.6 for CQL, the best earlier method.
+- Movement tasks: 692.4, about the same as CQL at 698.5.
+- Training took about 20 minutes, against 80 for the authors' own fast version of CQL.
+- With further live practice, the maze score rose from 370.1 to 473.7. CQL went from 151.5 to 231.1.
+
+By Ilya Kostrikov, Ashvin Nair and Sergey Levine (University of California, Berkeley).
+
+`Read the paper <https://arxiv.org/abs/2110.06169>`__
+
+Deep Reinforcement Learning at the Edge of the Statistical Precipice
+--------------------------------------------------------------------
+
+Reinforcement learning results change from one training run to the next, even with the same settings. Most papers report an average or median of only three to ten runs and ignore this uncertainty. The authors show that several published comparisons of algorithms are therefore unreliable, and they propose better ways to report results. The paper received an Outstanding Paper Award at NeurIPS 2021.
+
+Our summary: there are three recommendations.
+
+- Report a confidence interval, not a single number. The paper uses the bootstrap, which resamples the existing runs.
+- Show the full distribution of scores across runs and tasks.
+- Use the interquartile mean, which is the average of the middle half of the results. Outliers affect it less than the mean, and it needs fewer runs than the median.
+
+The same problem applies to trading agents: one good :term:`backtest` from one random seed says little. Report all seeds and the spread between them. More seeds do not replace more market history, however. Every seed is tested on the same past prices, so this method measures the uncertainty of training, not whether the strategy will work in a new market.
+
+Data and code: Atari games, the DeepMind Control Suite and Procgen, with no financial data. The methods are available in the open-source `rliable library <https://github.com/google-research/rliable>`__.
+
+Key metrics (not trading results):
+
+- The case study trained five algorithms 100 times each on 26 Atari games.
+- Reliable conclusions from the median needed about 50 to 100 runs, far more than the three to ten that are common.
+- With the interquartile mean, confidence intervals were already reasonable with about 10 runs.
+- In the DeepMind Control Suite, most algorithms did not consistently beat the ones they claimed to improve on.
+
+By Rishabh Agarwal, Max Schwarzer, Pablo Samuel Castro, Aaron Courville and Marc G. Bellemare.
+
+`Read the paper <https://arxiv.org/abs/2108.13264>`__
