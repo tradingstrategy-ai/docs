@@ -575,3 +575,36 @@ These results are analytical calculations. The appendix gives the exact binomial
 By 贤二 (Xian’er, @dominolu), December 2026. The heading is an English translation.
 
 `Read the paper <https://github.com/dominolu/quant-research/blob/main/math/MATH-001/report.md>`__
+
+.. _same-bar-execution-error-paper:
+
+Look-Ahead Bias Has No Deflator: Quantifying the Same-Bar Execution Error in Systematic Backtests
+-------------------------------------------------------------------------------------------------
+
+This working paper by Ronald Chan and Eric Lopes measures what happens when a :term:`backtest` credits a position with a return that began before the decision that created it. An example is a signal calculated from today's close that also earns today's open-to-close move. This is a form of :term:`look-ahead bias`. The authors argue that it has no "deflator": corrections such as the :term:`Deflated Sharpe ratio` and the :term:`probability of backtest overfitting` address selection among many trials, and cannot repair a wrong timestamp. The fix is to shift the fills and run the backtest again.
+
+The test strategy is deliberately simple. It holds BTC or ETH when 20-day :term:`momentum` is more than 0.5 standard deviations above its 90-day average, and otherwise holds cash. The same positions are then run through several profit-and-loss ledgers that differ only in when a trade is filled and which return it earns. The paper also offers a four-test check for timing errors. One of the tests correlates positions with same-day returns, so an allocator can run it from position logs and public prices without access to the backtest engine.
+
+Our summary: the practical lesson is that a one-bar timing mistake can look like an excellent strategy, and that the usual :term:`overfitting` checks do not catch it. In the authors' :term:`walk-forward <walk-forward analysis>` test with :term:`purging <purged cross-validation>`, parameter selection looked normal while the faulty ledger stayed inflated. When you review a backtest, write down three times for every trade: when the decision was made, when the order was filled, and when the position started to earn returns. The decision must come first.
+
+**Key metrics**
+
+Daily data from 17 August 2017 to 4 October 2026, with a cost of 10 :term:`basis points <basis point>` per unit of :term:`turnover`. "Correct" fills at the next open; "same-bar" fills at the open of the bar that produced the signal.
+
+- **BTC, correct**: 14.41x final wealth, 33.9% a year, :term:`Sharpe` 1.01, :term:`maximum drawdown` 44.7%
+- **BTC, same-bar**: 6,094.94x final wealth, 159.7% a year, Sharpe 2.81, maximum drawdown 18.9%. Final wealth is inflated 423 times
+- **BTC, buy and hold**: 20.19x final wealth, Sharpe 0.83, maximum drawdown 83.2%
+- **ETH**: 16.79x correct against 78,853x same-bar, an inflation of about 4,696 times
+- **Error per position change**: about 261 basis points for BTC. On days when the strategy enters, BTC rises 339 basis points from open to close on average, against 12 on all days
+- **BTC walk-forward test**: Sharpe 0.81 correct against 3.66 same-bar over the five test periods combined
+- **S&P 500, closing prices only**: 1.18x with the signal-close fill against 4.09x same-bar, with buy and hold at 3.18x
+
+Our caveats:
+
+- The 423 times figure is specific to this strategy and nine years of compounding. Across the six BTC parameter settings in the published results, the inflation ranges from 31 to 19,353 times. The error per position change is easier to compare between strategies.
+- The error does not always flatter. For a BTC :term:`mean reversion` signal, which buys after falls, same-bar accounting turns a loss into a near-total loss. An unexpectedly bad backtest can therefore have the same bug.
+- The correctly timed BTC strategy ends with less wealth than buy and hold. It is a test case, not a trading recommendation.
+
+Data and code: the code is public under the MIT licence and uses free Binance daily prices. See :ref:`the repository entry <same-bar-execution-error-repository>`. We recalculated the correct and same-bar results for BTC and ETH with our own script, and they matched the published figures. This entry is based on the abstract, the code and the published results file, as we could not access the full text on SSRN.
+
+`Read the paper <https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7654039>`__

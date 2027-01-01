@@ -1860,6 +1860,18 @@
     "short_description": "Rob Carver argues that even careful walk-forward backtests remain contaminated by tacit fitting (only testing ideas you already know work) and implicit fitting (killing ideas after seeing results). His True Backtesting protocol makes backtests symmetric, flipping the sign of rules that lost money before optimisation, and write-only, so rules are never removed and only reweighted. An S&P 500 futures example with 28 EWMAC pairs and carry shows mean reversion being learnt at fast speeds and carry being kept at a small weight instead of dropped."
   },
   {
+    "title": "Look-Ahead Bias Has No Deflator: Quantifying the Same-Bar Execution Error in Systematic Backtests",
+    "authors": "Ronald Chan, Eric Lopes",
+    "publication_year": 2026,
+    "download_page": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7654039",
+    "source_file": "backtesting.rst",
+    "included_in_index_at": "2027-01-01",
+    "filename": null,
+    "downloaded_at": null,
+    "download_failure_reason": "ssrn_paywall",
+    "short_description": "Runs identical daily crypto momentum positions through several profit-and-loss ledgers to measure the effect of crediting returns from before the trading decision. On Bitcoin from 2017 to 2026 the same-bar error raises final wealth from 14.41x to 6,094.94x and Sharpe from 1.01 to 2.81. The authors argue that no statistical correction can repair such timing errors and propose a four-test check."
+  },
+  {
     "title": "Mathematical Foundations of Quantitative Trading: From Per-Trade Expectancy to Detecting Strategy Edge",
     "authors": "贤二 (Xian’er, @dominolu)",
     "publication_year": 2026,
