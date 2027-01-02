@@ -600,3 +600,45 @@ By 贤二 (Xian’er, @dominolu), December 2026. The heading is an English trans
 Mentioned by 贤二 in `this discussion <https://x.com/dominolu/status/2138554133489529234>`__. The author highlights the original guide’s chapters on trade economics and simulation, asking how execution and measurement can turn a small statistical edge into repeatable net profits.
 
 `Read the report <https://github.com/dominolu/quant-research/blob/main/strategies/STR-006/report.md>`__.
+
+Deterministic Replay and Cross-Venue Market Making in High-Frequency Trading Systems: Inventory Control, Hedging Costs, and the Value of Latency Reduction
+----------------------------------------------------------------------------------------------------------------------------------------------------------
+
+This Chinese-language working paper by 贤二 (Xian’er, @dominolu) works through yenwod's 15-step syllabus, covered above in `How to HFT`_, and adds the formulas, accounting and tests that the syllabus leaves open. The strategy is cross-venue :term:`market making <Market making>`: post a passive order on Lighter and, when it fills, hedge at once with an aggressive order on :term:`Hyperliquid`. The summary below is our English reading of the report.
+
+Its main question is what evidence you need before paying for a faster hedge, or switching to a cheaper but slower one. An exact replay of past decisions is not enough. Changing the hedge also changes later positions, quotes and fills, so the whole session has to be simulated again and compared on net profit.
+
+**Key learnings**
+
+1. **Replay proves consistency, not profit.** If the same starting state and the same events always give the same orders, bugs can be reproduced. Feed events in the order the strategy received them. Sorting by exchange timestamp leaks information that had not arrived yet.
+2. **Orders in flight are part of the state.** An order can still fill until its cancellation is confirmed. Count every pending, cancelling or unknown order against the position limit. With a limit of 20, a position of 10 and 8 units of open buy orders, only 2 more may be bought.
+3. **Quote from the price you can hedge at.** Work out the average price for the full hedge size in the other venue's :term:`order book <Order book>`, then subtract fees and a safety margin. This limit can matter more than the inventory adjustment: in the example it moves the bid from 99.97 to 99.88.
+4. **A hedged position still carries risk.** With equal and opposite positions, profit still depends on the price gap between the venues. Each venue also holds its own margin, so a gain on one may not arrive in time to prevent :term:`liquidation <Liquidation>` on the other.
+5. **A good markout can hide bad fills.** Markout compares the fill price with the market price a short time later. Split it into the edge at the fill and the price move afterwards. A buy with an edge of 0.13 followed by a 0.08 fall still shows +0.05, although the market moved against it.
+6. **Passive hedging needs a high enough fill rate.** It saves fees, but a missed fill means chasing the price. With the report's example costs and a small penalty for waiting, the passive hedge must fill more than 60% of the time to beat hedging immediately.
+7. **Price speed by net profit per hour.** Run the fast and slow versions on the same market data and random seeds, including hours without trades. Comparing only the trades that both versions made misses those that speed adds or removes. If 2 ms adds $0.60 an hour, fixed costs are $0.12 an hour and there are 120 paid requests an hour, the most worth paying is $0.004 per request.
+8. **Test signals on later data.** Compare a short-term price forecast with a simple "no change" forecast, using separate periods for training, validation and testing. When a signal filters out bad fills, also count the good fills it gives up.
+
+**Worked example**
+
+All inputs are hypothetical: 10 units at a price near $100, with fees of 1 :term:`basis point` on Lighter and 4 on Hyperliquid.
+
+- **Price gains**: $0.80 on opening and $0.40 on closing, $1.20 in total.
+- **Costs**: $1.00 in trading fees and $0.06 in net :term:`funding <Funding rate>`.
+- **Net profit**: $0.14, or about 1.4 basis points of the amount traded on one side.
+- **Break-even**: buying back the hedge just $0.02 per unit higher turns the profit into a $0.06 loss.
+
+We recalculated this example and the figures match. The lesson is that an attractive opening spread says little until the exit, fees and funding are included.
+
+Our caveats:
+
+- There are no live or historical trading results. The author did not connect to either exchange, and says that real profits and the value of speed still need to be measured.
+- The example assumes that both passive orders on Lighter fill. In practice fills are uncertain and tend to come when the price is moving against you.
+- The simulator assumes other traders do not react to your orders, which is only reasonable for small sizes. Public order book data also does not show your exact place in the queue.
+- No code or data comes with the report. It proposes 20 days of training, 5 of validation and 5 of testing, rolled forward, but this has not been run.
+
+For a related review by the same author, see `Building a High-Frequency Trading System from Scratch`_.
+
+By 贤二 (Xian’er, @dominolu), January 2027. The heading is the report's own English title.
+
+`Read the report <https://github.com/dominolu/quant-research/blob/main/strategies/STR-008/report.md>`__.

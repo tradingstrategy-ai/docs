@@ -1188,6 +1188,18 @@
     "short_description": null
   },
   {
+    "title": "Deterministic Replay and Cross-Venue Market Making in High-Frequency Trading Systems: Inventory Control, Hedging Costs, and the Value of Latency Reduction",
+    "authors": "贤二 (Xian’er, @dominolu)",
+    "publication_year": 2027,
+    "download_page": "https://github.com/dominolu/quant-research/blob/main/strategies/STR-008/report.md",
+    "source_file": "algorithmic-trading.rst",
+    "included_in_index_at": "2027-01-02",
+    "filename": "deterministic-replay-and-cross-venue-market-making-in-high-frequency-trading-systems.pdf",
+    "downloaded_at": "2027-01-02",
+    "download_failure_reason": null,
+    "short_description": "Chinese-language working paper that extends yenwod's How to HFT syllabus with quote limits, order-state rules, profit accounting and a test design for cross-venue market making between Lighter and Hyperliquid. In a hypothetical example, a $0.80 opening gain and $0.40 closing gain leave $0.14 after fees and funding, and a $0.02 worse exit price turns it into a loss. It reports no live or historical trading results."
+  },
+  {
     "title": "Downloading Stock/ETF Market Data with Python and Alpaca API",
     "authors": null,
     "publication_year": null,
